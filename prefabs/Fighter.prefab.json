@@ -1,0 +1,76 @@
+{
+  "objects": [
+    {
+      "id": "fighter",
+      "name": "Fighter",
+      "tags": ["fighter"],
+      "scripts": [
+        {
+          "file": "scripts/fighter.js"
+        }
+      ]
+    },
+    {
+      "id": "marine",
+      "name": "Marine",
+      "parent": "fighter",
+      "mesh": {
+        "shape": "model",
+        "model": "assets/fighter/marine.glb"
+      }
+    },
+    {
+      "id": "ray-gun",
+      "name": "Ray Gun",
+      "parent": "fighter",
+      "position": [0.15, 0.45, -0.34],
+      "mesh": {
+        "shape": "model",
+        "model": "assets/guns/ray.glb"
+      }
+    },
+    {
+      "id": "pistol",
+      "name": "Pistol",
+      "parent": "fighter",
+      "position": [0.12, 0.5, -0.46],
+      "visible": false,
+      "mesh": {
+        "shape": "model",
+        "model": "assets/guns/pistol.glb"
+      }
+    },
+    {
+      "id": "rocket-launcher",
+      "name": "Rocket Launcher",
+      "parent": "fighter",
+      "position": [0.22, 0.6, -0.24],
+      "visible": false,
+      "mesh": {
+        "shape": "model",
+        "model": "assets/guns/launcher.glb"
+      }
+    },
+    {
+      "id": "swarm-gun",
+      "name": "Swarm Gun",
+      "parent": "fighter",
+      "position": [0.18, 0.5, -0.29],
+      "visible": false,
+      "mesh": {
+        "shape": "model",
+        "model": "assets/guns/swarm.glb"
+      }
+    },
+    {
+      "id": "blade",
+      "name": "Blade",
+      "parent": "fighter",
+      "position": [-0.3, 0.3, -0.3],
+      "mesh": {
+        "shape": "model",
+        "model": "assets/guns/bayonet.glb"
+      }
+    }
+  ]
+}

@@ -1,0 +1,6561 @@
+{
+  "settings": {
+    "skyTop": "#4f78a6",
+    "skyHorizon": "#d3dfe3",
+    "skyGround": "#7d8082",
+    "gravity": 20,
+    "ambient": 1,
+    "realistic": true,
+    "skyPicture": "assets/sky.webp",
+    "skyTurn": 175.5,
+    "exposure": 1,
+    "bloom": 0.35
+  },
+  "objects": [
+    {
+      "id": "game",
+      "name": "Game",
+      "scripts": [
+        {
+          "file": "scripts/match.js"
+        },
+        {
+          "file": "scripts/paths.js"
+        },
+        {
+          "file": "scripts/pause.js"
+        },
+        {
+          "file": "scripts/online.js"
+        },
+        {
+          "file": "scripts/look.js"
+        }
+      ]
+    },
+    {
+      "id": "sun-1",
+      "name": "Sun",
+      "position": [-15, 25, 12],
+      "rotation": [-34, -131.3, 0],
+      "light": {
+        "type": "sun",
+        "color": "#ffd9ac",
+        "shadows": true,
+        "intensity": 1.75
+      }
+    },
+    {
+      "id": "player",
+      "name": "Player",
+      "tags": ["player"],
+      "position": [0, 1.2, 18.5],
+      "scale": [0.9, 0.9, 0.9],
+      "mesh": {
+        "shape": "capsule",
+        "color": "#44605a",
+        "opacity": 0,
+        "castShadow": false
+      },
+      "body": {
+        "type": "character"
+      },
+      "scripts": [
+        {
+          "file": "scripts/player.js"
+        },
+        {
+          "file": "scripts/health.js"
+        }
+      ]
+    },
+    {
+      "id": "eyes",
+      "name": "Eyes",
+      "parent": "player",
+      "position": [0, 0.75, 0],
+      "rotation": [0, 0, 0],
+      "camera": {
+        "fov": 78
+      },
+      "scripts": [
+        {
+          "file": "scripts/arsenal.js"
+        }
+      ]
+    },
+    {
+      "id": "bayonet-arm",
+      "name": "Bayonet Arm",
+      "parent": "eyes",
+      "position": [-0.15, -0.2, -0.47],
+      "rotation": [4, -10, 0],
+      "scripts": [
+        {
+          "file": "scripts/melee.js"
+        }
+      ]
+    },
+    {
+      "id": "ray-gun",
+      "name": "Ray Gun",
+      "parent": "eyes",
+      "position": [0.24, -0.225, -0.52],
+      "scripts": [
+        {
+          "file": "scripts/weapon.js",
+          "props": {
+            "projectile": "Ray Beam",
+            "shotsPerSecond": 7,
+            "aimHelp": 5,
+            "heatPerShot": 0.07,
+            "light": "#3dfff0"
+          }
+        }
+      ]
+    },
+    {
+      "id": "pistol",
+      "name": "Pistol",
+      "parent": "eyes",
+      "position": [0.21, -0.2, -0.54],
+      "scripts": [
+        {
+          "file": "scripts/weapon.js",
+          "props": {
+            "projectile": "Goo Bolt",
+            "shotsPerSecond": 4,
+            "aimHelp": 6,
+            "recoil": 0.06,
+            "soundFrom": 700,
+            "soundTo": 160,
+            "soundWave": "sine",
+            "light": "#8dff3a"
+          }
+        }
+      ]
+    },
+    {
+      "id": "rocket-launcher",
+      "name": "Rocket Launcher",
+      "parent": "eyes",
+      "position": [0.26, -0.3, -0.58],
+      "scripts": [
+        {
+          "file": "scripts/weapon.js",
+          "props": {
+            "projectile": "Rocket",
+            "shotsPerSecond": 1.3,
+            "aimHelp": 3,
+            "owned": false,
+            "ammo": 0,
+            "recoil": 0.22,
+            "soundFrom": 180,
+            "soundTo": 45,
+            "soundWave": "square",
+            "light": "#ff5fb0"
+          }
+        }
+      ]
+    },
+    {
+      "id": "swarm-gun",
+      "name": "Swarm Gun",
+      "parent": "eyes",
+      "position": [0.25, -0.27, -0.55],
+      "scripts": [
+        {
+          "file": "scripts/weapon.js",
+          "props": {
+            "projectile": "Swarm",
+            "shotsPerSecond": 1.7,
+            "aimHelp": 6,
+            "owned": false,
+            "ammo": 0,
+            "recoil": 0.15,
+            "soundFrom": 420,
+            "soundTo": 1300,
+            "light": "#ffb02e"
+          }
+        }
+      ]
+    },
+    {
+      "id": "chase-camera",
+      "name": "Chase Camera",
+      "parent": "eyes",
+      "position": [0.9, 0.5, 4],
+      "camera": {
+        "active": false,
+        "fov": 68
+      }
+    },
+    {
+      "id": "floor-1",
+      "name": "Floor",
+      "tags": ["solid"],
+      "position": [0, -0.5, 0],
+      "scale": [72, 1, 72],
+      "mesh": {
+        "shape": "box",
+        "texture": "assets/surfaces/floor.webp",
+        "tile": 4
+      },
+      "body": {}
+    },
+    {
+      "id": "tower-platform-1",
+      "name": "Tower Platform",
+      "tags": ["solid"],
+      "position": [0, 2.8, 0],
+      "scale": [10.4, 0.4, 10.4],
+      "mesh": {
+        "shape": "cylinder",
+        "texture": "assets/surfaces/tread.webp",
+        "tile": 1,
+        "bevel": 0.03
+      },
+      "body": {}
+    },
+    {
+      "id": "tower-core-1",
+      "name": "Tower Core",
+      "tags": ["solid"],
+      "position": [0, 1.3, 0],
+      "scale": [2.4, 2.6, 2.4],
+      "mesh": {
+        "shape": "cylinder",
+        "texture": "assets/surfaces/metal.webp",
+        "tile": 4,
+        "bevel": 0.05
+      },
+      "body": {}
+    },
+    {
+      "id": "tower-cover-1",
+      "name": "Tower Cover",
+      "tags": ["solid"],
+      "position": [0, 3.75, 0],
+      "scale": [2.2, 1.5, 2.2],
+      "mesh": {
+        "shape": "cylinder",
+        "texture": "assets/surfaces/metal.webp",
+        "tile": 2,
+        "bevel": 0.05
+      },
+      "body": {}
+    },
+    {
+      "id": "tower-leg-1",
+      "name": "Tower Leg",
+      "tags": ["solid"],
+      "position": [4.5, 1.3, 1.9],
+      "scale": [0.8, 2.6, 0.8],
+      "mesh": {
+        "shape": "cylinder",
+        "texture": "assets/surfaces/steel.webp",
+        "tile": 2,
+        "bevel": 0.03
+      },
+      "body": {}
+    },
+    {
+      "id": "tower-leg-2",
+      "name": "Tower Leg",
+      "tags": ["solid"],
+      "position": [4.5, 1.3, -1.9],
+      "scale": [0.8, 2.6, 0.8],
+      "mesh": {
+        "shape": "cylinder",
+        "texture": "assets/surfaces/steel.webp",
+        "tile": 2,
+        "bevel": 0.03
+      },
+      "body": {}
+    },
+    {
+      "id": "tower-leg-3",
+      "name": "Tower Leg",
+      "tags": ["solid"],
+      "position": [-4.5, 1.3, 1.9],
+      "scale": [0.8, 2.6, 0.8],
+      "mesh": {
+        "shape": "cylinder",
+        "texture": "assets/surfaces/steel.webp",
+        "tile": 2,
+        "bevel": 0.03
+      },
+      "body": {}
+    },
+    {
+      "id": "tower-leg-4",
+      "name": "Tower Leg",
+      "tags": ["solid"],
+      "position": [-4.5, 1.3, -1.9],
+      "scale": [0.8, 2.6, 0.8],
+      "mesh": {
+        "shape": "cylinder",
+        "texture": "assets/surfaces/steel.webp",
+        "tile": 2,
+        "bevel": 0.03
+      },
+      "body": {}
+    },
+    {
+      "id": "tower-ramp-1",
+      "name": "Tower Ramp",
+      "tags": ["solid"],
+      "position": [0, 1.5, 8.5],
+      "scale": [3, 3, 7],
+      "mesh": {
+        "shape": "ramp",
+        "texture": "assets/surfaces/tread.webp",
+        "tile": 1
+      },
+      "body": {}
+    },
+    {
+      "id": "tower-ramp-2",
+      "name": "Tower Ramp",
+      "tags": ["solid"],
+      "position": [0, 1.5, -8.5],
+      "rotation": [0, 180, 0],
+      "scale": [3, 3, 7],
+      "mesh": {
+        "shape": "ramp",
+        "texture": "assets/surfaces/tread.webp",
+        "tile": 1
+      },
+      "body": {}
+    },
+    {
+      "id": "bridge-1",
+      "name": "Bridge",
+      "tags": ["solid"],
+      "position": [11.5, 2.8, 0],
+      "scale": [13, 0.4, 2.5],
+      "mesh": {
+        "shape": "box",
+        "texture": "assets/surfaces/tread.webp",
+        "tile": 1,
+        "bevel": 0.03
+      },
+      "body": {}
+    },
+    {
+      "id": "side-ledge-1",
+      "name": "Side Ledge",
+      "tags": ["solid"],
+      "position": [21.25, 2.8, 0],
+      "scale": [6.5, 0.4, 8],
+      "mesh": {
+        "shape": "box",
+        "texture": "assets/surfaces/tread.webp",
+        "tile": 1,
+        "bevel": 0.03
+      },
+      "body": {}
+    },
+    {
+      "id": "side-ledge-wall-1",
+      "name": "Side Ledge Wall",
+      "tags": ["solid"],
+      "position": [20.25, 1.3, 3.75],
+      "scale": [4.5, 2.6, 0.5],
+      "mesh": {
+        "shape": "box",
+        "texture": "assets/surfaces/wall.webp",
+        "tile": 4,
+        "bevel": 0.035
+      },
+      "body": {}
+    },
+    {
+      "id": "cover-1",
+      "name": "Cover",
+      "tags": ["solid"],
+      "position": [12.5, 0.75, 5],
+      "scale": [1.5, 1.5, 3],
+      "mesh": {
+        "shape": "box",
+        "texture": "assets/surfaces/block.webp",
+        "tile": 1.5,
+        "bevel": 0.045
+      },
+      "body": {}
+    },
+    {
+      "id": "side-ledge-wall-2",
+      "name": "Side Ledge Wall",
+      "tags": ["solid"],
+      "position": [20.25, 1.3, -3.75],
+      "scale": [4.5, 2.6, 0.5],
+      "mesh": {
+        "shape": "box",
+        "texture": "assets/surfaces/wall.webp",
+        "tile": 4,
+        "bevel": 0.035
+      },
+      "body": {}
+    },
+    {
+      "id": "cover-2",
+      "name": "Cover",
+      "tags": ["solid"],
+      "position": [12.5, 0.75, -5],
+      "scale": [1.5, 1.5, 3],
+      "mesh": {
+        "shape": "box",
+        "texture": "assets/surfaces/block.webp",
+        "tile": 1.5,
+        "bevel": 0.045
+      },
+      "body": {}
+    },
+    {
+      "id": "bridge-2",
+      "name": "Bridge",
+      "tags": ["solid"],
+      "position": [-11.5, 2.8, 0],
+      "scale": [13, 0.4, 2.5],
+      "mesh": {
+        "shape": "box",
+        "texture": "assets/surfaces/tread.webp",
+        "tile": 1,
+        "bevel": 0.03
+      },
+      "body": {}
+    },
+    {
+      "id": "side-ledge-2",
+      "name": "Side Ledge",
+      "tags": ["solid"],
+      "position": [-21.25, 2.8, 0],
+      "scale": [6.5, 0.4, 8],
+      "mesh": {
+        "shape": "box",
+        "texture": "assets/surfaces/tread.webp",
+        "tile": 1,
+        "bevel": 0.03
+      },
+      "body": {}
+    },
+    {
+      "id": "side-ledge-wall-3",
+      "name": "Side Ledge Wall",
+      "tags": ["solid"],
+      "position": [-20.25, 1.3, 3.75],
+      "scale": [4.5, 2.6, 0.5],
+      "mesh": {
+        "shape": "box",
+        "texture": "assets/surfaces/wall.webp",
+        "tile": 4,
+        "bevel": 0.035
+      },
+      "body": {}
+    },
+    {
+      "id": "cover-3",
+      "name": "Cover",
+      "tags": ["solid"],
+      "position": [-12.5, 0.75, 5],
+      "scale": [1.5, 1.5, 3],
+      "mesh": {
+        "shape": "box",
+        "texture": "assets/surfaces/block.webp",
+        "tile": 1.5,
+        "bevel": 0.045
+      },
+      "body": {}
+    },
+    {
+      "id": "side-ledge-wall-4",
+      "name": "Side Ledge Wall",
+      "tags": ["solid"],
+      "position": [-20.25, 1.3, -3.75],
+      "scale": [4.5, 2.6, 0.5],
+      "mesh": {
+        "shape": "box",
+        "texture": "assets/surfaces/wall.webp",
+        "tile": 4,
+        "bevel": 0.035
+      },
+      "body": {}
+    },
+    {
+      "id": "cover-4",
+      "name": "Cover",
+      "tags": ["solid"],
+      "position": [-12.5, 0.75, -5],
+      "scale": [1.5, 1.5, 3],
+      "mesh": {
+        "shape": "box",
+        "texture": "assets/surfaces/block.webp",
+        "tile": 1.5,
+        "bevel": 0.045
+      },
+      "body": {}
+    },
+    {
+      "id": "red-room-wall-1",
+      "name": "Red Room Wall",
+      "tags": ["solid"],
+      "position": [11.5, 1.75, -14.875],
+      "scale": [0.5, 3.5, 7.25],
+      "mesh": {
+        "shape": "box",
+        "texture": "assets/surfaces/wall.webp",
+        "tile": 4,
+        "bevel": 0.035
+      },
+      "body": {}
+    },
+    {
+      "id": "red-room-wall-2",
+      "name": "Red Room Wall",
+      "tags": ["solid"],
+      "position": [11.5, 1.75, -22.125],
+      "scale": [0.5, 3.5, 1.25],
+      "mesh": {
+        "shape": "box",
+        "texture": "assets/surfaces/wall.webp",
+        "tile": 4,
+        "bevel": 0.035
+      },
+      "body": {}
+    },
+    {
+      "id": "red-room-door-top-1",
+      "name": "Red Room Door Top",
+      "tags": ["solid"],
+      "position": [11.5, 3.05, -20],
+      "scale": [0.5, 0.9, 3],
+      "mesh": {
+        "shape": "box",
+        "texture": "assets/surfaces/metal.webp",
+        "tile": 4,
+        "bevel": 0.03
+      },
+      "body": {}
+    },
+    {
+      "id": "red-room-wall-3",
+      "name": "Red Room Wall",
+      "tags": ["solid"],
+      "position": [12.125, 1.75, -11.5],
+      "scale": [0.75, 3.5, 0.5],
+      "mesh": {
+        "shape": "box",
+        "texture": "assets/surfaces/wall.webp",
+        "tile": 4,
+        "bevel": 0.035
+      },
+      "body": {}
+    },
+    {
+      "id": "red-room-wall-4",
+      "name": "Red Room Wall",
+      "tags": ["solid"],
+      "position": [18.875, 1.75, -11.5],
+      "scale": [6.75, 3.5, 0.5],
+      "mesh": {
+        "shape": "box",
+        "texture": "assets/surfaces/wall.webp",
+        "tile": 4,
+        "bevel": 0.035
+      },
+      "body": {}
+    },
+    {
+      "id": "red-room-door-top-2",
+      "name": "Red Room Door Top",
+      "tags": ["solid"],
+      "position": [14, 3.05, -11.5],
+      "scale": [3, 0.9, 0.5],
+      "mesh": {
+        "shape": "box",
+        "texture": "assets/surfaces/metal.webp",
+        "tile": 4,
+        "bevel": 0.03
+      },
+      "body": {}
+    },
+    {
+      "id": "red-room-wall-5",
+      "name": "Red Room Wall",
+      "tags": ["solid"],
+      "position": [22.5, 1.75, -12.125],
+      "scale": [0.5, 3.5, 1.75],
+      "mesh": {
+        "shape": "box",
+        "texture": "assets/surfaces/wall.webp",
+        "tile": 4,
+        "bevel": 0.035
+      },
+      "body": {}
+    },
+    {
+      "id": "red-room-wall-6",
+      "name": "Red Room Wall",
+      "tags": ["solid"],
+      "position": [22.5, 1.75, -18.875],
+      "scale": [0.5, 3.5, 7.75],
+      "mesh": {
+        "shape": "box",
+        "texture": "assets/surfaces/wall.webp",
+        "tile": 4,
+        "bevel": 0.035
+      },
+      "body": {}
+    },
+    {
+      "id": "red-room-door-top-3",
+      "name": "Red Room Door Top",
+      "tags": ["solid"],
+      "position": [22.5, 3.05, -14],
+      "scale": [0.5, 0.9, 2],
+      "mesh": {
+        "shape": "box",
+        "texture": "assets/surfaces/metal.webp",
+        "tile": 4,
+        "bevel": 0.03
+      },
+      "body": {}
+    },
+    {
+      "id": "red-room-wall-7",
+      "name": "Red Room Wall",
+      "tags": ["solid"],
+      "position": [17, 1.75, -22.5],
+      "scale": [10.5, 3.5, 0.5],
+      "mesh": {
+        "shape": "box",
+        "texture": "assets/surfaces/wall.webp",
+        "tile": 4,
+        "bevel": 0.035
+      },
+      "body": {}
+    },
+    {
+      "id": "red-room-divider-1",
+      "name": "Red Room Divider",
+      "tags": ["solid"],
+      "position": [18, 1.75, -14.125],
+      "scale": [0.4, 3.5, 4.75],
+      "mesh": {
+        "shape": "box",
+        "texture": "assets/surfaces/metal.webp",
+        "tile": 4,
+        "bevel": 0.03
+      },
+      "body": {}
+    },
+    {
+      "id": "red-room-crate-1",
+      "name": "Red Room Crate",
+      "tags": ["solid"],
+      "position": [20.75, 0.75, -20.75],
+      "scale": [1.5, 1.5, 1.5],
+      "mesh": {
+        "shape": "box",
+        "texture": "assets/surfaces/block.webp",
+        "tile": 1.5,
+        "bevel": 0.045
+      },
+      "body": {}
+    },
+    {
+      "id": "red-room-roof-1",
+      "name": "Red Room Roof",
+      "tags": ["solid"],
+      "position": [17, 3.7, -17],
+      "scale": [11.5, 0.4, 11.5],
+      "mesh": {
+        "shape": "box",
+        "texture": "assets/surfaces/metal.webp",
+        "tile": 4,
+        "color": "#aeb6bd",
+        "bevel": 0.05
+      },
+      "body": {}
+    },
+    {
+      "id": "jump-pad-1",
+      "name": "Jump Pad",
+      "position": [9.5, 0.08, -13.5],
+      "scale": [1.7, 0.16, 1.7],
+      "mesh": {
+        "shape": "cylinder",
+        "color": "#ff9d2a",
+        "glow": 5,
+        "bevel": 0.03
+      },
+      "body": {
+        "trigger": true
+      },
+      "scripts": [
+        {
+          "file": "scripts/jumppad.js"
+        }
+      ]
+    },
+    {
+      "id": "cover-5",
+      "name": "Cover",
+      "tags": ["solid"],
+      "position": [8, 0.75, -8],
+      "scale": [2, 1.5, 2],
+      "mesh": {
+        "shape": "box",
+        "texture": "assets/surfaces/block.webp",
+        "tile": 1.5,
+        "bevel": 0.045
+      },
+      "body": {}
+    },
+    {
+      "id": "blue-room-wall-1",
+      "name": "Blue Room Wall",
+      "tags": ["solid"],
+      "position": [-11.5, 1.75, -14.875],
+      "scale": [0.5, 3.5, 7.25],
+      "mesh": {
+        "shape": "box",
+        "texture": "assets/surfaces/wall.webp",
+        "tile": 4,
+        "bevel": 0.035
+      },
+      "body": {}
+    },
+    {
+      "id": "blue-room-wall-2",
+      "name": "Blue Room Wall",
+      "tags": ["solid"],
+      "position": [-11.5, 1.75, -22.125],
+      "scale": [0.5, 3.5, 1.25],
+      "mesh": {
+        "shape": "box",
+        "texture": "assets/surfaces/wall.webp",
+        "tile": 4,
+        "bevel": 0.035
+      },
+      "body": {}
+    },
+    {
+      "id": "blue-room-door-top-1",
+      "name": "Blue Room Door Top",
+      "tags": ["solid"],
+      "position": [-11.5, 3.05, -20],
+      "scale": [0.5, 0.9, 3],
+      "mesh": {
+        "shape": "box",
+        "texture": "assets/surfaces/metal.webp",
+        "tile": 4,
+        "bevel": 0.03
+      },
+      "body": {}
+    },
+    {
+      "id": "blue-room-wall-3",
+      "name": "Blue Room Wall",
+      "tags": ["solid"],
+      "position": [-12.125, 1.75, -11.5],
+      "scale": [0.75, 3.5, 0.5],
+      "mesh": {
+        "shape": "box",
+        "texture": "assets/surfaces/wall.webp",
+        "tile": 4,
+        "bevel": 0.035
+      },
+      "body": {}
+    },
+    {
+      "id": "blue-room-wall-4",
+      "name": "Blue Room Wall",
+      "tags": ["solid"],
+      "position": [-18.875, 1.75, -11.5],
+      "scale": [6.75, 3.5, 0.5],
+      "mesh": {
+        "shape": "box",
+        "texture": "assets/surfaces/wall.webp",
+        "tile": 4,
+        "bevel": 0.035
+      },
+      "body": {}
+    },
+    {
+      "id": "blue-room-door-top-2",
+      "name": "Blue Room Door Top",
+      "tags": ["solid"],
+      "position": [-14, 3.05, -11.5],
+      "scale": [3, 0.9, 0.5],
+      "mesh": {
+        "shape": "box",
+        "texture": "assets/surfaces/metal.webp",
+        "tile": 4,
+        "bevel": 0.03
+      },
+      "body": {}
+    },
+    {
+      "id": "blue-room-wall-5",
+      "name": "Blue Room Wall",
+      "tags": ["solid"],
+      "position": [-22.5, 1.75, -12.125],
+      "scale": [0.5, 3.5, 1.75],
+      "mesh": {
+        "shape": "box",
+        "texture": "assets/surfaces/wall.webp",
+        "tile": 4,
+        "bevel": 0.035
+      },
+      "body": {}
+    },
+    {
+      "id": "blue-room-wall-6",
+      "name": "Blue Room Wall",
+      "tags": ["solid"],
+      "position": [-22.5, 1.75, -18.875],
+      "scale": [0.5, 3.5, 7.75],
+      "mesh": {
+        "shape": "box",
+        "texture": "assets/surfaces/wall.webp",
+        "tile": 4,
+        "bevel": 0.035
+      },
+      "body": {}
+    },
+    {
+      "id": "blue-room-door-top-3",
+      "name": "Blue Room Door Top",
+      "tags": ["solid"],
+      "position": [-22.5, 3.05, -14],
+      "scale": [0.5, 0.9, 2],
+      "mesh": {
+        "shape": "box",
+        "texture": "assets/surfaces/metal.webp",
+        "tile": 4,
+        "bevel": 0.03
+      },
+      "body": {}
+    },
+    {
+      "id": "blue-room-wall-7",
+      "name": "Blue Room Wall",
+      "tags": ["solid"],
+      "position": [-17, 1.75, -22.5],
+      "scale": [10.5, 3.5, 0.5],
+      "mesh": {
+        "shape": "box",
+        "texture": "assets/surfaces/wall.webp",
+        "tile": 4,
+        "bevel": 0.035
+      },
+      "body": {}
+    },
+    {
+      "id": "blue-room-divider-1",
+      "name": "Blue Room Divider",
+      "tags": ["solid"],
+      "position": [-18, 1.75, -14.125],
+      "scale": [0.4, 3.5, 4.75],
+      "mesh": {
+        "shape": "box",
+        "texture": "assets/surfaces/metal.webp",
+        "tile": 4,
+        "bevel": 0.03
+      },
+      "body": {}
+    },
+    {
+      "id": "blue-room-crate-1",
+      "name": "Blue Room Crate",
+      "tags": ["solid"],
+      "position": [-20.75, 0.75, -20.75],
+      "scale": [1.5, 1.5, 1.5],
+      "mesh": {
+        "shape": "box",
+        "texture": "assets/surfaces/block.webp",
+        "tile": 1.5,
+        "bevel": 0.045
+      },
+      "body": {}
+    },
+    {
+      "id": "blue-room-roof-1",
+      "name": "Blue Room Roof",
+      "tags": ["solid"],
+      "position": [-17, 3.7, -17],
+      "scale": [11.5, 0.4, 11.5],
+      "mesh": {
+        "shape": "box",
+        "texture": "assets/surfaces/metal.webp",
+        "tile": 4,
+        "color": "#aeb6bd",
+        "bevel": 0.05
+      },
+      "body": {}
+    },
+    {
+      "id": "jump-pad-2",
+      "name": "Jump Pad",
+      "position": [-9.5, 0.08, -13.5],
+      "scale": [1.7, 0.16, 1.7],
+      "mesh": {
+        "shape": "cylinder",
+        "color": "#ff9d2a",
+        "glow": 5,
+        "bevel": 0.03
+      },
+      "body": {
+        "trigger": true
+      },
+      "scripts": [
+        {
+          "file": "scripts/jumppad.js"
+        }
+      ]
+    },
+    {
+      "id": "cover-6",
+      "name": "Cover",
+      "tags": ["solid"],
+      "position": [-8, 0.75, -8],
+      "scale": [2, 1.5, 2],
+      "mesh": {
+        "shape": "box",
+        "texture": "assets/surfaces/block.webp",
+        "tile": 1.5,
+        "bevel": 0.045
+      },
+      "body": {}
+    },
+    {
+      "id": "green-room-wall-1",
+      "name": "Green Room Wall",
+      "tags": ["solid"],
+      "position": [11.5, 1.75, 14.875],
+      "scale": [0.5, 3.5, 7.25],
+      "mesh": {
+        "shape": "box",
+        "texture": "assets/surfaces/wall.webp",
+        "tile": 4,
+        "bevel": 0.035
+      },
+      "body": {}
+    },
+    {
+      "id": "green-room-wall-2",
+      "name": "Green Room Wall",
+      "tags": ["solid"],
+      "position": [11.5, 1.75, 22.125],
+      "scale": [0.5, 3.5, 1.25],
+      "mesh": {
+        "shape": "box",
+        "texture": "assets/surfaces/wall.webp",
+        "tile": 4,
+        "bevel": 0.035
+      },
+      "body": {}
+    },
+    {
+      "id": "green-room-door-top-1",
+      "name": "Green Room Door Top",
+      "tags": ["solid"],
+      "position": [11.5, 3.05, 20],
+      "scale": [0.5, 0.9, 3],
+      "mesh": {
+        "shape": "box",
+        "texture": "assets/surfaces/metal.webp",
+        "tile": 4,
+        "bevel": 0.03
+      },
+      "body": {}
+    },
+    {
+      "id": "green-room-wall-3",
+      "name": "Green Room Wall",
+      "tags": ["solid"],
+      "position": [12.125, 1.75, 11.5],
+      "scale": [0.75, 3.5, 0.5],
+      "mesh": {
+        "shape": "box",
+        "texture": "assets/surfaces/wall.webp",
+        "tile": 4,
+        "bevel": 0.035
+      },
+      "body": {}
+    },
+    {
+      "id": "green-room-wall-4",
+      "name": "Green Room Wall",
+      "tags": ["solid"],
+      "position": [18.875, 1.75, 11.5],
+      "scale": [6.75, 3.5, 0.5],
+      "mesh": {
+        "shape": "box",
+        "texture": "assets/surfaces/wall.webp",
+        "tile": 4,
+        "bevel": 0.035
+      },
+      "body": {}
+    },
+    {
+      "id": "green-room-door-top-2",
+      "name": "Green Room Door Top",
+      "tags": ["solid"],
+      "position": [14, 3.05, 11.5],
+      "scale": [3, 0.9, 0.5],
+      "mesh": {
+        "shape": "box",
+        "texture": "assets/surfaces/metal.webp",
+        "tile": 4,
+        "bevel": 0.03
+      },
+      "body": {}
+    },
+    {
+      "id": "green-room-wall-5",
+      "name": "Green Room Wall",
+      "tags": ["solid"],
+      "position": [22.5, 1.75, 12.125],
+      "scale": [0.5, 3.5, 1.75],
+      "mesh": {
+        "shape": "box",
+        "texture": "assets/surfaces/wall.webp",
+        "tile": 4,
+        "bevel": 0.035
+      },
+      "body": {}
+    },
+    {
+      "id": "green-room-wall-6",
+      "name": "Green Room Wall",
+      "tags": ["solid"],
+      "position": [22.5, 1.75, 18.875],
+      "scale": [0.5, 3.5, 7.75],
+      "mesh": {
+        "shape": "box",
+        "texture": "assets/surfaces/wall.webp",
+        "tile": 4,
+        "bevel": 0.035
+      },
+      "body": {}
+    },
+    {
+      "id": "green-room-door-top-3",
+      "name": "Green Room Door Top",
+      "tags": ["solid"],
+      "position": [22.5, 3.05, 14],
+      "scale": [0.5, 0.9, 2],
+      "mesh": {
+        "shape": "box",
+        "texture": "assets/surfaces/metal.webp",
+        "tile": 4,
+        "bevel": 0.03
+      },
+      "body": {}
+    },
+    {
+      "id": "green-room-wall-7",
+      "name": "Green Room Wall",
+      "tags": ["solid"],
+      "position": [17, 1.75, 22.5],
+      "scale": [10.5, 3.5, 0.5],
+      "mesh": {
+        "shape": "box",
+        "texture": "assets/surfaces/wall.webp",
+        "tile": 4,
+        "bevel": 0.035
+      },
+      "body": {}
+    },
+    {
+      "id": "green-room-divider-1",
+      "name": "Green Room Divider",
+      "tags": ["solid"],
+      "position": [18, 1.75, 14.125],
+      "scale": [0.4, 3.5, 4.75],
+      "mesh": {
+        "shape": "box",
+        "texture": "assets/surfaces/metal.webp",
+        "tile": 4,
+        "bevel": 0.03
+      },
+      "body": {}
+    },
+    {
+      "id": "green-room-crate-1",
+      "name": "Green Room Crate",
+      "tags": ["solid"],
+      "position": [20.75, 0.75, 20.75],
+      "scale": [1.5, 1.5, 1.5],
+      "mesh": {
+        "shape": "box",
+        "texture": "assets/surfaces/block.webp",
+        "tile": 1.5,
+        "bevel": 0.045
+      },
+      "body": {}
+    },
+    {
+      "id": "green-room-roof-1",
+      "name": "Green Room Roof",
+      "tags": ["solid"],
+      "position": [17, 3.7, 17],
+      "scale": [11.5, 0.4, 11.5],
+      "mesh": {
+        "shape": "box",
+        "texture": "assets/surfaces/metal.webp",
+        "tile": 4,
+        "color": "#aeb6bd",
+        "bevel": 0.05
+      },
+      "body": {}
+    },
+    {
+      "id": "jump-pad-3",
+      "name": "Jump Pad",
+      "position": [9.5, 0.08, 13.5],
+      "scale": [1.7, 0.16, 1.7],
+      "mesh": {
+        "shape": "cylinder",
+        "color": "#ff9d2a",
+        "glow": 5,
+        "bevel": 0.03
+      },
+      "body": {
+        "trigger": true
+      },
+      "scripts": [
+        {
+          "file": "scripts/jumppad.js"
+        }
+      ]
+    },
+    {
+      "id": "cover-7",
+      "name": "Cover",
+      "tags": ["solid"],
+      "position": [8, 0.75, 8],
+      "scale": [2, 1.5, 2],
+      "mesh": {
+        "shape": "box",
+        "texture": "assets/surfaces/block.webp",
+        "tile": 1.5,
+        "bevel": 0.045
+      },
+      "body": {}
+    },
+    {
+      "id": "yellow-room-wall-1",
+      "name": "Yellow Room Wall",
+      "tags": ["solid"],
+      "position": [-11.5, 1.75, 14.875],
+      "scale": [0.5, 3.5, 7.25],
+      "mesh": {
+        "shape": "box",
+        "texture": "assets/surfaces/wall.webp",
+        "tile": 4,
+        "bevel": 0.035
+      },
+      "body": {}
+    },
+    {
+      "id": "yellow-room-wall-2",
+      "name": "Yellow Room Wall",
+      "tags": ["solid"],
+      "position": [-11.5, 1.75, 22.125],
+      "scale": [0.5, 3.5, 1.25],
+      "mesh": {
+        "shape": "box",
+        "texture": "assets/surfaces/wall.webp",
+        "tile": 4,
+        "bevel": 0.035
+      },
+      "body": {}
+    },
+    {
+      "id": "yellow-room-door-top-1",
+      "name": "Yellow Room Door Top",
+      "tags": ["solid"],
+      "position": [-11.5, 3.05, 20],
+      "scale": [0.5, 0.9, 3],
+      "mesh": {
+        "shape": "box",
+        "texture": "assets/surfaces/metal.webp",
+        "tile": 4,
+        "bevel": 0.03
+      },
+      "body": {}
+    },
+    {
+      "id": "yellow-room-wall-3",
+      "name": "Yellow Room Wall",
+      "tags": ["solid"],
+      "position": [-12.125, 1.75, 11.5],
+      "scale": [0.75, 3.5, 0.5],
+      "mesh": {
+        "shape": "box",
+        "texture": "assets/surfaces/wall.webp",
+        "tile": 4,
+        "bevel": 0.035
+      },
+      "body": {}
+    },
+    {
+      "id": "yellow-room-wall-4",
+      "name": "Yellow Room Wall",
+      "tags": ["solid"],
+      "position": [-18.875, 1.75, 11.5],
+      "scale": [6.75, 3.5, 0.5],
+      "mesh": {
+        "shape": "box",
+        "texture": "assets/surfaces/wall.webp",
+        "tile": 4,
+        "bevel": 0.035
+      },
+      "body": {}
+    },
+    {
+      "id": "yellow-room-door-top-2",
+      "name": "Yellow Room Door Top",
+      "tags": ["solid"],
+      "position": [-14, 3.05, 11.5],
+      "scale": [3, 0.9, 0.5],
+      "mesh": {
+        "shape": "box",
+        "texture": "assets/surfaces/metal.webp",
+        "tile": 4,
+        "bevel": 0.03
+      },
+      "body": {}
+    },
+    {
+      "id": "yellow-room-wall-5",
+      "name": "Yellow Room Wall",
+      "tags": ["solid"],
+      "position": [-22.5, 1.75, 12.125],
+      "scale": [0.5, 3.5, 1.75],
+      "mesh": {
+        "shape": "box",
+        "texture": "assets/surfaces/wall.webp",
+        "tile": 4,
+        "bevel": 0.035
+      },
+      "body": {}
+    },
+    {
+      "id": "yellow-room-wall-6",
+      "name": "Yellow Room Wall",
+      "tags": ["solid"],
+      "position": [-22.5, 1.75, 18.875],
+      "scale": [0.5, 3.5, 7.75],
+      "mesh": {
+        "shape": "box",
+        "texture": "assets/surfaces/wall.webp",
+        "tile": 4,
+        "bevel": 0.035
+      },
+      "body": {}
+    },
+    {
+      "id": "yellow-room-door-top-3",
+      "name": "Yellow Room Door Top",
+      "tags": ["solid"],
+      "position": [-22.5, 3.05, 14],
+      "scale": [0.5, 0.9, 2],
+      "mesh": {
+        "shape": "box",
+        "texture": "assets/surfaces/metal.webp",
+        "tile": 4,
+        "bevel": 0.03
+      },
+      "body": {}
+    },
+    {
+      "id": "yellow-room-wall-7",
+      "name": "Yellow Room Wall",
+      "tags": ["solid"],
+      "position": [-17, 1.75, 22.5],
+      "scale": [10.5, 3.5, 0.5],
+      "mesh": {
+        "shape": "box",
+        "texture": "assets/surfaces/wall.webp",
+        "tile": 4,
+        "bevel": 0.035
+      },
+      "body": {}
+    },
+    {
+      "id": "yellow-room-divider-1",
+      "name": "Yellow Room Divider",
+      "tags": ["solid"],
+      "position": [-18, 1.75, 14.125],
+      "scale": [0.4, 3.5, 4.75],
+      "mesh": {
+        "shape": "box",
+        "texture": "assets/surfaces/metal.webp",
+        "tile": 4,
+        "bevel": 0.03
+      },
+      "body": {}
+    },
+    {
+      "id": "yellow-room-crate-1",
+      "name": "Yellow Room Crate",
+      "tags": ["solid"],
+      "position": [-20.75, 0.75, 20.75],
+      "scale": [1.5, 1.5, 1.5],
+      "mesh": {
+        "shape": "box",
+        "texture": "assets/surfaces/block.webp",
+        "tile": 1.5,
+        "bevel": 0.045
+      },
+      "body": {}
+    },
+    {
+      "id": "yellow-room-roof-1",
+      "name": "Yellow Room Roof",
+      "tags": ["solid"],
+      "position": [-17, 3.7, 17],
+      "scale": [11.5, 0.4, 11.5],
+      "mesh": {
+        "shape": "box",
+        "texture": "assets/surfaces/metal.webp",
+        "tile": 4,
+        "color": "#aeb6bd",
+        "bevel": 0.05
+      },
+      "body": {}
+    },
+    {
+      "id": "jump-pad-4",
+      "name": "Jump Pad",
+      "position": [-9.5, 0.08, 13.5],
+      "scale": [1.7, 0.16, 1.7],
+      "mesh": {
+        "shape": "cylinder",
+        "color": "#ff9d2a",
+        "glow": 5,
+        "bevel": 0.03
+      },
+      "body": {
+        "trigger": true
+      },
+      "scripts": [
+        {
+          "file": "scripts/jumppad.js"
+        }
+      ]
+    },
+    {
+      "id": "cover-8",
+      "name": "Cover",
+      "tags": ["solid"],
+      "position": [-8, 0.75, 8],
+      "scale": [2, 1.5, 2],
+      "mesh": {
+        "shape": "box",
+        "texture": "assets/surfaces/block.webp",
+        "tile": 1.5,
+        "bevel": 0.045
+      },
+      "body": {}
+    },
+    {
+      "id": "tunnel-wall-1",
+      "name": "Tunnel Wall",
+      "tags": ["solid"],
+      "position": [3, 1.3, -20.5],
+      "scale": [0.5, 2.6, 5],
+      "mesh": {
+        "shape": "box",
+        "texture": "assets/surfaces/wall.webp",
+        "tile": 4,
+        "bevel": 0.035
+      },
+      "body": {}
+    },
+    {
+      "id": "low-wall-1",
+      "name": "Low Wall",
+      "tags": ["solid"],
+      "position": [5, 0.7, -15.5],
+      "scale": [4, 1.4, 0.6],
+      "mesh": {
+        "shape": "box",
+        "texture": "assets/surfaces/wall.webp",
+        "tile": 4,
+        "bevel": 0.035
+      },
+      "body": {}
+    },
+    {
+      "id": "pillar-1",
+      "name": "Pillar",
+      "tags": ["solid"],
+      "position": [5, 2.5, 20],
+      "scale": [1.2, 5, 1.2],
+      "mesh": {
+        "shape": "cylinder",
+        "texture": "assets/surfaces/wall.webp",
+        "tile": 4,
+        "bevel": 0.05
+      },
+      "body": {}
+    },
+    {
+      "id": "low-wall-2",
+      "name": "Low Wall",
+      "tags": ["solid"],
+      "position": [4, 0.7, 16],
+      "scale": [4, 1.4, 0.6],
+      "mesh": {
+        "shape": "box",
+        "texture": "assets/surfaces/wall.webp",
+        "tile": 4,
+        "bevel": 0.035
+      },
+      "body": {}
+    },
+    {
+      "id": "tunnel-wall-2",
+      "name": "Tunnel Wall",
+      "tags": ["solid"],
+      "position": [-3, 1.3, -20.5],
+      "scale": [0.5, 2.6, 5],
+      "mesh": {
+        "shape": "box",
+        "texture": "assets/surfaces/wall.webp",
+        "tile": 4,
+        "bevel": 0.035
+      },
+      "body": {}
+    },
+    {
+      "id": "low-wall-3",
+      "name": "Low Wall",
+      "tags": ["solid"],
+      "position": [-5, 0.7, -15.5],
+      "scale": [4, 1.4, 0.6],
+      "mesh": {
+        "shape": "box",
+        "texture": "assets/surfaces/wall.webp",
+        "tile": 4,
+        "bevel": 0.035
+      },
+      "body": {}
+    },
+    {
+      "id": "pillar-2",
+      "name": "Pillar",
+      "tags": ["solid"],
+      "position": [-5, 2.5, 20],
+      "scale": [1.2, 5, 1.2],
+      "mesh": {
+        "shape": "cylinder",
+        "texture": "assets/surfaces/wall.webp",
+        "tile": 4,
+        "bevel": 0.05
+      },
+      "body": {}
+    },
+    {
+      "id": "low-wall-4",
+      "name": "Low Wall",
+      "tags": ["solid"],
+      "position": [-4, 0.7, 16],
+      "scale": [4, 1.4, 0.6],
+      "mesh": {
+        "shape": "box",
+        "texture": "assets/surfaces/wall.webp",
+        "tile": 4,
+        "bevel": 0.035
+      },
+      "body": {}
+    },
+    {
+      "id": "tunnel-roof-1",
+      "name": "Tunnel Roof",
+      "tags": ["solid"],
+      "position": [0, 2.8, -20.5],
+      "scale": [6.5, 0.4, 5],
+      "mesh": {
+        "shape": "box",
+        "texture": "assets/surfaces/metal.webp",
+        "tile": 4,
+        "color": "#aeb6bd",
+        "bevel": 0.05
+      },
+      "body": {}
+    },
+    {
+      "id": "pillar-3",
+      "name": "Pillar",
+      "tags": ["solid"],
+      "position": [0, 2.5, 21.5],
+      "scale": [1.2, 5, 1.2],
+      "mesh": {
+        "shape": "cylinder",
+        "texture": "assets/surfaces/wall.webp",
+        "tile": 4,
+        "bevel": 0.05
+      },
+      "body": {}
+    },
+    {
+      "id": "loose-crate-1",
+      "name": "Loose Crate",
+      "tags": ["crate"],
+      "position": [8, 0.5, 21],
+      "mesh": {
+        "shape": "box",
+        "texture": "assets/surfaces/crate.webp",
+        "tile": 1,
+        "bevel": 0.035
+      },
+      "body": {
+        "type": "dynamic",
+        "mass": 0.5,
+        "friction": 0.4
+      }
+    },
+    {
+      "id": "loose-crate-2",
+      "name": "Loose Crate",
+      "tags": ["crate"],
+      "position": [8, 1.5, 21],
+      "mesh": {
+        "shape": "box",
+        "texture": "assets/surfaces/crate.webp",
+        "tile": 1,
+        "bevel": 0.035
+      },
+      "body": {
+        "type": "dynamic",
+        "mass": 0.5,
+        "friction": 0.4
+      }
+    },
+    {
+      "id": "loose-crate-3",
+      "name": "Loose Crate",
+      "tags": ["crate"],
+      "position": [-8, 0.5, 21],
+      "mesh": {
+        "shape": "box",
+        "texture": "assets/surfaces/crate.webp",
+        "tile": 1,
+        "bevel": 0.035
+      },
+      "body": {
+        "type": "dynamic",
+        "mass": 0.5,
+        "friction": 0.4
+      }
+    },
+    {
+      "id": "loose-crate-4",
+      "name": "Loose Crate",
+      "tags": ["crate"],
+      "position": [7, 0.5, -21],
+      "mesh": {
+        "shape": "box",
+        "texture": "assets/surfaces/crate.webp",
+        "tile": 1,
+        "bevel": 0.035
+      },
+      "body": {
+        "type": "dynamic",
+        "mass": 0.5,
+        "friction": 0.4
+      }
+    },
+    {
+      "id": "loose-crate-5",
+      "name": "Loose Crate",
+      "tags": ["crate"],
+      "position": [-7, 0.5, -21],
+      "mesh": {
+        "shape": "box",
+        "texture": "assets/surfaces/crate.webp",
+        "tile": 1,
+        "bevel": 0.035
+      },
+      "body": {
+        "type": "dynamic",
+        "mass": 0.5,
+        "friction": 0.4
+      }
+    },
+    {
+      "id": "loose-crate-6",
+      "name": "Loose Crate",
+      "tags": ["crate"],
+      "position": [-7, 1.5, -21],
+      "mesh": {
+        "shape": "box",
+        "texture": "assets/surfaces/crate.webp",
+        "tile": 1,
+        "bevel": 0.035
+      },
+      "body": {
+        "type": "dynamic",
+        "mass": 0.5,
+        "friction": 0.4
+      }
+    },
+    {
+      "id": "loose-crate-7",
+      "name": "Loose Crate",
+      "tags": ["crate"],
+      "position": [3, 3.5, 3],
+      "mesh": {
+        "shape": "box",
+        "texture": "assets/surfaces/crate.webp",
+        "tile": 1,
+        "bevel": 0.035
+      },
+      "body": {
+        "type": "dynamic",
+        "mass": 0.5,
+        "friction": 0.4
+      }
+    },
+    {
+      "id": "loose-crate-8",
+      "name": "Loose Crate",
+      "tags": ["crate"],
+      "position": [-3, 3.5, -3],
+      "mesh": {
+        "shape": "box",
+        "texture": "assets/surfaces/crate.webp",
+        "tile": 1,
+        "bevel": 0.035
+      },
+      "body": {
+        "type": "dynamic",
+        "mass": 0.5,
+        "friction": 0.4
+      }
+    },
+    {
+      "id": "loose-crate-9",
+      "name": "Loose Crate",
+      "tags": ["crate"],
+      "position": [17, 4.4, 17],
+      "mesh": {
+        "shape": "box",
+        "texture": "assets/surfaces/crate.webp",
+        "tile": 1,
+        "bevel": 0.035
+      },
+      "body": {
+        "type": "dynamic",
+        "mass": 0.5,
+        "friction": 0.4
+      }
+    },
+    {
+      "id": "loose-crate-10",
+      "name": "Loose Crate",
+      "tags": ["crate"],
+      "position": [-17, 4.4, -17],
+      "mesh": {
+        "shape": "box",
+        "texture": "assets/surfaces/crate.webp",
+        "tile": 1,
+        "bevel": 0.035
+      },
+      "body": {
+        "type": "dynamic",
+        "mass": 0.5,
+        "friction": 0.4
+      }
+    },
+    {
+      "id": "loose-crate-11",
+      "name": "Loose Crate",
+      "tags": ["crate"],
+      "position": [17, 4.4, -17],
+      "mesh": {
+        "shape": "box",
+        "texture": "assets/surfaces/crate.webp",
+        "tile": 1,
+        "bevel": 0.035
+      },
+      "body": {
+        "type": "dynamic",
+        "mass": 0.5,
+        "friction": 0.4
+      }
+    },
+    {
+      "id": "loose-crate-12",
+      "name": "Loose Crate",
+      "tags": ["crate"],
+      "position": [-17, 4.4, 17],
+      "mesh": {
+        "shape": "box",
+        "texture": "assets/surfaces/crate.webp",
+        "tile": 1,
+        "bevel": 0.035
+      },
+      "body": {
+        "type": "dynamic",
+        "mass": 0.5,
+        "friction": 0.4
+      }
+    },
+    {
+      "id": "spawn-point-1",
+      "name": "Spawn Point",
+      "tags": ["spawn"],
+      "position": [15.5, 1.2, 17.5],
+      "rotation": [0, 25, 0]
+    },
+    {
+      "id": "spawn-point-2",
+      "name": "Spawn Point",
+      "tags": ["spawn"],
+      "position": [-15.5, 1.2, 17.5],
+      "rotation": [0, -25, 0]
+    },
+    {
+      "id": "spawn-point-3",
+      "name": "Spawn Point",
+      "tags": ["spawn"],
+      "position": [15.5, 1.2, -17.5],
+      "rotation": [0, 155, 0]
+    },
+    {
+      "id": "spawn-point-4",
+      "name": "Spawn Point",
+      "tags": ["spawn"],
+      "position": [-15.5, 1.2, -17.5],
+      "rotation": [0, -155, 0]
+    },
+    {
+      "id": "spawn-point-5",
+      "name": "Spawn Point",
+      "tags": ["spawn"],
+      "position": [21, 1.2, 0],
+      "rotation": [0, 100, 0]
+    },
+    {
+      "id": "spawn-point-6",
+      "name": "Spawn Point",
+      "tags": ["spawn"],
+      "position": [-21, 1.2, 0],
+      "rotation": [0, -100, 0]
+    },
+    {
+      "id": "spawn-point-7",
+      "name": "Spawn Point",
+      "tags": ["spawn"],
+      "position": [0, 1.2, -20],
+      "rotation": [0, 170, 0]
+    },
+    {
+      "id": "spawn-point-8",
+      "name": "Spawn Point",
+      "tags": ["spawn"],
+      "position": [0, 1.2, 18.5],
+      "rotation": [0, -20, 0]
+    },
+    {
+      "id": "rocket-pickup",
+      "name": "Rocket Pickup",
+      "position": [0, 5.5, 0],
+      "scale": [1.6, 1.6, 1.6],
+      "scripts": [
+        {
+          "file": "scripts/pickup.js"
+        }
+      ],
+      "tags": ["pickup"]
+    },
+    {
+      "id": "swarm-pickup",
+      "name": "Swarm Pickup",
+      "tags": ["pickup"],
+      "position": [0, 3, 8],
+      "scale": [1.6, 1.6, 1.6],
+      "scripts": [
+        {
+          "file": "scripts/pickup.js",
+          "props": {
+            "gives": "Swarm Gun",
+            "ammo": 8,
+            "color": "#ffb02e"
+          }
+        }
+      ]
+    },
+    {
+      "id": "rocket-spot-1",
+      "name": "Rocket Spot",
+      "tags": ["rocket-spot"],
+      "position": [0, 5.5, 0]
+    },
+    {
+      "id": "rocket-spot-2",
+      "name": "Rocket Spot",
+      "tags": ["rocket-spot"],
+      "position": [0, 4, -20.5]
+    },
+    {
+      "id": "rocket-spot-3",
+      "name": "Rocket Spot",
+      "tags": ["rocket-spot"],
+      "position": [21, 4, 0]
+    },
+    {
+      "id": "rocket-spot-4",
+      "name": "Rocket Spot",
+      "tags": ["rocket-spot"],
+      "position": [-21, 4, 0]
+    },
+    {
+      "id": "rocket-spot-5",
+      "name": "Rocket Spot",
+      "tags": ["rocket-spot"],
+      "position": [14, 4.9, 14]
+    },
+    {
+      "id": "rocket-spot-6",
+      "name": "Rocket Spot",
+      "tags": ["rocket-spot"],
+      "position": [-14, 4.9, -14]
+    },
+    {
+      "id": "rocket-spot-7",
+      "name": "Rocket Spot",
+      "tags": ["rocket-spot"],
+      "position": [2.5, 1, 2.5]
+    },
+    {
+      "id": "outer-wall-1",
+      "name": "Outer Wall",
+      "tags": ["solid"],
+      "position": [36, 6, 0],
+      "scale": [1, 12, 73],
+      "mesh": {
+        "shape": "box",
+        "texture": "assets/surfaces/wall.webp",
+        "tile": 4,
+        "bevel": 0.035
+      },
+      "body": {}
+    },
+    {
+      "id": "outer-wall-2",
+      "name": "Outer Wall",
+      "tags": ["solid"],
+      "position": [-36, 6, 0],
+      "scale": [1, 12, 73],
+      "mesh": {
+        "shape": "box",
+        "texture": "assets/surfaces/wall.webp",
+        "tile": 4,
+        "bevel": 0.035
+      },
+      "body": {}
+    },
+    {
+      "id": "outer-wall-3",
+      "name": "Outer Wall",
+      "tags": ["solid"],
+      "position": [0, 6, 36],
+      "scale": [71, 12, 1],
+      "mesh": {
+        "shape": "box",
+        "texture": "assets/surfaces/wall.webp",
+        "tile": 4,
+        "bevel": 0.035
+      },
+      "body": {}
+    },
+    {
+      "id": "outer-wall-4",
+      "name": "Outer Wall",
+      "tags": ["solid"],
+      "position": [0, 6, -36],
+      "scale": [71, 12, 1],
+      "mesh": {
+        "shape": "box",
+        "texture": "assets/surfaces/wall.webp",
+        "tile": 4,
+        "bevel": 0.035
+      },
+      "body": {}
+    },
+    {
+      "id": "ruined-wall-1",
+      "name": "Ruined Wall",
+      "tags": ["solid"],
+      "position": [26, 1.1, 12],
+      "scale": [0.6, 2.2, 8],
+      "mesh": {
+        "shape": "box",
+        "texture": "assets/surfaces/wall.webp",
+        "tile": 4,
+        "bevel": 0.035
+      },
+      "body": {}
+    },
+    {
+      "id": "ruined-wall-2",
+      "name": "Ruined Wall",
+      "tags": ["solid"],
+      "position": [15, 1.1, 26],
+      "scale": [8, 2.2, 0.6],
+      "mesh": {
+        "shape": "box",
+        "texture": "assets/surfaces/wall.webp",
+        "tile": 4,
+        "bevel": 0.035
+      },
+      "body": {}
+    },
+    {
+      "id": "lookout-1",
+      "name": "Lookout",
+      "tags": ["solid"],
+      "position": [30.5, 3.8, 30.5],
+      "scale": [5.8, 0.4, 5.8],
+      "mesh": {
+        "shape": "cylinder",
+        "texture": "assets/surfaces/tread.webp",
+        "tile": 1,
+        "bevel": 0.03
+      },
+      "body": {}
+    },
+    {
+      "id": "lookout-leg-1",
+      "name": "Lookout Leg",
+      "tags": ["solid"],
+      "position": [32.25, 1.8, 32.25],
+      "scale": [0.6, 3.6, 0.6],
+      "mesh": {
+        "shape": "cylinder",
+        "texture": "assets/surfaces/steel.webp",
+        "tile": 2,
+        "bevel": 0.03
+      },
+      "body": {}
+    },
+    {
+      "id": "lookout-leg-2",
+      "name": "Lookout Leg",
+      "tags": ["solid"],
+      "position": [32.25, 1.8, 28.75],
+      "scale": [0.6, 3.6, 0.6],
+      "mesh": {
+        "shape": "cylinder",
+        "texture": "assets/surfaces/steel.webp",
+        "tile": 2,
+        "bevel": 0.03
+      },
+      "body": {}
+    },
+    {
+      "id": "lookout-leg-3",
+      "name": "Lookout Leg",
+      "tags": ["solid"],
+      "position": [28.75, 1.8, 32.25],
+      "scale": [0.6, 3.6, 0.6],
+      "mesh": {
+        "shape": "cylinder",
+        "texture": "assets/surfaces/steel.webp",
+        "tile": 2,
+        "bevel": 0.03
+      },
+      "body": {}
+    },
+    {
+      "id": "lookout-leg-4",
+      "name": "Lookout Leg",
+      "tags": ["solid"],
+      "position": [28.75, 1.8, 28.75],
+      "scale": [0.6, 3.6, 0.6],
+      "mesh": {
+        "shape": "cylinder",
+        "texture": "assets/surfaces/steel.webp",
+        "tile": 2,
+        "bevel": 0.03
+      },
+      "body": {}
+    },
+    {
+      "id": "lookout-ramp-1",
+      "name": "Lookout Ramp",
+      "tags": ["solid"],
+      "position": [30.5, 2, 23.5],
+      "rotation": [0, 180, 0],
+      "scale": [2.6, 4, 9],
+      "mesh": {
+        "shape": "ramp",
+        "texture": "assets/surfaces/tread.webp",
+        "tile": 1
+      },
+      "body": {}
+    },
+    {
+      "id": "lookout-cover-1",
+      "name": "Lookout Cover",
+      "tags": ["solid"],
+      "position": [32.1, 4.65, 32.1],
+      "scale": [1.3, 1.3, 1.3],
+      "mesh": {
+        "shape": "cylinder",
+        "texture": "assets/surfaces/metal.webp",
+        "tile": 2,
+        "bevel": 0.05
+      },
+      "body": {}
+    },
+    {
+      "id": "canyon-wall-1",
+      "name": "Canyon Wall",
+      "tags": ["solid"],
+      "position": [28.5, 1.5, 4.75],
+      "scale": [1, 3, 6.5],
+      "mesh": {
+        "shape": "box",
+        "texture": "assets/surfaces/wall.webp",
+        "tile": 4,
+        "bevel": 0.035
+      },
+      "body": {}
+    },
+    {
+      "id": "canyon-wall-2",
+      "name": "Canyon Wall",
+      "tags": ["solid"],
+      "position": [32.5, 1.5, 4.75],
+      "scale": [1, 3, 6.5],
+      "mesh": {
+        "shape": "box",
+        "texture": "assets/surfaces/wall.webp",
+        "tile": 4,
+        "bevel": 0.035
+      },
+      "body": {}
+    },
+    {
+      "id": "cover-9",
+      "name": "Cover",
+      "tags": ["solid"],
+      "position": [22, 0.75, 30],
+      "scale": [2, 1.5, 2],
+      "mesh": {
+        "shape": "box",
+        "texture": "assets/surfaces/block.webp",
+        "tile": 1.5,
+        "bevel": 0.045
+      },
+      "body": {}
+    },
+    {
+      "id": "cover-10",
+      "name": "Cover",
+      "tags": ["solid"],
+      "position": [14, 0.75, 31.5],
+      "scale": [3, 1.5, 1.5],
+      "mesh": {
+        "shape": "box",
+        "texture": "assets/surfaces/block.webp",
+        "tile": 1.5,
+        "bevel": 0.045
+      },
+      "body": {}
+    },
+    {
+      "id": "ruined-wall-3",
+      "name": "Ruined Wall",
+      "tags": ["solid"],
+      "position": [26, 1.1, -12],
+      "scale": [0.6, 2.2, 8],
+      "mesh": {
+        "shape": "box",
+        "texture": "assets/surfaces/wall.webp",
+        "tile": 4,
+        "bevel": 0.035
+      },
+      "body": {}
+    },
+    {
+      "id": "ruined-wall-4",
+      "name": "Ruined Wall",
+      "tags": ["solid"],
+      "position": [15, 1.1, -26],
+      "scale": [8, 2.2, 0.6],
+      "mesh": {
+        "shape": "box",
+        "texture": "assets/surfaces/wall.webp",
+        "tile": 4,
+        "bevel": 0.035
+      },
+      "body": {}
+    },
+    {
+      "id": "lookout-2",
+      "name": "Lookout",
+      "tags": ["solid"],
+      "position": [30.5, 3.8, -30.5],
+      "scale": [5.8, 0.4, 5.8],
+      "mesh": {
+        "shape": "cylinder",
+        "texture": "assets/surfaces/tread.webp",
+        "tile": 1,
+        "bevel": 0.03
+      },
+      "body": {}
+    },
+    {
+      "id": "lookout-leg-5",
+      "name": "Lookout Leg",
+      "tags": ["solid"],
+      "position": [32.25, 1.8, -28.75],
+      "scale": [0.6, 3.6, 0.6],
+      "mesh": {
+        "shape": "cylinder",
+        "texture": "assets/surfaces/steel.webp",
+        "tile": 2,
+        "bevel": 0.03
+      },
+      "body": {}
+    },
+    {
+      "id": "lookout-leg-6",
+      "name": "Lookout Leg",
+      "tags": ["solid"],
+      "position": [32.25, 1.8, -32.25],
+      "scale": [0.6, 3.6, 0.6],
+      "mesh": {
+        "shape": "cylinder",
+        "texture": "assets/surfaces/steel.webp",
+        "tile": 2,
+        "bevel": 0.03
+      },
+      "body": {}
+    },
+    {
+      "id": "lookout-leg-7",
+      "name": "Lookout Leg",
+      "tags": ["solid"],
+      "position": [28.75, 1.8, -28.75],
+      "scale": [0.6, 3.6, 0.6],
+      "mesh": {
+        "shape": "cylinder",
+        "texture": "assets/surfaces/steel.webp",
+        "tile": 2,
+        "bevel": 0.03
+      },
+      "body": {}
+    },
+    {
+      "id": "lookout-leg-8",
+      "name": "Lookout Leg",
+      "tags": ["solid"],
+      "position": [28.75, 1.8, -32.25],
+      "scale": [0.6, 3.6, 0.6],
+      "mesh": {
+        "shape": "cylinder",
+        "texture": "assets/surfaces/steel.webp",
+        "tile": 2,
+        "bevel": 0.03
+      },
+      "body": {}
+    },
+    {
+      "id": "lookout-ramp-2",
+      "name": "Lookout Ramp",
+      "tags": ["solid"],
+      "position": [30.5, 2, -23.5],
+      "scale": [2.6, 4, 9],
+      "mesh": {
+        "shape": "ramp",
+        "texture": "assets/surfaces/tread.webp",
+        "tile": 1
+      },
+      "body": {}
+    },
+    {
+      "id": "lookout-cover-2",
+      "name": "Lookout Cover",
+      "tags": ["solid"],
+      "position": [32.1, 4.65, -32.1],
+      "scale": [1.3, 1.3, 1.3],
+      "mesh": {
+        "shape": "cylinder",
+        "texture": "assets/surfaces/metal.webp",
+        "tile": 2,
+        "bevel": 0.05
+      },
+      "body": {}
+    },
+    {
+      "id": "canyon-wall-3",
+      "name": "Canyon Wall",
+      "tags": ["solid"],
+      "position": [28.5, 1.5, -4.75],
+      "scale": [1, 3, 6.5],
+      "mesh": {
+        "shape": "box",
+        "texture": "assets/surfaces/wall.webp",
+        "tile": 4,
+        "bevel": 0.035
+      },
+      "body": {}
+    },
+    {
+      "id": "canyon-wall-4",
+      "name": "Canyon Wall",
+      "tags": ["solid"],
+      "position": [32.5, 1.5, -4.75],
+      "scale": [1, 3, 6.5],
+      "mesh": {
+        "shape": "box",
+        "texture": "assets/surfaces/wall.webp",
+        "tile": 4,
+        "bevel": 0.035
+      },
+      "body": {}
+    },
+    {
+      "id": "cover-11",
+      "name": "Cover",
+      "tags": ["solid"],
+      "position": [22, 0.75, -30],
+      "scale": [2, 1.5, 2],
+      "mesh": {
+        "shape": "box",
+        "texture": "assets/surfaces/block.webp",
+        "tile": 1.5,
+        "bevel": 0.045
+      },
+      "body": {}
+    },
+    {
+      "id": "cover-12",
+      "name": "Cover",
+      "tags": ["solid"],
+      "position": [14, 0.75, -31.5],
+      "scale": [3, 1.5, 1.5],
+      "mesh": {
+        "shape": "box",
+        "texture": "assets/surfaces/block.webp",
+        "tile": 1.5,
+        "bevel": 0.045
+      },
+      "body": {}
+    },
+    {
+      "id": "canyon-bridge-1",
+      "name": "Canyon Bridge",
+      "tags": ["solid"],
+      "position": [30.5, 2.8, 4.75],
+      "scale": [3, 0.4, 3],
+      "mesh": {
+        "shape": "box",
+        "texture": "assets/surfaces/tread.webp",
+        "tile": 1,
+        "bevel": 0.03
+      },
+      "body": {}
+    },
+    {
+      "id": "canyon-bridge-2",
+      "name": "Canyon Bridge",
+      "tags": ["solid"],
+      "position": [30.5, 2.8, -4.75],
+      "scale": [3, 0.4, 3],
+      "mesh": {
+        "shape": "box",
+        "texture": "assets/surfaces/tread.webp",
+        "tile": 1,
+        "bevel": 0.03
+      },
+      "body": {}
+    },
+    {
+      "id": "ruined-wall-5",
+      "name": "Ruined Wall",
+      "tags": ["solid"],
+      "position": [-26, 1.1, 12],
+      "scale": [0.6, 2.2, 8],
+      "mesh": {
+        "shape": "box",
+        "texture": "assets/surfaces/wall.webp",
+        "tile": 4,
+        "bevel": 0.035
+      },
+      "body": {}
+    },
+    {
+      "id": "ruined-wall-6",
+      "name": "Ruined Wall",
+      "tags": ["solid"],
+      "position": [-15, 1.1, 26],
+      "scale": [8, 2.2, 0.6],
+      "mesh": {
+        "shape": "box",
+        "texture": "assets/surfaces/wall.webp",
+        "tile": 4,
+        "bevel": 0.035
+      },
+      "body": {}
+    },
+    {
+      "id": "lookout-3",
+      "name": "Lookout",
+      "tags": ["solid"],
+      "position": [-30.5, 3.8, 30.5],
+      "scale": [5.8, 0.4, 5.8],
+      "mesh": {
+        "shape": "cylinder",
+        "texture": "assets/surfaces/tread.webp",
+        "tile": 1,
+        "bevel": 0.03
+      },
+      "body": {}
+    },
+    {
+      "id": "lookout-leg-9",
+      "name": "Lookout Leg",
+      "tags": ["solid"],
+      "position": [-28.75, 1.8, 32.25],
+      "scale": [0.6, 3.6, 0.6],
+      "mesh": {
+        "shape": "cylinder",
+        "texture": "assets/surfaces/steel.webp",
+        "tile": 2,
+        "bevel": 0.03
+      },
+      "body": {}
+    },
+    {
+      "id": "lookout-leg-10",
+      "name": "Lookout Leg",
+      "tags": ["solid"],
+      "position": [-28.75, 1.8, 28.75],
+      "scale": [0.6, 3.6, 0.6],
+      "mesh": {
+        "shape": "cylinder",
+        "texture": "assets/surfaces/steel.webp",
+        "tile": 2,
+        "bevel": 0.03
+      },
+      "body": {}
+    },
+    {
+      "id": "lookout-leg-11",
+      "name": "Lookout Leg",
+      "tags": ["solid"],
+      "position": [-32.25, 1.8, 32.25],
+      "scale": [0.6, 3.6, 0.6],
+      "mesh": {
+        "shape": "cylinder",
+        "texture": "assets/surfaces/steel.webp",
+        "tile": 2,
+        "bevel": 0.03
+      },
+      "body": {}
+    },
+    {
+      "id": "lookout-leg-12",
+      "name": "Lookout Leg",
+      "tags": ["solid"],
+      "position": [-32.25, 1.8, 28.75],
+      "scale": [0.6, 3.6, 0.6],
+      "mesh": {
+        "shape": "cylinder",
+        "texture": "assets/surfaces/steel.webp",
+        "tile": 2,
+        "bevel": 0.03
+      },
+      "body": {}
+    },
+    {
+      "id": "lookout-ramp-3",
+      "name": "Lookout Ramp",
+      "tags": ["solid"],
+      "position": [-30.5, 2, 23.5],
+      "rotation": [0, 180, 0],
+      "scale": [2.6, 4, 9],
+      "mesh": {
+        "shape": "ramp",
+        "texture": "assets/surfaces/tread.webp",
+        "tile": 1
+      },
+      "body": {}
+    },
+    {
+      "id": "lookout-cover-3",
+      "name": "Lookout Cover",
+      "tags": ["solid"],
+      "position": [-32.1, 4.65, 32.1],
+      "scale": [1.3, 1.3, 1.3],
+      "mesh": {
+        "shape": "cylinder",
+        "texture": "assets/surfaces/metal.webp",
+        "tile": 2,
+        "bevel": 0.05
+      },
+      "body": {}
+    },
+    {
+      "id": "canyon-wall-5",
+      "name": "Canyon Wall",
+      "tags": ["solid"],
+      "position": [-28.5, 1.5, 4.75],
+      "scale": [1, 3, 6.5],
+      "mesh": {
+        "shape": "box",
+        "texture": "assets/surfaces/wall.webp",
+        "tile": 4,
+        "bevel": 0.035
+      },
+      "body": {}
+    },
+    {
+      "id": "canyon-wall-6",
+      "name": "Canyon Wall",
+      "tags": ["solid"],
+      "position": [-32.5, 1.5, 4.75],
+      "scale": [1, 3, 6.5],
+      "mesh": {
+        "shape": "box",
+        "texture": "assets/surfaces/wall.webp",
+        "tile": 4,
+        "bevel": 0.035
+      },
+      "body": {}
+    },
+    {
+      "id": "cover-13",
+      "name": "Cover",
+      "tags": ["solid"],
+      "position": [-22, 0.75, 30],
+      "scale": [2, 1.5, 2],
+      "mesh": {
+        "shape": "box",
+        "texture": "assets/surfaces/block.webp",
+        "tile": 1.5,
+        "bevel": 0.045
+      },
+      "body": {}
+    },
+    {
+      "id": "cover-14",
+      "name": "Cover",
+      "tags": ["solid"],
+      "position": [-14, 0.75, 31.5],
+      "scale": [3, 1.5, 1.5],
+      "mesh": {
+        "shape": "box",
+        "texture": "assets/surfaces/block.webp",
+        "tile": 1.5,
+        "bevel": 0.045
+      },
+      "body": {}
+    },
+    {
+      "id": "ruined-wall-7",
+      "name": "Ruined Wall",
+      "tags": ["solid"],
+      "position": [-26, 1.1, -12],
+      "scale": [0.6, 2.2, 8],
+      "mesh": {
+        "shape": "box",
+        "texture": "assets/surfaces/wall.webp",
+        "tile": 4,
+        "bevel": 0.035
+      },
+      "body": {}
+    },
+    {
+      "id": "ruined-wall-8",
+      "name": "Ruined Wall",
+      "tags": ["solid"],
+      "position": [-15, 1.1, -26],
+      "scale": [8, 2.2, 0.6],
+      "mesh": {
+        "shape": "box",
+        "texture": "assets/surfaces/wall.webp",
+        "tile": 4,
+        "bevel": 0.035
+      },
+      "body": {}
+    },
+    {
+      "id": "lookout-4",
+      "name": "Lookout",
+      "tags": ["solid"],
+      "position": [-30.5, 3.8, -30.5],
+      "scale": [5.8, 0.4, 5.8],
+      "mesh": {
+        "shape": "cylinder",
+        "texture": "assets/surfaces/tread.webp",
+        "tile": 1,
+        "bevel": 0.03
+      },
+      "body": {}
+    },
+    {
+      "id": "lookout-leg-13",
+      "name": "Lookout Leg",
+      "tags": ["solid"],
+      "position": [-28.75, 1.8, -28.75],
+      "scale": [0.6, 3.6, 0.6],
+      "mesh": {
+        "shape": "cylinder",
+        "texture": "assets/surfaces/steel.webp",
+        "tile": 2,
+        "bevel": 0.03
+      },
+      "body": {}
+    },
+    {
+      "id": "lookout-leg-14",
+      "name": "Lookout Leg",
+      "tags": ["solid"],
+      "position": [-28.75, 1.8, -32.25],
+      "scale": [0.6, 3.6, 0.6],
+      "mesh": {
+        "shape": "cylinder",
+        "texture": "assets/surfaces/steel.webp",
+        "tile": 2,
+        "bevel": 0.03
+      },
+      "body": {}
+    },
+    {
+      "id": "lookout-leg-15",
+      "name": "Lookout Leg",
+      "tags": ["solid"],
+      "position": [-32.25, 1.8, -28.75],
+      "scale": [0.6, 3.6, 0.6],
+      "mesh": {
+        "shape": "cylinder",
+        "texture": "assets/surfaces/steel.webp",
+        "tile": 2,
+        "bevel": 0.03
+      },
+      "body": {}
+    },
+    {
+      "id": "lookout-leg-16",
+      "name": "Lookout Leg",
+      "tags": ["solid"],
+      "position": [-32.25, 1.8, -32.25],
+      "scale": [0.6, 3.6, 0.6],
+      "mesh": {
+        "shape": "cylinder",
+        "texture": "assets/surfaces/steel.webp",
+        "tile": 2,
+        "bevel": 0.03
+      },
+      "body": {}
+    },
+    {
+      "id": "lookout-ramp-4",
+      "name": "Lookout Ramp",
+      "tags": ["solid"],
+      "position": [-30.5, 2, -23.5],
+      "scale": [2.6, 4, 9],
+      "mesh": {
+        "shape": "ramp",
+        "texture": "assets/surfaces/tread.webp",
+        "tile": 1
+      },
+      "body": {}
+    },
+    {
+      "id": "lookout-cover-4",
+      "name": "Lookout Cover",
+      "tags": ["solid"],
+      "position": [-32.1, 4.65, -32.1],
+      "scale": [1.3, 1.3, 1.3],
+      "mesh": {
+        "shape": "cylinder",
+        "texture": "assets/surfaces/metal.webp",
+        "tile": 2,
+        "bevel": 0.05
+      },
+      "body": {}
+    },
+    {
+      "id": "canyon-wall-7",
+      "name": "Canyon Wall",
+      "tags": ["solid"],
+      "position": [-28.5, 1.5, -4.75],
+      "scale": [1, 3, 6.5],
+      "mesh": {
+        "shape": "box",
+        "texture": "assets/surfaces/wall.webp",
+        "tile": 4,
+        "bevel": 0.035
+      },
+      "body": {}
+    },
+    {
+      "id": "canyon-wall-8",
+      "name": "Canyon Wall",
+      "tags": ["solid"],
+      "position": [-32.5, 1.5, -4.75],
+      "scale": [1, 3, 6.5],
+      "mesh": {
+        "shape": "box",
+        "texture": "assets/surfaces/wall.webp",
+        "tile": 4,
+        "bevel": 0.035
+      },
+      "body": {}
+    },
+    {
+      "id": "cover-15",
+      "name": "Cover",
+      "tags": ["solid"],
+      "position": [-22, 0.75, -30],
+      "scale": [2, 1.5, 2],
+      "mesh": {
+        "shape": "box",
+        "texture": "assets/surfaces/block.webp",
+        "tile": 1.5,
+        "bevel": 0.045
+      },
+      "body": {}
+    },
+    {
+      "id": "cover-16",
+      "name": "Cover",
+      "tags": ["solid"],
+      "position": [-14, 0.75, -31.5],
+      "scale": [3, 1.5, 1.5],
+      "mesh": {
+        "shape": "box",
+        "texture": "assets/surfaces/block.webp",
+        "tile": 1.5,
+        "bevel": 0.045
+      },
+      "body": {}
+    },
+    {
+      "id": "canyon-bridge-3",
+      "name": "Canyon Bridge",
+      "tags": ["solid"],
+      "position": [-30.5, 2.8, 4.75],
+      "scale": [3, 0.4, 3],
+      "mesh": {
+        "shape": "box",
+        "texture": "assets/surfaces/tread.webp",
+        "tile": 1,
+        "bevel": 0.03
+      },
+      "body": {}
+    },
+    {
+      "id": "canyon-bridge-4",
+      "name": "Canyon Bridge",
+      "tags": ["solid"],
+      "position": [-30.5, 2.8, -4.75],
+      "scale": [3, 0.4, 3],
+      "mesh": {
+        "shape": "box",
+        "texture": "assets/surfaces/tread.webp",
+        "tile": 1,
+        "bevel": 0.03
+      },
+      "body": {}
+    },
+    {
+      "id": "south-hall-wall-1",
+      "name": "South Hall Wall",
+      "tags": ["solid"],
+      "position": [-7.75, 1.75, 28.25],
+      "scale": [2.5, 3.5, 0.5],
+      "mesh": {
+        "shape": "box",
+        "texture": "assets/surfaces/wall.webp",
+        "tile": 4,
+        "bevel": 0.035
+      },
+      "body": {}
+    },
+    {
+      "id": "south-hall-wall-2",
+      "name": "South Hall Wall",
+      "tags": ["solid"],
+      "position": [0, 1.75, 28.25],
+      "scale": [7, 3.5, 0.5],
+      "mesh": {
+        "shape": "box",
+        "texture": "assets/surfaces/wall.webp",
+        "tile": 4,
+        "bevel": 0.035
+      },
+      "body": {}
+    },
+    {
+      "id": "south-hall-wall-3",
+      "name": "South Hall Wall",
+      "tags": ["solid"],
+      "position": [7.75, 1.75, 28.25],
+      "scale": [2.5, 3.5, 0.5],
+      "mesh": {
+        "shape": "box",
+        "texture": "assets/surfaces/wall.webp",
+        "tile": 4,
+        "bevel": 0.035
+      },
+      "body": {}
+    },
+    {
+      "id": "south-hall-wall-4",
+      "name": "South Hall Wall",
+      "tags": ["solid"],
+      "position": [0, 1.75, 33.75],
+      "scale": [18, 3.5, 0.5],
+      "mesh": {
+        "shape": "box",
+        "texture": "assets/surfaces/wall.webp",
+        "tile": 4,
+        "bevel": 0.035
+      },
+      "body": {}
+    },
+    {
+      "id": "south-hall-door-top-1",
+      "name": "South Hall Door Top",
+      "tags": ["solid"],
+      "position": [5, 3.05, 28.25],
+      "scale": [3, 0.9, 0.5],
+      "mesh": {
+        "shape": "box",
+        "texture": "assets/surfaces/metal.webp",
+        "tile": 4,
+        "bevel": 0.03
+      },
+      "body": {}
+    },
+    {
+      "id": "south-hall-wall-5",
+      "name": "South Hall Wall",
+      "tags": ["solid"],
+      "position": [8.75, 1.75, 29.25],
+      "scale": [0.5, 3.5, 1.5],
+      "mesh": {
+        "shape": "box",
+        "texture": "assets/surfaces/wall.webp",
+        "tile": 4,
+        "bevel": 0.035
+      },
+      "body": {}
+    },
+    {
+      "id": "south-hall-wall-6",
+      "name": "South Hall Wall",
+      "tags": ["solid"],
+      "position": [8.75, 1.75, 33],
+      "scale": [0.5, 3.5, 1],
+      "mesh": {
+        "shape": "box",
+        "texture": "assets/surfaces/wall.webp",
+        "tile": 4,
+        "bevel": 0.035
+      },
+      "body": {}
+    },
+    {
+      "id": "south-hall-door-top-2",
+      "name": "South Hall Door Top",
+      "tags": ["solid"],
+      "position": [8.75, 3.05, 31.25],
+      "scale": [0.5, 0.9, 2.5],
+      "mesh": {
+        "shape": "box",
+        "texture": "assets/surfaces/metal.webp",
+        "tile": 4,
+        "bevel": 0.03
+      },
+      "body": {}
+    },
+    {
+      "id": "south-hall-pillar-1",
+      "name": "South Hall Pillar",
+      "tags": ["solid"],
+      "position": [2.6, 1.75, 31],
+      "scale": [0.8, 3.5, 0.8],
+      "mesh": {
+        "shape": "cylinder",
+        "texture": "assets/surfaces/wall.webp",
+        "tile": 4,
+        "bevel": 0.05
+      },
+      "body": {}
+    },
+    {
+      "id": "south-hall-door-top-3",
+      "name": "South Hall Door Top",
+      "tags": ["solid"],
+      "position": [-5, 3.05, 28.25],
+      "scale": [3, 0.9, 0.5],
+      "mesh": {
+        "shape": "box",
+        "texture": "assets/surfaces/metal.webp",
+        "tile": 4,
+        "bevel": 0.03
+      },
+      "body": {}
+    },
+    {
+      "id": "south-hall-wall-7",
+      "name": "South Hall Wall",
+      "tags": ["solid"],
+      "position": [-8.75, 1.75, 29.25],
+      "scale": [0.5, 3.5, 1.5],
+      "mesh": {
+        "shape": "box",
+        "texture": "assets/surfaces/wall.webp",
+        "tile": 4,
+        "bevel": 0.035
+      },
+      "body": {}
+    },
+    {
+      "id": "south-hall-wall-8",
+      "name": "South Hall Wall",
+      "tags": ["solid"],
+      "position": [-8.75, 1.75, 33],
+      "scale": [0.5, 3.5, 1],
+      "mesh": {
+        "shape": "box",
+        "texture": "assets/surfaces/wall.webp",
+        "tile": 4,
+        "bevel": 0.035
+      },
+      "body": {}
+    },
+    {
+      "id": "south-hall-door-top-4",
+      "name": "South Hall Door Top",
+      "tags": ["solid"],
+      "position": [-8.75, 3.05, 31.25],
+      "scale": [0.5, 0.9, 2.5],
+      "mesh": {
+        "shape": "box",
+        "texture": "assets/surfaces/metal.webp",
+        "tile": 4,
+        "bevel": 0.03
+      },
+      "body": {}
+    },
+    {
+      "id": "south-hall-pillar-2",
+      "name": "South Hall Pillar",
+      "tags": ["solid"],
+      "position": [-2.6, 1.75, 31],
+      "scale": [0.8, 3.5, 0.8],
+      "mesh": {
+        "shape": "cylinder",
+        "texture": "assets/surfaces/wall.webp",
+        "tile": 4,
+        "bevel": 0.05
+      },
+      "body": {}
+    },
+    {
+      "id": "south-hall-roof-1",
+      "name": "South Hall Roof",
+      "tags": ["solid"],
+      "position": [0, 3.7, 31],
+      "scale": [18.5, 0.4, 6.5],
+      "mesh": {
+        "shape": "box",
+        "texture": "assets/surfaces/metal.webp",
+        "tile": 4,
+        "color": "#aeb6bd",
+        "bevel": 0.05
+      },
+      "body": {}
+    },
+    {
+      "id": "jump-pad-5",
+      "name": "Jump Pad",
+      "position": [0, 0.08, 25.2],
+      "scale": [1.7, 0.16, 1.7],
+      "mesh": {
+        "shape": "cylinder",
+        "color": "#ff9d2a",
+        "glow": 5,
+        "bevel": 0.03
+      },
+      "body": {
+        "trigger": true
+      },
+      "scripts": [
+        {
+          "file": "scripts/jumppad.js"
+        }
+      ]
+    },
+    {
+      "id": "north-hall-wall-1",
+      "name": "North Hall Wall",
+      "tags": ["solid"],
+      "position": [-7.75, 1.75, -28.25],
+      "scale": [2.5, 3.5, 0.5],
+      "mesh": {
+        "shape": "box",
+        "texture": "assets/surfaces/wall.webp",
+        "tile": 4,
+        "bevel": 0.035
+      },
+      "body": {}
+    },
+    {
+      "id": "north-hall-wall-2",
+      "name": "North Hall Wall",
+      "tags": ["solid"],
+      "position": [0, 1.75, -28.25],
+      "scale": [7, 3.5, 0.5],
+      "mesh": {
+        "shape": "box",
+        "texture": "assets/surfaces/wall.webp",
+        "tile": 4,
+        "bevel": 0.035
+      },
+      "body": {}
+    },
+    {
+      "id": "north-hall-wall-3",
+      "name": "North Hall Wall",
+      "tags": ["solid"],
+      "position": [7.75, 1.75, -28.25],
+      "scale": [2.5, 3.5, 0.5],
+      "mesh": {
+        "shape": "box",
+        "texture": "assets/surfaces/wall.webp",
+        "tile": 4,
+        "bevel": 0.035
+      },
+      "body": {}
+    },
+    {
+      "id": "north-hall-wall-4",
+      "name": "North Hall Wall",
+      "tags": ["solid"],
+      "position": [0, 1.75, -33.75],
+      "scale": [18, 3.5, 0.5],
+      "mesh": {
+        "shape": "box",
+        "texture": "assets/surfaces/wall.webp",
+        "tile": 4,
+        "bevel": 0.035
+      },
+      "body": {}
+    },
+    {
+      "id": "north-hall-door-top-1",
+      "name": "North Hall Door Top",
+      "tags": ["solid"],
+      "position": [5, 3.05, -28.25],
+      "scale": [3, 0.9, 0.5],
+      "mesh": {
+        "shape": "box",
+        "texture": "assets/surfaces/metal.webp",
+        "tile": 4,
+        "bevel": 0.03
+      },
+      "body": {}
+    },
+    {
+      "id": "north-hall-wall-5",
+      "name": "North Hall Wall",
+      "tags": ["solid"],
+      "position": [8.75, 1.75, -29.25],
+      "scale": [0.5, 3.5, 1.5],
+      "mesh": {
+        "shape": "box",
+        "texture": "assets/surfaces/wall.webp",
+        "tile": 4,
+        "bevel": 0.035
+      },
+      "body": {}
+    },
+    {
+      "id": "north-hall-wall-6",
+      "name": "North Hall Wall",
+      "tags": ["solid"],
+      "position": [8.75, 1.75, -33],
+      "scale": [0.5, 3.5, 1],
+      "mesh": {
+        "shape": "box",
+        "texture": "assets/surfaces/wall.webp",
+        "tile": 4,
+        "bevel": 0.035
+      },
+      "body": {}
+    },
+    {
+      "id": "north-hall-door-top-2",
+      "name": "North Hall Door Top",
+      "tags": ["solid"],
+      "position": [8.75, 3.05, -31.25],
+      "scale": [0.5, 0.9, 2.5],
+      "mesh": {
+        "shape": "box",
+        "texture": "assets/surfaces/metal.webp",
+        "tile": 4,
+        "bevel": 0.03
+      },
+      "body": {}
+    },
+    {
+      "id": "north-hall-pillar-1",
+      "name": "North Hall Pillar",
+      "tags": ["solid"],
+      "position": [2.6, 1.75, -31],
+      "scale": [0.8, 3.5, 0.8],
+      "mesh": {
+        "shape": "cylinder",
+        "texture": "assets/surfaces/wall.webp",
+        "tile": 4,
+        "bevel": 0.05
+      },
+      "body": {}
+    },
+    {
+      "id": "north-hall-door-top-3",
+      "name": "North Hall Door Top",
+      "tags": ["solid"],
+      "position": [-5, 3.05, -28.25],
+      "scale": [3, 0.9, 0.5],
+      "mesh": {
+        "shape": "box",
+        "texture": "assets/surfaces/metal.webp",
+        "tile": 4,
+        "bevel": 0.03
+      },
+      "body": {}
+    },
+    {
+      "id": "north-hall-wall-7",
+      "name": "North Hall Wall",
+      "tags": ["solid"],
+      "position": [-8.75, 1.75, -29.25],
+      "scale": [0.5, 3.5, 1.5],
+      "mesh": {
+        "shape": "box",
+        "texture": "assets/surfaces/wall.webp",
+        "tile": 4,
+        "bevel": 0.035
+      },
+      "body": {}
+    },
+    {
+      "id": "north-hall-wall-8",
+      "name": "North Hall Wall",
+      "tags": ["solid"],
+      "position": [-8.75, 1.75, -33],
+      "scale": [0.5, 3.5, 1],
+      "mesh": {
+        "shape": "box",
+        "texture": "assets/surfaces/wall.webp",
+        "tile": 4,
+        "bevel": 0.035
+      },
+      "body": {}
+    },
+    {
+      "id": "north-hall-door-top-4",
+      "name": "North Hall Door Top",
+      "tags": ["solid"],
+      "position": [-8.75, 3.05, -31.25],
+      "scale": [0.5, 0.9, 2.5],
+      "mesh": {
+        "shape": "box",
+        "texture": "assets/surfaces/metal.webp",
+        "tile": 4,
+        "bevel": 0.03
+      },
+      "body": {}
+    },
+    {
+      "id": "north-hall-pillar-2",
+      "name": "North Hall Pillar",
+      "tags": ["solid"],
+      "position": [-2.6, 1.75, -31],
+      "scale": [0.8, 3.5, 0.8],
+      "mesh": {
+        "shape": "cylinder",
+        "texture": "assets/surfaces/wall.webp",
+        "tile": 4,
+        "bevel": 0.05
+      },
+      "body": {}
+    },
+    {
+      "id": "north-hall-roof-1",
+      "name": "North Hall Roof",
+      "tags": ["solid"],
+      "position": [0, 3.7, -31],
+      "scale": [18.5, 0.4, 6.5],
+      "mesh": {
+        "shape": "box",
+        "texture": "assets/surfaces/metal.webp",
+        "tile": 4,
+        "color": "#aeb6bd",
+        "bevel": 0.05
+      },
+      "body": {}
+    },
+    {
+      "id": "jump-pad-6",
+      "name": "Jump Pad",
+      "position": [0, 0.08, -25.2],
+      "scale": [1.7, 0.16, 1.7],
+      "mesh": {
+        "shape": "cylinder",
+        "color": "#ff9d2a",
+        "glow": 5,
+        "bevel": 0.03
+      },
+      "body": {
+        "trigger": true
+      },
+      "scripts": [
+        {
+          "file": "scripts/jumppad.js"
+        }
+      ]
+    },
+    {
+      "id": "loose-crate-13",
+      "name": "Loose Crate",
+      "tags": ["crate"],
+      "position": [20, 0.5, 33],
+      "mesh": {
+        "shape": "box",
+        "texture": "assets/surfaces/crate.webp",
+        "tile": 1,
+        "bevel": 0.035
+      },
+      "body": {
+        "type": "dynamic",
+        "mass": 0.5,
+        "friction": 0.4
+      }
+    },
+    {
+      "id": "loose-crate-14",
+      "name": "Loose Crate",
+      "tags": ["crate"],
+      "position": [-20, 0.5, 33],
+      "mesh": {
+        "shape": "box",
+        "texture": "assets/surfaces/crate.webp",
+        "tile": 1,
+        "bevel": 0.035
+      },
+      "body": {
+        "type": "dynamic",
+        "mass": 0.5,
+        "friction": 0.4
+      }
+    },
+    {
+      "id": "loose-crate-15",
+      "name": "Loose Crate",
+      "tags": ["crate"],
+      "position": [20, 0.5, -33],
+      "mesh": {
+        "shape": "box",
+        "texture": "assets/surfaces/crate.webp",
+        "tile": 1,
+        "bevel": 0.035
+      },
+      "body": {
+        "type": "dynamic",
+        "mass": 0.5,
+        "friction": 0.4
+      }
+    },
+    {
+      "id": "loose-crate-16",
+      "name": "Loose Crate",
+      "tags": ["crate"],
+      "position": [-20, 0.5, -33],
+      "mesh": {
+        "shape": "box",
+        "texture": "assets/surfaces/crate.webp",
+        "tile": 1,
+        "bevel": 0.035
+      },
+      "body": {
+        "type": "dynamic",
+        "mass": 0.5,
+        "friction": 0.4
+      }
+    },
+    {
+      "id": "loose-crate-17",
+      "name": "Loose Crate",
+      "tags": ["crate"],
+      "position": [34.5, 0.5, 12],
+      "mesh": {
+        "shape": "box",
+        "texture": "assets/surfaces/crate.webp",
+        "tile": 1,
+        "bevel": 0.035
+      },
+      "body": {
+        "type": "dynamic",
+        "mass": 0.5,
+        "friction": 0.4
+      }
+    },
+    {
+      "id": "loose-crate-18",
+      "name": "Loose Crate",
+      "tags": ["crate"],
+      "position": [-34.5, 0.5, 12],
+      "mesh": {
+        "shape": "box",
+        "texture": "assets/surfaces/crate.webp",
+        "tile": 1,
+        "bevel": 0.035
+      },
+      "body": {
+        "type": "dynamic",
+        "mass": 0.5,
+        "friction": 0.4
+      }
+    },
+    {
+      "id": "loose-crate-19",
+      "name": "Loose Crate",
+      "tags": ["crate"],
+      "position": [34.5, 0.5, -12],
+      "mesh": {
+        "shape": "box",
+        "texture": "assets/surfaces/crate.webp",
+        "tile": 1,
+        "bevel": 0.035
+      },
+      "body": {
+        "type": "dynamic",
+        "mass": 0.5,
+        "friction": 0.4
+      }
+    },
+    {
+      "id": "loose-crate-20",
+      "name": "Loose Crate",
+      "tags": ["crate"],
+      "position": [-34.5, 0.5, -12],
+      "mesh": {
+        "shape": "box",
+        "texture": "assets/surfaces/crate.webp",
+        "tile": 1,
+        "bevel": 0.035
+      },
+      "body": {
+        "type": "dynamic",
+        "mass": 0.5,
+        "friction": 0.4
+      }
+    },
+    {
+      "id": "spawn-point-9",
+      "name": "Spawn Point",
+      "tags": ["spawn"],
+      "position": [0, 1.2, 31],
+      "rotation": [0, -75, 0]
+    },
+    {
+      "id": "spawn-point-10",
+      "name": "Spawn Point",
+      "tags": ["spawn"],
+      "position": [0, 1.2, -31],
+      "rotation": [0, 105, 0]
+    },
+    {
+      "id": "spawn-point-11",
+      "name": "Spawn Point",
+      "tags": ["spawn"],
+      "position": [30.5, 1.2, 0],
+      "rotation": [0, 90, 0]
+    },
+    {
+      "id": "spawn-point-12",
+      "name": "Spawn Point",
+      "tags": ["spawn"],
+      "position": [-30.5, 1.2, 0],
+      "rotation": [0, -90, 0]
+    },
+    {
+      "id": "spawn-point-13",
+      "name": "Spawn Point",
+      "tags": ["spawn"],
+      "position": [33.5, 1.2, 17],
+      "rotation": [0, 125, 0]
+    },
+    {
+      "id": "spawn-point-14",
+      "name": "Spawn Point",
+      "tags": ["spawn"],
+      "position": [-33.5, 1.2, -17],
+      "rotation": [0, -55, 0]
+    },
+    {
+      "id": "spawn-point-15",
+      "name": "Spawn Point",
+      "tags": ["spawn"],
+      "position": [-33.5, 1.2, 17],
+      "rotation": [0, -125, 0]
+    },
+    {
+      "id": "spawn-point-16",
+      "name": "Spawn Point",
+      "tags": ["spawn"],
+      "position": [33.5, 1.2, -17],
+      "rotation": [0, 55, 0]
+    },
+    {
+      "id": "rocket-spot-8",
+      "name": "Rocket Spot",
+      "tags": ["rocket-spot"],
+      "position": [30.5, 5, 30.5]
+    },
+    {
+      "id": "rocket-spot-9",
+      "name": "Rocket Spot",
+      "tags": ["rocket-spot"],
+      "position": [-30.5, 5, 30.5]
+    },
+    {
+      "id": "rocket-spot-10",
+      "name": "Rocket Spot",
+      "tags": ["rocket-spot"],
+      "position": [30.5, 5, -30.5]
+    },
+    {
+      "id": "rocket-spot-11",
+      "name": "Rocket Spot",
+      "tags": ["rocket-spot"],
+      "position": [-30.5, 5, -30.5]
+    },
+    {
+      "id": "rocket-spot-12",
+      "name": "Rocket Spot",
+      "tags": ["rocket-spot"],
+      "position": [0, 4.9, 31]
+    },
+    {
+      "id": "rocket-spot-13",
+      "name": "Rocket Spot",
+      "tags": ["rocket-spot"],
+      "position": [0, 4.9, -31]
+    },
+    {
+      "id": "door-light-1",
+      "name": "Door Light",
+      "position": [11.5, 2.72, -20],
+      "scale": [0.56, 0.1, 2.7],
+      "mesh": {
+        "shape": "box",
+        "color": "#ff3d2e",
+        "glow": 16,
+        "castShadow": false,
+        "receiveShadow": false
+      }
+    },
+    {
+      "id": "door-light-2",
+      "name": "Door Light",
+      "position": [14, 2.72, -11.5],
+      "scale": [2.7, 0.1, 0.56],
+      "mesh": {
+        "shape": "box",
+        "color": "#ff3d2e",
+        "glow": 16,
+        "castShadow": false,
+        "receiveShadow": false
+      }
+    },
+    {
+      "id": "door-light-3",
+      "name": "Door Light",
+      "position": [22.5, 2.72, -14],
+      "scale": [0.56, 0.1, 1.7],
+      "mesh": {
+        "shape": "box",
+        "color": "#ff3d2e",
+        "glow": 16,
+        "castShadow": false,
+        "receiveShadow": false
+      }
+    },
+    {
+      "id": "door-light-4",
+      "name": "Door Light",
+      "position": [-11.5, 2.72, -20],
+      "scale": [0.56, 0.1, 2.7],
+      "mesh": {
+        "shape": "box",
+        "color": "#2f7dff",
+        "glow": 16,
+        "castShadow": false,
+        "receiveShadow": false
+      }
+    },
+    {
+      "id": "door-light-5",
+      "name": "Door Light",
+      "position": [-14, 2.72, -11.5],
+      "scale": [2.7, 0.1, 0.56],
+      "mesh": {
+        "shape": "box",
+        "color": "#2f7dff",
+        "glow": 16,
+        "castShadow": false,
+        "receiveShadow": false
+      }
+    },
+    {
+      "id": "door-light-6",
+      "name": "Door Light",
+      "position": [-22.5, 2.72, -14],
+      "scale": [0.56, 0.1, 1.7],
+      "mesh": {
+        "shape": "box",
+        "color": "#2f7dff",
+        "glow": 16,
+        "castShadow": false,
+        "receiveShadow": false
+      }
+    },
+    {
+      "id": "door-light-7",
+      "name": "Door Light",
+      "position": [11.5, 2.72, 20],
+      "scale": [0.56, 0.1, 2.7],
+      "mesh": {
+        "shape": "box",
+        "color": "#36f060",
+        "glow": 16,
+        "castShadow": false,
+        "receiveShadow": false
+      }
+    },
+    {
+      "id": "door-light-8",
+      "name": "Door Light",
+      "position": [14, 2.72, 11.5],
+      "scale": [2.7, 0.1, 0.56],
+      "mesh": {
+        "shape": "box",
+        "color": "#36f060",
+        "glow": 16,
+        "castShadow": false,
+        "receiveShadow": false
+      }
+    },
+    {
+      "id": "door-light-9",
+      "name": "Door Light",
+      "position": [22.5, 2.72, 14],
+      "scale": [0.56, 0.1, 1.7],
+      "mesh": {
+        "shape": "box",
+        "color": "#36f060",
+        "glow": 16,
+        "castShadow": false,
+        "receiveShadow": false
+      }
+    },
+    {
+      "id": "door-light-10",
+      "name": "Door Light",
+      "position": [-11.5, 2.72, 20],
+      "scale": [0.56, 0.1, 2.7],
+      "mesh": {
+        "shape": "box",
+        "color": "#ffc52e",
+        "glow": 16,
+        "castShadow": false,
+        "receiveShadow": false
+      }
+    },
+    {
+      "id": "door-light-11",
+      "name": "Door Light",
+      "position": [-14, 2.72, 11.5],
+      "scale": [2.7, 0.1, 0.56],
+      "mesh": {
+        "shape": "box",
+        "color": "#ffc52e",
+        "glow": 16,
+        "castShadow": false,
+        "receiveShadow": false
+      }
+    },
+    {
+      "id": "door-light-12",
+      "name": "Door Light",
+      "position": [-22.5, 2.72, 14],
+      "scale": [0.56, 0.1, 1.7],
+      "mesh": {
+        "shape": "box",
+        "color": "#ffc52e",
+        "glow": 16,
+        "castShadow": false,
+        "receiveShadow": false
+      }
+    },
+    {
+      "id": "door-light-13",
+      "name": "Door Light",
+      "position": [5, 2.72, 28.25],
+      "scale": [2.7, 0.1, 0.56],
+      "mesh": {
+        "shape": "box",
+        "color": "#ff8a1f",
+        "glow": 16,
+        "castShadow": false,
+        "receiveShadow": false
+      }
+    },
+    {
+      "id": "door-light-14",
+      "name": "Door Light",
+      "position": [8.75, 2.72, 31.25],
+      "scale": [0.56, 0.1, 2.2],
+      "mesh": {
+        "shape": "box",
+        "color": "#ff8a1f",
+        "glow": 16,
+        "castShadow": false,
+        "receiveShadow": false
+      }
+    },
+    {
+      "id": "door-light-15",
+      "name": "Door Light",
+      "position": [-5, 2.72, 28.25],
+      "scale": [2.7, 0.1, 0.56],
+      "mesh": {
+        "shape": "box",
+        "color": "#ff8a1f",
+        "glow": 16,
+        "castShadow": false,
+        "receiveShadow": false
+      }
+    },
+    {
+      "id": "door-light-16",
+      "name": "Door Light",
+      "position": [-8.75, 2.72, 31.25],
+      "scale": [0.56, 0.1, 2.2],
+      "mesh": {
+        "shape": "box",
+        "color": "#ff8a1f",
+        "glow": 16,
+        "castShadow": false,
+        "receiveShadow": false
+      }
+    },
+    {
+      "id": "door-light-17",
+      "name": "Door Light",
+      "position": [5, 2.72, -28.25],
+      "scale": [2.7, 0.1, 0.56],
+      "mesh": {
+        "shape": "box",
+        "color": "#a855ff",
+        "glow": 16,
+        "castShadow": false,
+        "receiveShadow": false
+      }
+    },
+    {
+      "id": "door-light-18",
+      "name": "Door Light",
+      "position": [8.75, 2.72, -31.25],
+      "scale": [0.56, 0.1, 2.2],
+      "mesh": {
+        "shape": "box",
+        "color": "#a855ff",
+        "glow": 16,
+        "castShadow": false,
+        "receiveShadow": false
+      }
+    },
+    {
+      "id": "door-light-19",
+      "name": "Door Light",
+      "position": [-5, 2.72, -28.25],
+      "scale": [2.7, 0.1, 0.56],
+      "mesh": {
+        "shape": "box",
+        "color": "#a855ff",
+        "glow": 16,
+        "castShadow": false,
+        "receiveShadow": false
+      }
+    },
+    {
+      "id": "door-light-20",
+      "name": "Door Light",
+      "position": [-8.75, 2.72, -31.25],
+      "scale": [0.56, 0.1, 2.2],
+      "mesh": {
+        "shape": "box",
+        "color": "#a855ff",
+        "glow": 16,
+        "castShadow": false,
+        "receiveShadow": false
+      }
+    },
+    {
+      "id": "corner-tower-1",
+      "name": "Corner Tower",
+      "tags": ["solid"],
+      "position": [11.5, 2.075, 11.5],
+      "scale": [1.3, 4.15, 1.3],
+      "mesh": {
+        "shape": "cylinder",
+        "texture": "assets/surfaces/wall.webp",
+        "tile": 4,
+        "bevel": 0.05
+      },
+      "body": {}
+    },
+    {
+      "id": "corner-tower-2",
+      "name": "Corner Tower",
+      "tags": ["solid"],
+      "position": [11.5, 2.075, 22.5],
+      "scale": [1.3, 4.15, 1.3],
+      "mesh": {
+        "shape": "cylinder",
+        "texture": "assets/surfaces/wall.webp",
+        "tile": 4,
+        "bevel": 0.05
+      },
+      "body": {}
+    },
+    {
+      "id": "corner-tower-3",
+      "name": "Corner Tower",
+      "tags": ["solid"],
+      "position": [22.5, 2.075, 11.5],
+      "scale": [1.3, 4.15, 1.3],
+      "mesh": {
+        "shape": "cylinder",
+        "texture": "assets/surfaces/wall.webp",
+        "tile": 4,
+        "bevel": 0.05
+      },
+      "body": {}
+    },
+    {
+      "id": "corner-tower-4",
+      "name": "Corner Tower",
+      "tags": ["solid"],
+      "position": [22.5, 2.075, 22.5],
+      "scale": [1.3, 4.15, 1.3],
+      "mesh": {
+        "shape": "cylinder",
+        "texture": "assets/surfaces/wall.webp",
+        "tile": 4,
+        "bevel": 0.05
+      },
+      "body": {}
+    },
+    {
+      "id": "corner-tower-5",
+      "name": "Corner Tower",
+      "tags": ["solid"],
+      "position": [8.75, 2.075, 28.25],
+      "scale": [1.3, 4.15, 1.3],
+      "mesh": {
+        "shape": "cylinder",
+        "texture": "assets/surfaces/wall.webp",
+        "tile": 4,
+        "bevel": 0.05
+      },
+      "body": {}
+    },
+    {
+      "id": "corner-tower-6",
+      "name": "Corner Tower",
+      "tags": ["solid"],
+      "position": [8.75, 2.075, 33.75],
+      "scale": [1.3, 4.15, 1.3],
+      "mesh": {
+        "shape": "cylinder",
+        "texture": "assets/surfaces/wall.webp",
+        "tile": 4,
+        "bevel": 0.05
+      },
+      "body": {}
+    },
+    {
+      "id": "corner-tower-7",
+      "name": "Corner Tower",
+      "tags": ["solid"],
+      "position": [11.5, 2.075, -11.5],
+      "scale": [1.3, 4.15, 1.3],
+      "mesh": {
+        "shape": "cylinder",
+        "texture": "assets/surfaces/wall.webp",
+        "tile": 4,
+        "bevel": 0.05
+      },
+      "body": {}
+    },
+    {
+      "id": "corner-tower-8",
+      "name": "Corner Tower",
+      "tags": ["solid"],
+      "position": [11.5, 2.075, -22.5],
+      "scale": [1.3, 4.15, 1.3],
+      "mesh": {
+        "shape": "cylinder",
+        "texture": "assets/surfaces/wall.webp",
+        "tile": 4,
+        "bevel": 0.05
+      },
+      "body": {}
+    },
+    {
+      "id": "corner-tower-9",
+      "name": "Corner Tower",
+      "tags": ["solid"],
+      "position": [22.5, 2.075, -11.5],
+      "scale": [1.3, 4.15, 1.3],
+      "mesh": {
+        "shape": "cylinder",
+        "texture": "assets/surfaces/wall.webp",
+        "tile": 4,
+        "bevel": 0.05
+      },
+      "body": {}
+    },
+    {
+      "id": "corner-tower-10",
+      "name": "Corner Tower",
+      "tags": ["solid"],
+      "position": [22.5, 2.075, -22.5],
+      "scale": [1.3, 4.15, 1.3],
+      "mesh": {
+        "shape": "cylinder",
+        "texture": "assets/surfaces/wall.webp",
+        "tile": 4,
+        "bevel": 0.05
+      },
+      "body": {}
+    },
+    {
+      "id": "corner-tower-11",
+      "name": "Corner Tower",
+      "tags": ["solid"],
+      "position": [8.75, 2.075, -28.25],
+      "scale": [1.3, 4.15, 1.3],
+      "mesh": {
+        "shape": "cylinder",
+        "texture": "assets/surfaces/wall.webp",
+        "tile": 4,
+        "bevel": 0.05
+      },
+      "body": {}
+    },
+    {
+      "id": "corner-tower-12",
+      "name": "Corner Tower",
+      "tags": ["solid"],
+      "position": [8.75, 2.075, -33.75],
+      "scale": [1.3, 4.15, 1.3],
+      "mesh": {
+        "shape": "cylinder",
+        "texture": "assets/surfaces/wall.webp",
+        "tile": 4,
+        "bevel": 0.05
+      },
+      "body": {}
+    },
+    {
+      "id": "corner-tower-13",
+      "name": "Corner Tower",
+      "tags": ["solid"],
+      "position": [-11.5, 2.075, 11.5],
+      "scale": [1.3, 4.15, 1.3],
+      "mesh": {
+        "shape": "cylinder",
+        "texture": "assets/surfaces/wall.webp",
+        "tile": 4,
+        "bevel": 0.05
+      },
+      "body": {}
+    },
+    {
+      "id": "corner-tower-14",
+      "name": "Corner Tower",
+      "tags": ["solid"],
+      "position": [-11.5, 2.075, 22.5],
+      "scale": [1.3, 4.15, 1.3],
+      "mesh": {
+        "shape": "cylinder",
+        "texture": "assets/surfaces/wall.webp",
+        "tile": 4,
+        "bevel": 0.05
+      },
+      "body": {}
+    },
+    {
+      "id": "corner-tower-15",
+      "name": "Corner Tower",
+      "tags": ["solid"],
+      "position": [-22.5, 2.075, 11.5],
+      "scale": [1.3, 4.15, 1.3],
+      "mesh": {
+        "shape": "cylinder",
+        "texture": "assets/surfaces/wall.webp",
+        "tile": 4,
+        "bevel": 0.05
+      },
+      "body": {}
+    },
+    {
+      "id": "corner-tower-16",
+      "name": "Corner Tower",
+      "tags": ["solid"],
+      "position": [-22.5, 2.075, 22.5],
+      "scale": [1.3, 4.15, 1.3],
+      "mesh": {
+        "shape": "cylinder",
+        "texture": "assets/surfaces/wall.webp",
+        "tile": 4,
+        "bevel": 0.05
+      },
+      "body": {}
+    },
+    {
+      "id": "corner-tower-17",
+      "name": "Corner Tower",
+      "tags": ["solid"],
+      "position": [-8.75, 2.075, 28.25],
+      "scale": [1.3, 4.15, 1.3],
+      "mesh": {
+        "shape": "cylinder",
+        "texture": "assets/surfaces/wall.webp",
+        "tile": 4,
+        "bevel": 0.05
+      },
+      "body": {}
+    },
+    {
+      "id": "corner-tower-18",
+      "name": "Corner Tower",
+      "tags": ["solid"],
+      "position": [-8.75, 2.075, 33.75],
+      "scale": [1.3, 4.15, 1.3],
+      "mesh": {
+        "shape": "cylinder",
+        "texture": "assets/surfaces/wall.webp",
+        "tile": 4,
+        "bevel": 0.05
+      },
+      "body": {}
+    },
+    {
+      "id": "corner-tower-19",
+      "name": "Corner Tower",
+      "tags": ["solid"],
+      "position": [-11.5, 2.075, -11.5],
+      "scale": [1.3, 4.15, 1.3],
+      "mesh": {
+        "shape": "cylinder",
+        "texture": "assets/surfaces/wall.webp",
+        "tile": 4,
+        "bevel": 0.05
+      },
+      "body": {}
+    },
+    {
+      "id": "corner-tower-20",
+      "name": "Corner Tower",
+      "tags": ["solid"],
+      "position": [-11.5, 2.075, -22.5],
+      "scale": [1.3, 4.15, 1.3],
+      "mesh": {
+        "shape": "cylinder",
+        "texture": "assets/surfaces/wall.webp",
+        "tile": 4,
+        "bevel": 0.05
+      },
+      "body": {}
+    },
+    {
+      "id": "corner-tower-21",
+      "name": "Corner Tower",
+      "tags": ["solid"],
+      "position": [-22.5, 2.075, -11.5],
+      "scale": [1.3, 4.15, 1.3],
+      "mesh": {
+        "shape": "cylinder",
+        "texture": "assets/surfaces/wall.webp",
+        "tile": 4,
+        "bevel": 0.05
+      },
+      "body": {}
+    },
+    {
+      "id": "corner-tower-22",
+      "name": "Corner Tower",
+      "tags": ["solid"],
+      "position": [-22.5, 2.075, -22.5],
+      "scale": [1.3, 4.15, 1.3],
+      "mesh": {
+        "shape": "cylinder",
+        "texture": "assets/surfaces/wall.webp",
+        "tile": 4,
+        "bevel": 0.05
+      },
+      "body": {}
+    },
+    {
+      "id": "corner-tower-23",
+      "name": "Corner Tower",
+      "tags": ["solid"],
+      "position": [-8.75, 2.075, -28.25],
+      "scale": [1.3, 4.15, 1.3],
+      "mesh": {
+        "shape": "cylinder",
+        "texture": "assets/surfaces/wall.webp",
+        "tile": 4,
+        "bevel": 0.05
+      },
+      "body": {}
+    },
+    {
+      "id": "corner-tower-24",
+      "name": "Corner Tower",
+      "tags": ["solid"],
+      "position": [-8.75, 2.075, -33.75],
+      "scale": [1.3, 4.15, 1.3],
+      "mesh": {
+        "shape": "cylinder",
+        "texture": "assets/surfaces/wall.webp",
+        "tile": 4,
+        "bevel": 0.05
+      },
+      "body": {}
+    },
+    {
+      "id": "wall-rib-1",
+      "name": "Wall Rib",
+      "tags": ["solid"],
+      "position": [35.6, 6, -22.5],
+      "scale": [1.4, 12, 1.4],
+      "mesh": {
+        "shape": "cylinder",
+        "texture": "assets/surfaces/metal.webp",
+        "tile": 4,
+        "bevel": 0.05
+      },
+      "body": {}
+    },
+    {
+      "id": "wall-rib-2",
+      "name": "Wall Rib",
+      "tags": ["solid"],
+      "position": [-22.5, 6, 35.6],
+      "scale": [1.4, 12, 1.4],
+      "mesh": {
+        "shape": "cylinder",
+        "texture": "assets/surfaces/metal.webp",
+        "tile": 4,
+        "bevel": 0.05
+      },
+      "body": {}
+    },
+    {
+      "id": "wall-rib-3",
+      "name": "Wall Rib",
+      "tags": ["solid"],
+      "position": [-35.6, 6, -22.5],
+      "scale": [1.4, 12, 1.4],
+      "mesh": {
+        "shape": "cylinder",
+        "texture": "assets/surfaces/metal.webp",
+        "tile": 4,
+        "bevel": 0.05
+      },
+      "body": {}
+    },
+    {
+      "id": "wall-rib-4",
+      "name": "Wall Rib",
+      "tags": ["solid"],
+      "position": [-22.5, 6, -35.6],
+      "scale": [1.4, 12, 1.4],
+      "mesh": {
+        "shape": "cylinder",
+        "texture": "assets/surfaces/metal.webp",
+        "tile": 4,
+        "bevel": 0.05
+      },
+      "body": {}
+    },
+    {
+      "id": "wall-rib-5",
+      "name": "Wall Rib",
+      "tags": ["solid"],
+      "position": [35.6, 6, -13.5],
+      "scale": [1.4, 12, 1.4],
+      "mesh": {
+        "shape": "cylinder",
+        "texture": "assets/surfaces/metal.webp",
+        "tile": 4,
+        "bevel": 0.05
+      },
+      "body": {}
+    },
+    {
+      "id": "wall-rib-6",
+      "name": "Wall Rib",
+      "tags": ["solid"],
+      "position": [-13.5, 6, 35.6],
+      "scale": [1.4, 12, 1.4],
+      "mesh": {
+        "shape": "cylinder",
+        "texture": "assets/surfaces/metal.webp",
+        "tile": 4,
+        "bevel": 0.05
+      },
+      "body": {}
+    },
+    {
+      "id": "wall-rib-7",
+      "name": "Wall Rib",
+      "tags": ["solid"],
+      "position": [-35.6, 6, -13.5],
+      "scale": [1.4, 12, 1.4],
+      "mesh": {
+        "shape": "cylinder",
+        "texture": "assets/surfaces/metal.webp",
+        "tile": 4,
+        "bevel": 0.05
+      },
+      "body": {}
+    },
+    {
+      "id": "wall-rib-8",
+      "name": "Wall Rib",
+      "tags": ["solid"],
+      "position": [-13.5, 6, -35.6],
+      "scale": [1.4, 12, 1.4],
+      "mesh": {
+        "shape": "cylinder",
+        "texture": "assets/surfaces/metal.webp",
+        "tile": 4,
+        "bevel": 0.05
+      },
+      "body": {}
+    },
+    {
+      "id": "wall-rib-9",
+      "name": "Wall Rib",
+      "tags": ["solid"],
+      "position": [35.6, 6, -4.5],
+      "scale": [1.4, 12, 1.4],
+      "mesh": {
+        "shape": "cylinder",
+        "texture": "assets/surfaces/metal.webp",
+        "tile": 4,
+        "bevel": 0.05
+      },
+      "body": {}
+    },
+    {
+      "id": "wall-rib-10",
+      "name": "Wall Rib",
+      "tags": ["solid"],
+      "position": [-4.5, 6, 35.6],
+      "scale": [1.4, 12, 1.4],
+      "mesh": {
+        "shape": "cylinder",
+        "texture": "assets/surfaces/metal.webp",
+        "tile": 4,
+        "bevel": 0.05
+      },
+      "body": {}
+    },
+    {
+      "id": "wall-rib-11",
+      "name": "Wall Rib",
+      "tags": ["solid"],
+      "position": [-35.6, 6, -4.5],
+      "scale": [1.4, 12, 1.4],
+      "mesh": {
+        "shape": "cylinder",
+        "texture": "assets/surfaces/metal.webp",
+        "tile": 4,
+        "bevel": 0.05
+      },
+      "body": {}
+    },
+    {
+      "id": "wall-rib-12",
+      "name": "Wall Rib",
+      "tags": ["solid"],
+      "position": [-4.5, 6, -35.6],
+      "scale": [1.4, 12, 1.4],
+      "mesh": {
+        "shape": "cylinder",
+        "texture": "assets/surfaces/metal.webp",
+        "tile": 4,
+        "bevel": 0.05
+      },
+      "body": {}
+    },
+    {
+      "id": "wall-rib-13",
+      "name": "Wall Rib",
+      "tags": ["solid"],
+      "position": [35.6, 6, 4.5],
+      "scale": [1.4, 12, 1.4],
+      "mesh": {
+        "shape": "cylinder",
+        "texture": "assets/surfaces/metal.webp",
+        "tile": 4,
+        "bevel": 0.05
+      },
+      "body": {}
+    },
+    {
+      "id": "wall-rib-14",
+      "name": "Wall Rib",
+      "tags": ["solid"],
+      "position": [4.5, 6, 35.6],
+      "scale": [1.4, 12, 1.4],
+      "mesh": {
+        "shape": "cylinder",
+        "texture": "assets/surfaces/metal.webp",
+        "tile": 4,
+        "bevel": 0.05
+      },
+      "body": {}
+    },
+    {
+      "id": "wall-rib-15",
+      "name": "Wall Rib",
+      "tags": ["solid"],
+      "position": [-35.6, 6, 4.5],
+      "scale": [1.4, 12, 1.4],
+      "mesh": {
+        "shape": "cylinder",
+        "texture": "assets/surfaces/metal.webp",
+        "tile": 4,
+        "bevel": 0.05
+      },
+      "body": {}
+    },
+    {
+      "id": "wall-rib-16",
+      "name": "Wall Rib",
+      "tags": ["solid"],
+      "position": [4.5, 6, -35.6],
+      "scale": [1.4, 12, 1.4],
+      "mesh": {
+        "shape": "cylinder",
+        "texture": "assets/surfaces/metal.webp",
+        "tile": 4,
+        "bevel": 0.05
+      },
+      "body": {}
+    },
+    {
+      "id": "wall-rib-17",
+      "name": "Wall Rib",
+      "tags": ["solid"],
+      "position": [35.6, 6, 13.5],
+      "scale": [1.4, 12, 1.4],
+      "mesh": {
+        "shape": "cylinder",
+        "texture": "assets/surfaces/metal.webp",
+        "tile": 4,
+        "bevel": 0.05
+      },
+      "body": {}
+    },
+    {
+      "id": "wall-rib-18",
+      "name": "Wall Rib",
+      "tags": ["solid"],
+      "position": [13.5, 6, 35.6],
+      "scale": [1.4, 12, 1.4],
+      "mesh": {
+        "shape": "cylinder",
+        "texture": "assets/surfaces/metal.webp",
+        "tile": 4,
+        "bevel": 0.05
+      },
+      "body": {}
+    },
+    {
+      "id": "wall-rib-19",
+      "name": "Wall Rib",
+      "tags": ["solid"],
+      "position": [-35.6, 6, 13.5],
+      "scale": [1.4, 12, 1.4],
+      "mesh": {
+        "shape": "cylinder",
+        "texture": "assets/surfaces/metal.webp",
+        "tile": 4,
+        "bevel": 0.05
+      },
+      "body": {}
+    },
+    {
+      "id": "wall-rib-20",
+      "name": "Wall Rib",
+      "tags": ["solid"],
+      "position": [13.5, 6, -35.6],
+      "scale": [1.4, 12, 1.4],
+      "mesh": {
+        "shape": "cylinder",
+        "texture": "assets/surfaces/metal.webp",
+        "tile": 4,
+        "bevel": 0.05
+      },
+      "body": {}
+    },
+    {
+      "id": "wall-rib-21",
+      "name": "Wall Rib",
+      "tags": ["solid"],
+      "position": [35.6, 6, 22.5],
+      "scale": [1.4, 12, 1.4],
+      "mesh": {
+        "shape": "cylinder",
+        "texture": "assets/surfaces/metal.webp",
+        "tile": 4,
+        "bevel": 0.05
+      },
+      "body": {}
+    },
+    {
+      "id": "wall-rib-22",
+      "name": "Wall Rib",
+      "tags": ["solid"],
+      "position": [22.5, 6, 35.6],
+      "scale": [1.4, 12, 1.4],
+      "mesh": {
+        "shape": "cylinder",
+        "texture": "assets/surfaces/metal.webp",
+        "tile": 4,
+        "bevel": 0.05
+      },
+      "body": {}
+    },
+    {
+      "id": "wall-rib-23",
+      "name": "Wall Rib",
+      "tags": ["solid"],
+      "position": [-35.6, 6, 22.5],
+      "scale": [1.4, 12, 1.4],
+      "mesh": {
+        "shape": "cylinder",
+        "texture": "assets/surfaces/metal.webp",
+        "tile": 4,
+        "bevel": 0.05
+      },
+      "body": {}
+    },
+    {
+      "id": "wall-rib-24",
+      "name": "Wall Rib",
+      "tags": ["solid"],
+      "position": [22.5, 6, -35.6],
+      "scale": [1.4, 12, 1.4],
+      "mesh": {
+        "shape": "cylinder",
+        "texture": "assets/surfaces/metal.webp",
+        "tile": 4,
+        "bevel": 0.05
+      },
+      "body": {}
+    },
+    {
+      "id": "wall-light-1",
+      "name": "Wall Light",
+      "position": [35.47, 4.6, 0],
+      "scale": [0.08, 0.14, 70],
+      "mesh": {
+        "shape": "box",
+        "color": "#8fe6ff",
+        "glow": 9,
+        "castShadow": false,
+        "receiveShadow": false
+      }
+    },
+    {
+      "id": "wall-light-2",
+      "name": "Wall Light",
+      "position": [0, 4.6, 35.47],
+      "scale": [70, 0.14, 0.08],
+      "mesh": {
+        "shape": "box",
+        "color": "#8fe6ff",
+        "glow": 9,
+        "castShadow": false,
+        "receiveShadow": false
+      }
+    },
+    {
+      "id": "wall-light-3",
+      "name": "Wall Light",
+      "position": [35.47, 10.9, 0],
+      "scale": [0.08, 0.14, 70],
+      "mesh": {
+        "shape": "box",
+        "color": "#8fe6ff",
+        "glow": 9,
+        "castShadow": false,
+        "receiveShadow": false
+      }
+    },
+    {
+      "id": "wall-light-4",
+      "name": "Wall Light",
+      "position": [0, 10.9, 35.47],
+      "scale": [70, 0.14, 0.08],
+      "mesh": {
+        "shape": "box",
+        "color": "#8fe6ff",
+        "glow": 9,
+        "castShadow": false,
+        "receiveShadow": false
+      }
+    },
+    {
+      "id": "bridge-light-1",
+      "name": "Bridge Light",
+      "position": [11.5, 2.8, 1.26],
+      "scale": [12.4, 0.07, 0.05],
+      "mesh": {
+        "shape": "box",
+        "color": "#8fe6ff",
+        "glow": 9,
+        "castShadow": false,
+        "receiveShadow": false
+      }
+    },
+    {
+      "id": "bridge-light-2",
+      "name": "Bridge Light",
+      "position": [11.5, 2.8, -1.26],
+      "scale": [12.4, 0.07, 0.05],
+      "mesh": {
+        "shape": "box",
+        "color": "#8fe6ff",
+        "glow": 9,
+        "castShadow": false,
+        "receiveShadow": false
+      }
+    },
+    {
+      "id": "wall-light-5",
+      "name": "Wall Light",
+      "position": [-35.47, 4.6, 0],
+      "scale": [0.08, 0.14, 70],
+      "mesh": {
+        "shape": "box",
+        "color": "#8fe6ff",
+        "glow": 9,
+        "castShadow": false,
+        "receiveShadow": false
+      }
+    },
+    {
+      "id": "wall-light-6",
+      "name": "Wall Light",
+      "position": [0, 4.6, -35.47],
+      "scale": [70, 0.14, 0.08],
+      "mesh": {
+        "shape": "box",
+        "color": "#8fe6ff",
+        "glow": 9,
+        "castShadow": false,
+        "receiveShadow": false
+      }
+    },
+    {
+      "id": "wall-light-7",
+      "name": "Wall Light",
+      "position": [-35.47, 10.9, 0],
+      "scale": [0.08, 0.14, 70],
+      "mesh": {
+        "shape": "box",
+        "color": "#8fe6ff",
+        "glow": 9,
+        "castShadow": false,
+        "receiveShadow": false
+      }
+    },
+    {
+      "id": "wall-light-8",
+      "name": "Wall Light",
+      "position": [0, 10.9, -35.47],
+      "scale": [70, 0.14, 0.08],
+      "mesh": {
+        "shape": "box",
+        "color": "#8fe6ff",
+        "glow": 9,
+        "castShadow": false,
+        "receiveShadow": false
+      }
+    },
+    {
+      "id": "bridge-light-3",
+      "name": "Bridge Light",
+      "position": [-11.5, 2.8, 1.26],
+      "scale": [12.4, 0.07, 0.05],
+      "mesh": {
+        "shape": "box",
+        "color": "#8fe6ff",
+        "glow": 9,
+        "castShadow": false,
+        "receiveShadow": false
+      }
+    },
+    {
+      "id": "bridge-light-4",
+      "name": "Bridge Light",
+      "position": [-11.5, 2.8, -1.26],
+      "scale": [12.4, 0.07, 0.05],
+      "mesh": {
+        "shape": "box",
+        "color": "#8fe6ff",
+        "glow": 9,
+        "castShadow": false,
+        "receiveShadow": false
+      }
+    },
+    {
+      "id": "pad-base-1",
+      "name": "Pad Base",
+      "position": [9.5, 0.05, -13.5],
+      "scale": [2.5, 0.1, 2.5],
+      "mesh": {
+        "shape": "cylinder",
+        "texture": "assets/surfaces/steel.webp",
+        "tile": 2,
+        "bevel": 0.03
+      }
+    },
+    {
+      "id": "pad-lift-1",
+      "name": "Pad Lift",
+      "position": [9.5, 1.9, -13.5],
+      "scale": [1.62, 3.6, 1.62],
+      "particles": {
+        "rate": 16,
+        "life": 0.9,
+        "speed": 5.5,
+        "spread": 3,
+        "area": 0,
+        "size": 0.05,
+        "endSize": 0.02,
+        "stretch": 0.05,
+        "color": "#ffe9c4",
+        "endColor": "#ff9a2e",
+        "brightness": 5
+      },
+      "scripts": [
+        {
+          "file": "scripts/shine.js",
+          "props": {
+            "color": "#ffa53a",
+            "strength": 1.1
+          }
+        }
+      ]
+    },
+    {
+      "id": "pad-base-2",
+      "name": "Pad Base",
+      "position": [-9.5, 0.05, -13.5],
+      "scale": [2.5, 0.1, 2.5],
+      "mesh": {
+        "shape": "cylinder",
+        "texture": "assets/surfaces/steel.webp",
+        "tile": 2,
+        "bevel": 0.03
+      }
+    },
+    {
+      "id": "pad-lift-2",
+      "name": "Pad Lift",
+      "position": [-9.5, 1.9, -13.5],
+      "scale": [1.62, 3.6, 1.62],
+      "particles": {
+        "rate": 16,
+        "life": 0.9,
+        "speed": 5.5,
+        "spread": 3,
+        "area": 0,
+        "size": 0.05,
+        "endSize": 0.02,
+        "stretch": 0.05,
+        "color": "#ffe9c4",
+        "endColor": "#ff9a2e",
+        "brightness": 5
+      },
+      "scripts": [
+        {
+          "file": "scripts/shine.js",
+          "props": {
+            "color": "#ffa53a",
+            "strength": 1.1
+          }
+        }
+      ]
+    },
+    {
+      "id": "pad-base-3",
+      "name": "Pad Base",
+      "position": [9.5, 0.05, 13.5],
+      "scale": [2.5, 0.1, 2.5],
+      "mesh": {
+        "shape": "cylinder",
+        "texture": "assets/surfaces/steel.webp",
+        "tile": 2,
+        "bevel": 0.03
+      }
+    },
+    {
+      "id": "pad-lift-3",
+      "name": "Pad Lift",
+      "position": [9.5, 1.9, 13.5],
+      "scale": [1.62, 3.6, 1.62],
+      "particles": {
+        "rate": 16,
+        "life": 0.9,
+        "speed": 5.5,
+        "spread": 3,
+        "area": 0,
+        "size": 0.05,
+        "endSize": 0.02,
+        "stretch": 0.05,
+        "color": "#ffe9c4",
+        "endColor": "#ff9a2e",
+        "brightness": 5
+      },
+      "scripts": [
+        {
+          "file": "scripts/shine.js",
+          "props": {
+            "color": "#ffa53a",
+            "strength": 1.1
+          }
+        }
+      ]
+    },
+    {
+      "id": "pad-base-4",
+      "name": "Pad Base",
+      "position": [-9.5, 0.05, 13.5],
+      "scale": [2.5, 0.1, 2.5],
+      "mesh": {
+        "shape": "cylinder",
+        "texture": "assets/surfaces/steel.webp",
+        "tile": 2,
+        "bevel": 0.03
+      }
+    },
+    {
+      "id": "pad-lift-4",
+      "name": "Pad Lift",
+      "position": [-9.5, 1.9, 13.5],
+      "scale": [1.62, 3.6, 1.62],
+      "particles": {
+        "rate": 16,
+        "life": 0.9,
+        "speed": 5.5,
+        "spread": 3,
+        "area": 0,
+        "size": 0.05,
+        "endSize": 0.02,
+        "stretch": 0.05,
+        "color": "#ffe9c4",
+        "endColor": "#ff9a2e",
+        "brightness": 5
+      },
+      "scripts": [
+        {
+          "file": "scripts/shine.js",
+          "props": {
+            "color": "#ffa53a",
+            "strength": 1.1
+          }
+        }
+      ]
+    },
+    {
+      "id": "pad-base-5",
+      "name": "Pad Base",
+      "position": [0, 0.05, 25.2],
+      "scale": [2.5, 0.1, 2.5],
+      "mesh": {
+        "shape": "cylinder",
+        "texture": "assets/surfaces/steel.webp",
+        "tile": 2,
+        "bevel": 0.03
+      }
+    },
+    {
+      "id": "pad-lift-5",
+      "name": "Pad Lift",
+      "position": [0, 1.9, 25.2],
+      "scale": [1.62, 3.6, 1.62],
+      "particles": {
+        "rate": 16,
+        "life": 0.9,
+        "speed": 5.5,
+        "spread": 3,
+        "area": 0,
+        "size": 0.05,
+        "endSize": 0.02,
+        "stretch": 0.05,
+        "color": "#ffe9c4",
+        "endColor": "#ff9a2e",
+        "brightness": 5
+      },
+      "scripts": [
+        {
+          "file": "scripts/shine.js",
+          "props": {
+            "color": "#ffa53a",
+            "strength": 1.1
+          }
+        }
+      ]
+    },
+    {
+      "id": "pad-base-6",
+      "name": "Pad Base",
+      "position": [0, 0.05, -25.2],
+      "scale": [2.5, 0.1, 2.5],
+      "mesh": {
+        "shape": "cylinder",
+        "texture": "assets/surfaces/steel.webp",
+        "tile": 2,
+        "bevel": 0.03
+      }
+    },
+    {
+      "id": "pad-lift-6",
+      "name": "Pad Lift",
+      "position": [0, 1.9, -25.2],
+      "scale": [1.62, 3.6, 1.62],
+      "particles": {
+        "rate": 16,
+        "life": 0.9,
+        "speed": 5.5,
+        "spread": 3,
+        "area": 0,
+        "size": 0.05,
+        "endSize": 0.02,
+        "stretch": 0.05,
+        "color": "#ffe9c4",
+        "endColor": "#ff9a2e",
+        "brightness": 5
+      },
+      "scripts": [
+        {
+          "file": "scripts/shine.js",
+          "props": {
+            "color": "#ffa53a",
+            "strength": 1.1
+          }
+        }
+      ]
+    },
+    {
+      "id": "waypoints",
+      "name": "Waypoints"
+    },
+    {
+      "id": "waypoint-1",
+      "name": "Waypoint",
+      "parent": "waypoints",
+      "tags": ["waypoint"],
+      "position": [10.2, 1.2, 20]
+    },
+    {
+      "id": "waypoint-2",
+      "name": "Waypoint",
+      "parent": "waypoints",
+      "tags": ["waypoint"],
+      "position": [13, 1.2, 20]
+    },
+    {
+      "id": "waypoint-3",
+      "name": "Waypoint",
+      "parent": "waypoints",
+      "tags": ["waypoint"],
+      "position": [14, 1.2, 10.2]
+    },
+    {
+      "id": "waypoint-4",
+      "name": "Waypoint",
+      "parent": "waypoints",
+      "tags": ["waypoint"],
+      "position": [14, 1.2, 13.2]
+    },
+    {
+      "id": "waypoint-5",
+      "name": "Waypoint",
+      "parent": "waypoints",
+      "tags": ["waypoint"],
+      "position": [24, 1.2, 14]
+    },
+    {
+      "id": "waypoint-6",
+      "name": "Waypoint",
+      "parent": "waypoints",
+      "tags": ["waypoint"],
+      "position": [20.7, 1.2, 14]
+    },
+    {
+      "id": "waypoint-7",
+      "name": "Waypoint",
+      "parent": "waypoints",
+      "tags": ["waypoint"],
+      "position": [16, 1.2, 17.8]
+    },
+    {
+      "id": "waypoint-8",
+      "name": "Waypoint",
+      "parent": "waypoints",
+      "tags": ["waypoint"],
+      "position": [20, 1.2, 18]
+    },
+    {
+      "id": "waypoint-9",
+      "name": "Waypoint",
+      "parent": "waypoints",
+      "tags": ["waypoint"],
+      "position": [30.5, 1.2, 17.6]
+    },
+    {
+      "id": "waypoint-10",
+      "name": "Waypoint",
+      "parent": "waypoints",
+      "tags": ["waypoint"],
+      "position": [30.5, 5.2, 29.6]
+    },
+    {
+      "id": "waypoint-11",
+      "name": "Waypoint",
+      "parent": "waypoints",
+      "tags": ["waypoint"],
+      "position": [30.5, 1.2, 31]
+    },
+    {
+      "id": "waypoint-12",
+      "name": "Waypoint",
+      "parent": "waypoints",
+      "tags": ["waypoint"],
+      "position": [5, 1.2, 26.8]
+    },
+    {
+      "id": "waypoint-13",
+      "name": "Waypoint",
+      "parent": "waypoints",
+      "tags": ["waypoint"],
+      "position": [5, 1.2, 29.7]
+    },
+    {
+      "id": "waypoint-14",
+      "name": "Waypoint",
+      "parent": "waypoints",
+      "tags": ["waypoint"],
+      "position": [7.6, 1.2, 31.25]
+    },
+    {
+      "id": "waypoint-15",
+      "name": "Waypoint",
+      "parent": "waypoints",
+      "tags": ["waypoint"],
+      "position": [10.4, 1.2, 31.25]
+    },
+    {
+      "id": "waypoint-16",
+      "name": "Waypoint",
+      "parent": "waypoints",
+      "tags": ["waypoint"],
+      "position": [30.5, 1.2, 9.3]
+    },
+    {
+      "id": "waypoint-17",
+      "name": "Waypoint",
+      "parent": "waypoints",
+      "tags": ["waypoint"],
+      "position": [24, 1.2, 24]
+    },
+    {
+      "id": "waypoint-18",
+      "name": "Waypoint",
+      "parent": "waypoints",
+      "tags": ["waypoint"],
+      "position": [10.2, 1.2, -20]
+    },
+    {
+      "id": "waypoint-19",
+      "name": "Waypoint",
+      "parent": "waypoints",
+      "tags": ["waypoint"],
+      "position": [13, 1.2, -20]
+    },
+    {
+      "id": "waypoint-20",
+      "name": "Waypoint",
+      "parent": "waypoints",
+      "tags": ["waypoint"],
+      "position": [14, 1.2, -10.2]
+    },
+    {
+      "id": "waypoint-21",
+      "name": "Waypoint",
+      "parent": "waypoints",
+      "tags": ["waypoint"],
+      "position": [14, 1.2, -13.2]
+    },
+    {
+      "id": "waypoint-22",
+      "name": "Waypoint",
+      "parent": "waypoints",
+      "tags": ["waypoint"],
+      "position": [24, 1.2, -14]
+    },
+    {
+      "id": "waypoint-23",
+      "name": "Waypoint",
+      "parent": "waypoints",
+      "tags": ["waypoint"],
+      "position": [20.7, 1.2, -14]
+    },
+    {
+      "id": "waypoint-24",
+      "name": "Waypoint",
+      "parent": "waypoints",
+      "tags": ["waypoint"],
+      "position": [16, 1.2, -17.8]
+    },
+    {
+      "id": "waypoint-25",
+      "name": "Waypoint",
+      "parent": "waypoints",
+      "tags": ["waypoint"],
+      "position": [20, 1.2, -18]
+    },
+    {
+      "id": "waypoint-26",
+      "name": "Waypoint",
+      "parent": "waypoints",
+      "tags": ["waypoint"],
+      "position": [30.5, 1.2, -17.6]
+    },
+    {
+      "id": "waypoint-27",
+      "name": "Waypoint",
+      "parent": "waypoints",
+      "tags": ["waypoint"],
+      "position": [30.5, 5.2, -29.6]
+    },
+    {
+      "id": "waypoint-28",
+      "name": "Waypoint",
+      "parent": "waypoints",
+      "tags": ["waypoint"],
+      "position": [30.5, 1.2, -31]
+    },
+    {
+      "id": "waypoint-29",
+      "name": "Waypoint",
+      "parent": "waypoints",
+      "tags": ["waypoint"],
+      "position": [5, 1.2, -26.8]
+    },
+    {
+      "id": "waypoint-30",
+      "name": "Waypoint",
+      "parent": "waypoints",
+      "tags": ["waypoint"],
+      "position": [5, 1.2, -29.7]
+    },
+    {
+      "id": "waypoint-31",
+      "name": "Waypoint",
+      "parent": "waypoints",
+      "tags": ["waypoint"],
+      "position": [7.6, 1.2, -31.25]
+    },
+    {
+      "id": "waypoint-32",
+      "name": "Waypoint",
+      "parent": "waypoints",
+      "tags": ["waypoint"],
+      "position": [10.4, 1.2, -31.25]
+    },
+    {
+      "id": "waypoint-33",
+      "name": "Waypoint",
+      "parent": "waypoints",
+      "tags": ["waypoint"],
+      "position": [30.5, 1.2, -9.3]
+    },
+    {
+      "id": "waypoint-34",
+      "name": "Waypoint",
+      "parent": "waypoints",
+      "tags": ["waypoint"],
+      "position": [24, 1.2, -24]
+    },
+    {
+      "id": "waypoint-35",
+      "name": "Waypoint",
+      "parent": "waypoints",
+      "tags": ["waypoint"],
+      "position": [30.5, 1.2, 0]
+    },
+    {
+      "id": "waypoint-36",
+      "name": "Waypoint",
+      "parent": "waypoints",
+      "tags": ["waypoint"],
+      "position": [27, 1.2, 0]
+    },
+    {
+      "id": "waypoint-37",
+      "name": "Waypoint",
+      "parent": "waypoints",
+      "tags": ["waypoint"],
+      "position": [34.3, 1.2, 0]
+    },
+    {
+      "id": "waypoint-38",
+      "name": "Waypoint",
+      "parent": "waypoints",
+      "tags": ["waypoint"],
+      "position": [0, 1.2, 13.2]
+    },
+    {
+      "id": "waypoint-39",
+      "name": "Waypoint",
+      "parent": "waypoints",
+      "tags": ["waypoint"],
+      "position": [0, 4.2, 4]
+    },
+    {
+      "id": "waypoint-40",
+      "name": "Waypoint",
+      "parent": "waypoints",
+      "tags": ["waypoint"],
+      "position": [4, 4.2, 0]
+    },
+    {
+      "id": "waypoint-41",
+      "name": "Waypoint",
+      "parent": "waypoints",
+      "tags": ["waypoint"],
+      "position": [12, 4.2, 0]
+    },
+    {
+      "id": "waypoint-42",
+      "name": "Waypoint",
+      "parent": "waypoints",
+      "tags": ["waypoint"],
+      "position": [20.5, 4.2, 0]
+    },
+    {
+      "id": "waypoint-43",
+      "name": "Waypoint",
+      "parent": "waypoints",
+      "tags": ["waypoint"],
+      "position": [20.5, 1.2, 0]
+    },
+    {
+      "id": "waypoint-44",
+      "name": "Waypoint",
+      "parent": "waypoints",
+      "tags": ["waypoint"],
+      "position": [0, 1.2, 29.6]
+    },
+    {
+      "id": "waypoint-45",
+      "name": "Waypoint",
+      "parent": "waypoints",
+      "tags": ["waypoint"],
+      "position": [0, 1.2, 24.2]
+    },
+    {
+      "id": "waypoint-46",
+      "name": "Waypoint",
+      "parent": "waypoints",
+      "tags": ["waypoint"],
+      "position": [3, 1.2, 3]
+    },
+    {
+      "id": "waypoint-47",
+      "name": "Waypoint",
+      "parent": "waypoints",
+      "tags": ["waypoint"],
+      "position": [-10.2, 1.2, 20]
+    },
+    {
+      "id": "waypoint-48",
+      "name": "Waypoint",
+      "parent": "waypoints",
+      "tags": ["waypoint"],
+      "position": [-13, 1.2, 20]
+    },
+    {
+      "id": "waypoint-49",
+      "name": "Waypoint",
+      "parent": "waypoints",
+      "tags": ["waypoint"],
+      "position": [-14, 1.2, 10.2]
+    },
+    {
+      "id": "waypoint-50",
+      "name": "Waypoint",
+      "parent": "waypoints",
+      "tags": ["waypoint"],
+      "position": [-14, 1.2, 13.2]
+    },
+    {
+      "id": "waypoint-51",
+      "name": "Waypoint",
+      "parent": "waypoints",
+      "tags": ["waypoint"],
+      "position": [-24, 1.2, 14]
+    },
+    {
+      "id": "waypoint-52",
+      "name": "Waypoint",
+      "parent": "waypoints",
+      "tags": ["waypoint"],
+      "position": [-20.7, 1.2, 14]
+    },
+    {
+      "id": "waypoint-53",
+      "name": "Waypoint",
+      "parent": "waypoints",
+      "tags": ["waypoint"],
+      "position": [-16, 1.2, 17.8]
+    },
+    {
+      "id": "waypoint-54",
+      "name": "Waypoint",
+      "parent": "waypoints",
+      "tags": ["waypoint"],
+      "position": [-20, 1.2, 18]
+    },
+    {
+      "id": "waypoint-55",
+      "name": "Waypoint",
+      "parent": "waypoints",
+      "tags": ["waypoint"],
+      "position": [-30.5, 1.2, 17.6]
+    },
+    {
+      "id": "waypoint-56",
+      "name": "Waypoint",
+      "parent": "waypoints",
+      "tags": ["waypoint"],
+      "position": [-30.5, 5.2, 29.6]
+    },
+    {
+      "id": "waypoint-57",
+      "name": "Waypoint",
+      "parent": "waypoints",
+      "tags": ["waypoint"],
+      "position": [-30.5, 1.2, 31]
+    },
+    {
+      "id": "waypoint-58",
+      "name": "Waypoint",
+      "parent": "waypoints",
+      "tags": ["waypoint"],
+      "position": [-5, 1.2, 26.8]
+    },
+    {
+      "id": "waypoint-59",
+      "name": "Waypoint",
+      "parent": "waypoints",
+      "tags": ["waypoint"],
+      "position": [-5, 1.2, 29.7]
+    },
+    {
+      "id": "waypoint-60",
+      "name": "Waypoint",
+      "parent": "waypoints",
+      "tags": ["waypoint"],
+      "position": [-7.6, 1.2, 31.25]
+    },
+    {
+      "id": "waypoint-61",
+      "name": "Waypoint",
+      "parent": "waypoints",
+      "tags": ["waypoint"],
+      "position": [-10.4, 1.2, 31.25]
+    },
+    {
+      "id": "waypoint-62",
+      "name": "Waypoint",
+      "parent": "waypoints",
+      "tags": ["waypoint"],
+      "position": [-30.5, 1.2, 9.3]
+    },
+    {
+      "id": "waypoint-63",
+      "name": "Waypoint",
+      "parent": "waypoints",
+      "tags": ["waypoint"],
+      "position": [-24, 1.2, 24]
+    },
+    {
+      "id": "waypoint-64",
+      "name": "Waypoint",
+      "parent": "waypoints",
+      "tags": ["waypoint"],
+      "position": [-10.2, 1.2, -20]
+    },
+    {
+      "id": "waypoint-65",
+      "name": "Waypoint",
+      "parent": "waypoints",
+      "tags": ["waypoint"],
+      "position": [-13, 1.2, -20]
+    },
+    {
+      "id": "waypoint-66",
+      "name": "Waypoint",
+      "parent": "waypoints",
+      "tags": ["waypoint"],
+      "position": [-14, 1.2, -10.2]
+    },
+    {
+      "id": "waypoint-67",
+      "name": "Waypoint",
+      "parent": "waypoints",
+      "tags": ["waypoint"],
+      "position": [-14, 1.2, -13.2]
+    },
+    {
+      "id": "waypoint-68",
+      "name": "Waypoint",
+      "parent": "waypoints",
+      "tags": ["waypoint"],
+      "position": [-24, 1.2, -14]
+    },
+    {
+      "id": "waypoint-69",
+      "name": "Waypoint",
+      "parent": "waypoints",
+      "tags": ["waypoint"],
+      "position": [-20.7, 1.2, -14]
+    },
+    {
+      "id": "waypoint-70",
+      "name": "Waypoint",
+      "parent": "waypoints",
+      "tags": ["waypoint"],
+      "position": [-16, 1.2, -17.8]
+    },
+    {
+      "id": "waypoint-71",
+      "name": "Waypoint",
+      "parent": "waypoints",
+      "tags": ["waypoint"],
+      "position": [-20, 1.2, -18]
+    },
+    {
+      "id": "waypoint-72",
+      "name": "Waypoint",
+      "parent": "waypoints",
+      "tags": ["waypoint"],
+      "position": [-30.5, 1.2, -17.6]
+    },
+    {
+      "id": "waypoint-73",
+      "name": "Waypoint",
+      "parent": "waypoints",
+      "tags": ["waypoint"],
+      "position": [-30.5, 5.2, -29.6]
+    },
+    {
+      "id": "waypoint-74",
+      "name": "Waypoint",
+      "parent": "waypoints",
+      "tags": ["waypoint"],
+      "position": [-30.5, 1.2, -31]
+    },
+    {
+      "id": "waypoint-75",
+      "name": "Waypoint",
+      "parent": "waypoints",
+      "tags": ["waypoint"],
+      "position": [-5, 1.2, -26.8]
+    },
+    {
+      "id": "waypoint-76",
+      "name": "Waypoint",
+      "parent": "waypoints",
+      "tags": ["waypoint"],
+      "position": [-5, 1.2, -29.7]
+    },
+    {
+      "id": "waypoint-77",
+      "name": "Waypoint",
+      "parent": "waypoints",
+      "tags": ["waypoint"],
+      "position": [-7.6, 1.2, -31.25]
+    },
+    {
+      "id": "waypoint-78",
+      "name": "Waypoint",
+      "parent": "waypoints",
+      "tags": ["waypoint"],
+      "position": [-10.4, 1.2, -31.25]
+    },
+    {
+      "id": "waypoint-79",
+      "name": "Waypoint",
+      "parent": "waypoints",
+      "tags": ["waypoint"],
+      "position": [-30.5, 1.2, -9.3]
+    },
+    {
+      "id": "waypoint-80",
+      "name": "Waypoint",
+      "parent": "waypoints",
+      "tags": ["waypoint"],
+      "position": [-24, 1.2, -24]
+    },
+    {
+      "id": "waypoint-81",
+      "name": "Waypoint",
+      "parent": "waypoints",
+      "tags": ["waypoint"],
+      "position": [-30.5, 1.2, 0]
+    },
+    {
+      "id": "waypoint-82",
+      "name": "Waypoint",
+      "parent": "waypoints",
+      "tags": ["waypoint"],
+      "position": [-27, 1.2, 0]
+    },
+    {
+      "id": "waypoint-83",
+      "name": "Waypoint",
+      "parent": "waypoints",
+      "tags": ["waypoint"],
+      "position": [-34.3, 1.2, 0]
+    },
+    {
+      "id": "waypoint-84",
+      "name": "Waypoint",
+      "parent": "waypoints",
+      "tags": ["waypoint"],
+      "position": [0, 1.2, -13.2]
+    },
+    {
+      "id": "waypoint-85",
+      "name": "Waypoint",
+      "parent": "waypoints",
+      "tags": ["waypoint"],
+      "position": [0, 4.2, -4]
+    },
+    {
+      "id": "waypoint-86",
+      "name": "Waypoint",
+      "parent": "waypoints",
+      "tags": ["waypoint"],
+      "position": [-4, 4.2, 0]
+    },
+    {
+      "id": "waypoint-87",
+      "name": "Waypoint",
+      "parent": "waypoints",
+      "tags": ["waypoint"],
+      "position": [-12, 4.2, 0]
+    },
+    {
+      "id": "waypoint-88",
+      "name": "Waypoint",
+      "parent": "waypoints",
+      "tags": ["waypoint"],
+      "position": [-20.5, 4.2, 0]
+    },
+    {
+      "id": "waypoint-89",
+      "name": "Waypoint",
+      "parent": "waypoints",
+      "tags": ["waypoint"],
+      "position": [-20.5, 1.2, 0]
+    },
+    {
+      "id": "waypoint-90",
+      "name": "Waypoint",
+      "parent": "waypoints",
+      "tags": ["waypoint"],
+      "position": [0, 1.2, -29.6]
+    },
+    {
+      "id": "waypoint-91",
+      "name": "Waypoint",
+      "parent": "waypoints",
+      "tags": ["waypoint"],
+      "position": [0, 1.2, -24.2]
+    },
+    {
+      "id": "waypoint-92",
+      "name": "Waypoint",
+      "parent": "waypoints",
+      "tags": ["waypoint"],
+      "position": [-3, 1.2, -3]
+    },
+    {
+      "id": "waypoint-93",
+      "name": "Waypoint",
+      "parent": "waypoints",
+      "tags": ["waypoint"],
+      "position": [-34.56, 1.2, -34.56]
+    },
+    {
+      "id": "waypoint-94",
+      "name": "Waypoint",
+      "parent": "waypoints",
+      "tags": ["waypoint"],
+      "position": [-34.56, 1.2, -28.8]
+    },
+    {
+      "id": "waypoint-95",
+      "name": "Waypoint",
+      "parent": "waypoints",
+      "tags": ["waypoint"],
+      "position": [-34.2, 1.2, -23.04]
+    },
+    {
+      "id": "waypoint-96",
+      "name": "Waypoint",
+      "parent": "waypoints",
+      "tags": ["waypoint"],
+      "position": [-34.56, 1.2, -17.28]
+    },
+    {
+      "id": "waypoint-97",
+      "name": "Waypoint",
+      "parent": "waypoints",
+      "tags": ["waypoint"],
+      "position": [-34.56, 1.2, -11.52]
+    },
+    {
+      "id": "waypoint-98",
+      "name": "Waypoint",
+      "parent": "waypoints",
+      "tags": ["waypoint"],
+      "position": [-34.56, 1.2, -5.76]
+    },
+    {
+      "id": "waypoint-99",
+      "name": "Waypoint",
+      "parent": "waypoints",
+      "tags": ["waypoint"],
+      "position": [-34.56, 1.2, 5.76]
+    },
+    {
+      "id": "waypoint-100",
+      "name": "Waypoint",
+      "parent": "waypoints",
+      "tags": ["waypoint"],
+      "position": [-34.56, 1.2, 11.52]
+    },
+    {
+      "id": "waypoint-101",
+      "name": "Waypoint",
+      "parent": "waypoints",
+      "tags": ["waypoint"],
+      "position": [-34.56, 1.2, 17.28]
+    },
+    {
+      "id": "waypoint-102",
+      "name": "Waypoint",
+      "parent": "waypoints",
+      "tags": ["waypoint"],
+      "position": [-34.2, 1.2, 23.04]
+    },
+    {
+      "id": "waypoint-103",
+      "name": "Waypoint",
+      "parent": "waypoints",
+      "tags": ["waypoint"],
+      "position": [-34.56, 1.2, 28.8]
+    },
+    {
+      "id": "waypoint-104",
+      "name": "Waypoint",
+      "parent": "waypoints",
+      "tags": ["waypoint"],
+      "position": [-34.56, 1.2, 34.56]
+    },
+    {
+      "id": "waypoint-105",
+      "name": "Waypoint",
+      "parent": "waypoints",
+      "tags": ["waypoint"],
+      "position": [-23.04, 1.2, -34.2]
+    },
+    {
+      "id": "waypoint-106",
+      "name": "Waypoint",
+      "parent": "waypoints",
+      "tags": ["waypoint"],
+      "position": [-23.04, 1.2, -5.76]
+    },
+    {
+      "id": "waypoint-107",
+      "name": "Waypoint",
+      "parent": "waypoints",
+      "tags": ["waypoint"],
+      "position": [-23.04, 1.2, 5.76]
+    },
+    {
+      "id": "waypoint-108",
+      "name": "Waypoint",
+      "parent": "waypoints",
+      "tags": ["waypoint"],
+      "position": [-23.04, 1.2, 34.2]
+    },
+    {
+      "id": "waypoint-109",
+      "name": "Waypoint",
+      "parent": "waypoints",
+      "tags": ["waypoint"],
+      "position": [-17.28, 1.2, -34.56]
+    },
+    {
+      "id": "waypoint-110",
+      "name": "Waypoint",
+      "parent": "waypoints",
+      "tags": ["waypoint"],
+      "position": [-17.28, 1.2, -28.8]
+    },
+    {
+      "id": "waypoint-111",
+      "name": "Waypoint",
+      "parent": "waypoints",
+      "tags": ["waypoint"],
+      "position": [-17.28, 1.2, -5.76]
+    },
+    {
+      "id": "waypoint-112",
+      "name": "Waypoint",
+      "parent": "waypoints",
+      "tags": ["waypoint"],
+      "position": [-17.28, 1.2, 5.76]
+    },
+    {
+      "id": "waypoint-113",
+      "name": "Waypoint",
+      "parent": "waypoints",
+      "tags": ["waypoint"],
+      "position": [-17.28, 1.2, 28.8]
+    },
+    {
+      "id": "waypoint-114",
+      "name": "Waypoint",
+      "parent": "waypoints",
+      "tags": ["waypoint"],
+      "position": [-17.28, 1.2, 34.56]
+    },
+    {
+      "id": "waypoint-115",
+      "name": "Waypoint",
+      "parent": "waypoints",
+      "tags": ["waypoint"],
+      "position": [-11.52, 1.2, 0]
+    },
+    {
+      "id": "waypoint-116",
+      "name": "Waypoint",
+      "parent": "waypoints",
+      "tags": ["waypoint"],
+      "position": [-5.76, 1.2, -17.28]
+    },
+    {
+      "id": "waypoint-117",
+      "name": "Waypoint",
+      "parent": "waypoints",
+      "tags": ["waypoint"],
+      "position": [-5.76, 1.2, -11.52]
+    },
+    {
+      "id": "waypoint-118",
+      "name": "Waypoint",
+      "parent": "waypoints",
+      "tags": ["waypoint"],
+      "position": [-5.76, 1.2, 0]
+    },
+    {
+      "id": "waypoint-119",
+      "name": "Waypoint",
+      "parent": "waypoints",
+      "tags": ["waypoint"],
+      "position": [-5.76, 1.2, 5.76]
+    },
+    {
+      "id": "waypoint-120",
+      "name": "Waypoint",
+      "parent": "waypoints",
+      "tags": ["waypoint"],
+      "position": [-5.76, 1.2, 11.52]
+    },
+    {
+      "id": "waypoint-121",
+      "name": "Waypoint",
+      "parent": "waypoints",
+      "tags": ["waypoint"],
+      "position": [-5.76, 1.2, 17.28]
+    },
+    {
+      "id": "waypoint-122",
+      "name": "Waypoint",
+      "parent": "waypoints",
+      "tags": ["waypoint"],
+      "position": [0, 1.2, -17.28]
+    },
+    {
+      "id": "waypoint-123",
+      "name": "Waypoint",
+      "parent": "waypoints",
+      "tags": ["waypoint"],
+      "position": [0, 1.2, 17.28]
+    },
+    {
+      "id": "waypoint-124",
+      "name": "Waypoint",
+      "parent": "waypoints",
+      "tags": ["waypoint"],
+      "position": [5.76, 1.2, -17.28]
+    },
+    {
+      "id": "waypoint-125",
+      "name": "Waypoint",
+      "parent": "waypoints",
+      "tags": ["waypoint"],
+      "position": [5.76, 1.2, -11.52]
+    },
+    {
+      "id": "waypoint-126",
+      "name": "Waypoint",
+      "parent": "waypoints",
+      "tags": ["waypoint"],
+      "position": [5.76, 1.2, -5.76]
+    },
+    {
+      "id": "waypoint-127",
+      "name": "Waypoint",
+      "parent": "waypoints",
+      "tags": ["waypoint"],
+      "position": [5.76, 1.2, 0]
+    },
+    {
+      "id": "waypoint-128",
+      "name": "Waypoint",
+      "parent": "waypoints",
+      "tags": ["waypoint"],
+      "position": [5.76, 1.2, 11.52]
+    },
+    {
+      "id": "waypoint-129",
+      "name": "Waypoint",
+      "parent": "waypoints",
+      "tags": ["waypoint"],
+      "position": [5.76, 1.2, 17.28]
+    },
+    {
+      "id": "waypoint-130",
+      "name": "Waypoint",
+      "parent": "waypoints",
+      "tags": ["waypoint"],
+      "position": [11.52, 1.2, 0]
+    },
+    {
+      "id": "waypoint-131",
+      "name": "Waypoint",
+      "parent": "waypoints",
+      "tags": ["waypoint"],
+      "position": [17.28, 1.2, -34.56]
+    },
+    {
+      "id": "waypoint-132",
+      "name": "Waypoint",
+      "parent": "waypoints",
+      "tags": ["waypoint"],
+      "position": [17.28, 1.2, -28.8]
+    },
+    {
+      "id": "waypoint-133",
+      "name": "Waypoint",
+      "parent": "waypoints",
+      "tags": ["waypoint"],
+      "position": [17.28, 1.2, -5.76]
+    },
+    {
+      "id": "waypoint-134",
+      "name": "Waypoint",
+      "parent": "waypoints",
+      "tags": ["waypoint"],
+      "position": [17.28, 1.2, 5.76]
+    },
+    {
+      "id": "waypoint-135",
+      "name": "Waypoint",
+      "parent": "waypoints",
+      "tags": ["waypoint"],
+      "position": [17.28, 1.2, 28.8]
+    },
+    {
+      "id": "waypoint-136",
+      "name": "Waypoint",
+      "parent": "waypoints",
+      "tags": ["waypoint"],
+      "position": [17.28, 1.2, 34.56]
+    },
+    {
+      "id": "waypoint-137",
+      "name": "Waypoint",
+      "parent": "waypoints",
+      "tags": ["waypoint"],
+      "position": [23.04, 1.2, -34.2]
+    },
+    {
+      "id": "waypoint-138",
+      "name": "Waypoint",
+      "parent": "waypoints",
+      "tags": ["waypoint"],
+      "position": [23.04, 1.2, -5.76]
+    },
+    {
+      "id": "waypoint-139",
+      "name": "Waypoint",
+      "parent": "waypoints",
+      "tags": ["waypoint"],
+      "position": [23.04, 1.2, 5.76]
+    },
+    {
+      "id": "waypoint-140",
+      "name": "Waypoint",
+      "parent": "waypoints",
+      "tags": ["waypoint"],
+      "position": [23.04, 1.2, 34.2]
+    },
+    {
+      "id": "waypoint-141",
+      "name": "Waypoint",
+      "parent": "waypoints",
+      "tags": ["waypoint"],
+      "position": [34.56, 1.2, -34.56]
+    },
+    {
+      "id": "waypoint-142",
+      "name": "Waypoint",
+      "parent": "waypoints",
+      "tags": ["waypoint"],
+      "position": [34.56, 1.2, -28.8]
+    },
+    {
+      "id": "waypoint-143",
+      "name": "Waypoint",
+      "parent": "waypoints",
+      "tags": ["waypoint"],
+      "position": [34.2, 1.2, -23.04]
+    },
+    {
+      "id": "waypoint-144",
+      "name": "Waypoint",
+      "parent": "waypoints",
+      "tags": ["waypoint"],
+      "position": [34.56, 1.2, -17.28]
+    },
+    {
+      "id": "waypoint-145",
+      "name": "Waypoint",
+      "parent": "waypoints",
+      "tags": ["waypoint"],
+      "position": [34.56, 1.2, -11.52]
+    },
+    {
+      "id": "waypoint-146",
+      "name": "Waypoint",
+      "parent": "waypoints",
+      "tags": ["waypoint"],
+      "position": [34.56, 1.2, -5.76]
+    },
+    {
+      "id": "waypoint-147",
+      "name": "Waypoint",
+      "parent": "waypoints",
+      "tags": ["waypoint"],
+      "position": [34.56, 1.2, 5.76]
+    },
+    {
+      "id": "waypoint-148",
+      "name": "Waypoint",
+      "parent": "waypoints",
+      "tags": ["waypoint"],
+      "position": [34.56, 1.2, 11.52]
+    },
+    {
+      "id": "waypoint-149",
+      "name": "Waypoint",
+      "parent": "waypoints",
+      "tags": ["waypoint"],
+      "position": [34.56, 1.2, 17.28]
+    },
+    {
+      "id": "waypoint-150",
+      "name": "Waypoint",
+      "parent": "waypoints",
+      "tags": ["waypoint"],
+      "position": [34.2, 1.2, 23.04]
+    },
+    {
+      "id": "waypoint-151",
+      "name": "Waypoint",
+      "parent": "waypoints",
+      "tags": ["waypoint"],
+      "position": [34.56, 1.2, 28.8]
+    },
+    {
+      "id": "waypoint-152",
+      "name": "Waypoint",
+      "parent": "waypoints",
+      "tags": ["waypoint"],
+      "position": [34.56, 1.2, 34.56]
+    },
+    {
+      "id": "bayonet-arm-model",
+      "name": "Model",
+      "parent": "bayonet-arm",
+      "mesh": {
+        "shape": "model",
+        "model": "assets/fighter/arm-stab.glb",
+        "held": true
+      }
+    },
+    {
+      "id": "bayonet-arm-blade",
+      "name": "Blade",
+      "parent": "bayonet-arm",
+      "position": [-0.0515, 0.017, -0.044],
+      "mesh": {
+        "shape": "model",
+        "model": "assets/guns/bayonet.glb",
+        "held": true
+      },
+      "rotation": [5, -5, 62]
+    },
+    {
+      "id": "ray-gun-model",
+      "name": "Model",
+      "parent": "ray-gun",
+      "mesh": {
+        "shape": "model",
+        "model": "assets/guns/ray.glb",
+        "held": true
+      }
+    },
+    {
+      "id": "ray-gun-right-arm",
+      "name": "Right Arm",
+      "parent": "ray-gun",
+      "mesh": {
+        "shape": "model",
+        "model": "assets/fighter/arm-r.glb",
+        "held": true
+      }
+    },
+    {
+      "id": "ray-gun-left-arm",
+      "name": "Left Arm",
+      "parent": "ray-gun",
+      "mesh": {
+        "shape": "model",
+        "model": "assets/fighter/arm-l.glb",
+        "held": true
+      }
+    },
+    {
+      "id": "ray-gun-muzzle",
+      "name": "Muzzle",
+      "parent": "ray-gun",
+      "position": [0, 0.013, -0.58],
+      "particles": {
+        "playing": false,
+        "life": 0.07,
+        "speed": 0,
+        "size": 0.34,
+        "endSize": 0.2,
+        "picture": "assets/effects/flash.webp",
+        "color": "#ffffff",
+        "endColor": "#3dfff0",
+        "brightness": 7
+      }
+    },
+    {
+      "id": "pistol-model",
+      "name": "Model",
+      "parent": "pistol",
+      "mesh": {
+        "shape": "model",
+        "model": "assets/guns/pistol.glb",
+        "held": true
+      }
+    },
+    {
+      "id": "pistol-right-arm",
+      "name": "Right Arm",
+      "parent": "pistol",
+      "mesh": {
+        "shape": "model",
+        "model": "assets/fighter/arm-r.glb",
+        "held": true
+      }
+    },
+    {
+      "id": "pistol-muzzle",
+      "name": "Muzzle",
+      "parent": "pistol",
+      "position": [0, 0.006, -0.27],
+      "particles": {
+        "playing": false,
+        "life": 0.07,
+        "speed": 0,
+        "size": 0.34,
+        "endSize": 0.2,
+        "picture": "assets/effects/flash.webp",
+        "color": "#ffffff",
+        "endColor": "#8dff3a",
+        "brightness": 7
+      }
+    },
+    {
+      "id": "rocket-launcher-model",
+      "name": "Model",
+      "parent": "rocket-launcher",
+      "mesh": {
+        "shape": "model",
+        "model": "assets/guns/launcher.glb",
+        "held": true
+      }
+    },
+    {
+      "id": "rocket-launcher-right-arm",
+      "name": "Right Arm",
+      "parent": "rocket-launcher",
+      "position": [0, -0.056, -0.036],
+      "mesh": {
+        "shape": "model",
+        "model": "assets/fighter/arm-r.glb",
+        "held": true
+      }
+    },
+    {
+      "id": "rocket-launcher-left-arm",
+      "name": "Left Arm",
+      "parent": "rocket-launcher",
+      "position": [-0.012, -0.068, -0.01],
+      "mesh": {
+        "shape": "model",
+        "model": "assets/fighter/arm-l.glb",
+        "held": true
+      }
+    },
+    {
+      "id": "rocket-launcher-muzzle",
+      "name": "Muzzle",
+      "parent": "rocket-launcher",
+      "position": [0, 0, -0.58],
+      "particles": {
+        "playing": false,
+        "life": 0.07,
+        "speed": 0,
+        "size": 0.6,
+        "endSize": 0.2,
+        "picture": "assets/effects/flash.webp",
+        "color": "#ffffff",
+        "endColor": "#ff5fb0",
+        "brightness": 7
+      }
+    },
+    {
+      "id": "swarm-gun-model",
+      "name": "Model",
+      "parent": "swarm-gun",
+      "mesh": {
+        "shape": "model",
+        "model": "assets/guns/swarm.glb",
+        "held": true
+      }
+    },
+    {
+      "id": "swarm-gun-right-arm",
+      "name": "Right Arm",
+      "parent": "swarm-gun",
+      "mesh": {
+        "shape": "model",
+        "model": "assets/fighter/arm-r.glb",
+        "held": true
+      }
+    },
+    {
+      "id": "swarm-gun-left-arm",
+      "name": "Left Arm",
+      "parent": "swarm-gun",
+      "position": [-0.006, -0.036, 0],
+      "mesh": {
+        "shape": "model",
+        "model": "assets/fighter/arm-l.glb",
+        "held": true
+      }
+    },
+    {
+      "id": "swarm-gun-muzzle",
+      "name": "Muzzle",
+      "parent": "swarm-gun",
+      "position": [0, 0.012, -0.36],
+      "particles": {
+        "playing": false,
+        "life": 0.07,
+        "speed": 0,
+        "size": 0.42,
+        "endSize": 0.2,
+        "picture": "assets/effects/flash.webp",
+        "color": "#ffffff",
+        "endColor": "#ffb02e",
+        "brightness": 6
+      }
+    },
+    {
+      "id": "rocket-pickup-model",
+      "name": "Model",
+      "parent": "rocket-pickup",
+      "mesh": {
+        "shape": "model",
+        "model": "assets/guns/launcher.glb"
+      }
+    },
+    {
+      "id": "rocket-pickup-beacon",
+      "name": "Beacon",
+      "parent": "rocket-pickup",
+      "position": [0, 2.6, 0],
+      "scale": [0.75, 6, 0.75],
+      "scripts": [
+        {
+          "file": "scripts/shine.js",
+          "props": {
+            "color": "#ff4fa8",
+            "strength": 1.6,
+            "rings": 5
+          }
+        }
+      ]
+    },
+    {
+      "id": "rocket-pickup-sparkles",
+      "name": "Sparkles",
+      "parent": "rocket-pickup",
+      "position": [0, -0.3, 0],
+      "particles": {
+        "rate": 16,
+        "life": 1.3,
+        "speed": 0.7,
+        "spread": 60,
+        "area": 0.35,
+        "size": 0.045,
+        "endSize": 0.01,
+        "color": "#ffd0e6",
+        "endColor": "#ff3f9e",
+        "brightness": 5
+      }
+    },
+    {
+      "id": "swarm-pickup-model",
+      "name": "Model",
+      "parent": "swarm-pickup",
+      "mesh": {
+        "shape": "model",
+        "model": "assets/guns/swarm.glb"
+      }
+    },
+    {
+      "id": "swarm-pickup-beacon",
+      "name": "Beacon",
+      "parent": "swarm-pickup",
+      "position": [0, 2.6, 0],
+      "scale": [0.75, 6, 0.75],
+      "scripts": [
+        {
+          "file": "scripts/shine.js",
+          "props": {
+            "color": "#ffa31e",
+            "strength": 1.6,
+            "rings": 5
+          }
+        }
+      ]
+    },
+    {
+      "id": "swarm-pickup-sparkles",
+      "name": "Sparkles",
+      "parent": "swarm-pickup",
+      "position": [0, -0.3, 0],
+      "particles": {
+        "rate": 16,
+        "life": 1.3,
+        "speed": 0.7,
+        "spread": 60,
+        "area": 0.35,
+        "size": 0.045,
+        "endSize": 0.01,
+        "color": "#ffe9c0",
+        "endColor": "#ff9a1e",
+        "brightness": 5
+      }
+    },
+    {
+      "id": "lamp-frame-1",
+      "name": "Lamp Frame",
+      "position": [14.3, 3.46, 14.4],
+      "scale": [1.6400000000000001, 0.09, 0.46],
+      "mesh": {
+        "texture": "assets/surfaces/steel.webp",
+        "tile": 2,
+        "bevel": 0.02
+      }
+    },
+    {
+      "id": "lamp-1",
+      "name": "Lamp",
+      "position": [14.3, 3.425, 14.4],
+      "scale": [1.5, 0.05, 0.32],
+      "mesh": {
+        "color": "#ffe9cf",
+        "glow": 11,
+        "castShadow": false
+      }
+    },
+    {
+      "id": "lamp-frame-2",
+      "name": "Lamp Frame",
+      "position": [20.2, 3.46, 14.4],
+      "scale": [1.6400000000000001, 0.09, 0.46],
+      "mesh": {
+        "texture": "assets/surfaces/steel.webp",
+        "tile": 2,
+        "bevel": 0.02
+      }
+    },
+    {
+      "id": "lamp-2",
+      "name": "Lamp",
+      "position": [20.2, 3.425, 14.4],
+      "scale": [1.5, 0.05, 0.32],
+      "mesh": {
+        "color": "#ffe9cf",
+        "glow": 11,
+        "castShadow": false
+      }
+    },
+    {
+      "id": "lamp-frame-3",
+      "name": "Lamp Frame",
+      "position": [14.3, 3.46, 20],
+      "scale": [1.6400000000000001, 0.09, 0.46],
+      "mesh": {
+        "texture": "assets/surfaces/steel.webp",
+        "tile": 2,
+        "bevel": 0.02
+      }
+    },
+    {
+      "id": "lamp-3",
+      "name": "Lamp",
+      "position": [14.3, 3.425, 20],
+      "scale": [1.5, 0.05, 0.32],
+      "mesh": {
+        "color": "#ffe9cf",
+        "glow": 11,
+        "castShadow": false
+      }
+    },
+    {
+      "id": "lamp-frame-4",
+      "name": "Lamp Frame",
+      "position": [20.2, 3.46, 20],
+      "scale": [1.6400000000000001, 0.09, 0.46],
+      "mesh": {
+        "texture": "assets/surfaces/steel.webp",
+        "tile": 2,
+        "bevel": 0.02
+      }
+    },
+    {
+      "id": "lamp-4",
+      "name": "Lamp",
+      "position": [20.2, 3.425, 20],
+      "scale": [1.5, 0.05, 0.32],
+      "mesh": {
+        "color": "#ffe9cf",
+        "glow": 11,
+        "castShadow": false
+      }
+    },
+    {
+      "id": "lamp-frame-5",
+      "name": "Lamp Frame",
+      "position": [14.3, 3.46, -14.4],
+      "scale": [1.6400000000000001, 0.09, 0.46],
+      "mesh": {
+        "texture": "assets/surfaces/steel.webp",
+        "tile": 2,
+        "bevel": 0.02
+      }
+    },
+    {
+      "id": "lamp-5",
+      "name": "Lamp",
+      "position": [14.3, 3.425, -14.4],
+      "scale": [1.5, 0.05, 0.32],
+      "mesh": {
+        "color": "#ffe9cf",
+        "glow": 11,
+        "castShadow": false
+      }
+    },
+    {
+      "id": "lamp-frame-6",
+      "name": "Lamp Frame",
+      "position": [20.2, 3.46, -14.4],
+      "scale": [1.6400000000000001, 0.09, 0.46],
+      "mesh": {
+        "texture": "assets/surfaces/steel.webp",
+        "tile": 2,
+        "bevel": 0.02
+      }
+    },
+    {
+      "id": "lamp-6",
+      "name": "Lamp",
+      "position": [20.2, 3.425, -14.4],
+      "scale": [1.5, 0.05, 0.32],
+      "mesh": {
+        "color": "#ffe9cf",
+        "glow": 11,
+        "castShadow": false
+      }
+    },
+    {
+      "id": "lamp-frame-7",
+      "name": "Lamp Frame",
+      "position": [14.3, 3.46, -20],
+      "scale": [1.6400000000000001, 0.09, 0.46],
+      "mesh": {
+        "texture": "assets/surfaces/steel.webp",
+        "tile": 2,
+        "bevel": 0.02
+      }
+    },
+    {
+      "id": "lamp-7",
+      "name": "Lamp",
+      "position": [14.3, 3.425, -20],
+      "scale": [1.5, 0.05, 0.32],
+      "mesh": {
+        "color": "#ffe9cf",
+        "glow": 11,
+        "castShadow": false
+      }
+    },
+    {
+      "id": "lamp-frame-8",
+      "name": "Lamp Frame",
+      "position": [20.2, 3.46, -20],
+      "scale": [1.6400000000000001, 0.09, 0.46],
+      "mesh": {
+        "texture": "assets/surfaces/steel.webp",
+        "tile": 2,
+        "bevel": 0.02
+      }
+    },
+    {
+      "id": "lamp-8",
+      "name": "Lamp",
+      "position": [20.2, 3.425, -20],
+      "scale": [1.5, 0.05, 0.32],
+      "mesh": {
+        "color": "#ffe9cf",
+        "glow": 11,
+        "castShadow": false
+      }
+    },
+    {
+      "id": "lamp-frame-9",
+      "name": "Lamp Frame",
+      "position": [-14.3, 3.46, 14.4],
+      "scale": [1.6400000000000001, 0.09, 0.46],
+      "mesh": {
+        "texture": "assets/surfaces/steel.webp",
+        "tile": 2,
+        "bevel": 0.02
+      }
+    },
+    {
+      "id": "lamp-9",
+      "name": "Lamp",
+      "position": [-14.3, 3.425, 14.4],
+      "scale": [1.5, 0.05, 0.32],
+      "mesh": {
+        "color": "#ffe9cf",
+        "glow": 11,
+        "castShadow": false
+      }
+    },
+    {
+      "id": "lamp-frame-10",
+      "name": "Lamp Frame",
+      "position": [-20.2, 3.46, 14.4],
+      "scale": [1.6400000000000001, 0.09, 0.46],
+      "mesh": {
+        "texture": "assets/surfaces/steel.webp",
+        "tile": 2,
+        "bevel": 0.02
+      }
+    },
+    {
+      "id": "lamp-10",
+      "name": "Lamp",
+      "position": [-20.2, 3.425, 14.4],
+      "scale": [1.5, 0.05, 0.32],
+      "mesh": {
+        "color": "#ffe9cf",
+        "glow": 11,
+        "castShadow": false
+      }
+    },
+    {
+      "id": "lamp-frame-11",
+      "name": "Lamp Frame",
+      "position": [-14.3, 3.46, 20],
+      "scale": [1.6400000000000001, 0.09, 0.46],
+      "mesh": {
+        "texture": "assets/surfaces/steel.webp",
+        "tile": 2,
+        "bevel": 0.02
+      }
+    },
+    {
+      "id": "lamp-11",
+      "name": "Lamp",
+      "position": [-14.3, 3.425, 20],
+      "scale": [1.5, 0.05, 0.32],
+      "mesh": {
+        "color": "#ffe9cf",
+        "glow": 11,
+        "castShadow": false
+      }
+    },
+    {
+      "id": "lamp-frame-12",
+      "name": "Lamp Frame",
+      "position": [-20.2, 3.46, 20],
+      "scale": [1.6400000000000001, 0.09, 0.46],
+      "mesh": {
+        "texture": "assets/surfaces/steel.webp",
+        "tile": 2,
+        "bevel": 0.02
+      }
+    },
+    {
+      "id": "lamp-12",
+      "name": "Lamp",
+      "position": [-20.2, 3.425, 20],
+      "scale": [1.5, 0.05, 0.32],
+      "mesh": {
+        "color": "#ffe9cf",
+        "glow": 11,
+        "castShadow": false
+      }
+    },
+    {
+      "id": "lamp-frame-13",
+      "name": "Lamp Frame",
+      "position": [-14.3, 3.46, -14.4],
+      "scale": [1.6400000000000001, 0.09, 0.46],
+      "mesh": {
+        "texture": "assets/surfaces/steel.webp",
+        "tile": 2,
+        "bevel": 0.02
+      }
+    },
+    {
+      "id": "lamp-13",
+      "name": "Lamp",
+      "position": [-14.3, 3.425, -14.4],
+      "scale": [1.5, 0.05, 0.32],
+      "mesh": {
+        "color": "#ffe9cf",
+        "glow": 11,
+        "castShadow": false
+      }
+    },
+    {
+      "id": "lamp-frame-14",
+      "name": "Lamp Frame",
+      "position": [-20.2, 3.46, -14.4],
+      "scale": [1.6400000000000001, 0.09, 0.46],
+      "mesh": {
+        "texture": "assets/surfaces/steel.webp",
+        "tile": 2,
+        "bevel": 0.02
+      }
+    },
+    {
+      "id": "lamp-14",
+      "name": "Lamp",
+      "position": [-20.2, 3.425, -14.4],
+      "scale": [1.5, 0.05, 0.32],
+      "mesh": {
+        "color": "#ffe9cf",
+        "glow": 11,
+        "castShadow": false
+      }
+    },
+    {
+      "id": "lamp-frame-15",
+      "name": "Lamp Frame",
+      "position": [-14.3, 3.46, -20],
+      "scale": [1.6400000000000001, 0.09, 0.46],
+      "mesh": {
+        "texture": "assets/surfaces/steel.webp",
+        "tile": 2,
+        "bevel": 0.02
+      }
+    },
+    {
+      "id": "lamp-15",
+      "name": "Lamp",
+      "position": [-14.3, 3.425, -20],
+      "scale": [1.5, 0.05, 0.32],
+      "mesh": {
+        "color": "#ffe9cf",
+        "glow": 11,
+        "castShadow": false
+      }
+    },
+    {
+      "id": "lamp-frame-16",
+      "name": "Lamp Frame",
+      "position": [-20.2, 3.46, -20],
+      "scale": [1.6400000000000001, 0.09, 0.46],
+      "mesh": {
+        "texture": "assets/surfaces/steel.webp",
+        "tile": 2,
+        "bevel": 0.02
+      }
+    },
+    {
+      "id": "lamp-16",
+      "name": "Lamp",
+      "position": [-20.2, 3.425, -20],
+      "scale": [1.5, 0.05, 0.32],
+      "mesh": {
+        "color": "#ffe9cf",
+        "glow": 11,
+        "castShadow": false
+      }
+    },
+    {
+      "id": "lamp-frame-17",
+      "name": "Lamp Frame",
+      "position": [-6, 3.46, 31],
+      "scale": [1.94, 0.09, 0.46],
+      "mesh": {
+        "texture": "assets/surfaces/steel.webp",
+        "tile": 2,
+        "bevel": 0.02
+      }
+    },
+    {
+      "id": "lamp-17",
+      "name": "Lamp",
+      "position": [-6, 3.425, 31],
+      "scale": [1.8, 0.05, 0.32],
+      "mesh": {
+        "color": "#ffe9cf",
+        "glow": 11,
+        "castShadow": false
+      }
+    },
+    {
+      "id": "lamp-frame-18",
+      "name": "Lamp Frame",
+      "position": [0, 3.46, 31],
+      "scale": [1.94, 0.09, 0.46],
+      "mesh": {
+        "texture": "assets/surfaces/steel.webp",
+        "tile": 2,
+        "bevel": 0.02
+      }
+    },
+    {
+      "id": "lamp-18",
+      "name": "Lamp",
+      "position": [0, 3.425, 31],
+      "scale": [1.8, 0.05, 0.32],
+      "mesh": {
+        "color": "#ffe9cf",
+        "glow": 11,
+        "castShadow": false
+      }
+    },
+    {
+      "id": "lamp-frame-19",
+      "name": "Lamp Frame",
+      "position": [6, 3.46, 31],
+      "scale": [1.94, 0.09, 0.46],
+      "mesh": {
+        "texture": "assets/surfaces/steel.webp",
+        "tile": 2,
+        "bevel": 0.02
+      }
+    },
+    {
+      "id": "lamp-19",
+      "name": "Lamp",
+      "position": [6, 3.425, 31],
+      "scale": [1.8, 0.05, 0.32],
+      "mesh": {
+        "color": "#ffe9cf",
+        "glow": 11,
+        "castShadow": false
+      }
+    },
+    {
+      "id": "lamp-frame-20",
+      "name": "Lamp Frame",
+      "position": [-6, 3.46, -31],
+      "scale": [1.94, 0.09, 0.46],
+      "mesh": {
+        "texture": "assets/surfaces/steel.webp",
+        "tile": 2,
+        "bevel": 0.02
+      }
+    },
+    {
+      "id": "lamp-20",
+      "name": "Lamp",
+      "position": [-6, 3.425, -31],
+      "scale": [1.8, 0.05, 0.32],
+      "mesh": {
+        "color": "#ffe9cf",
+        "glow": 11,
+        "castShadow": false
+      }
+    },
+    {
+      "id": "lamp-frame-21",
+      "name": "Lamp Frame",
+      "position": [0, 3.46, -31],
+      "scale": [1.94, 0.09, 0.46],
+      "mesh": {
+        "texture": "assets/surfaces/steel.webp",
+        "tile": 2,
+        "bevel": 0.02
+      }
+    },
+    {
+      "id": "lamp-21",
+      "name": "Lamp",
+      "position": [0, 3.425, -31],
+      "scale": [1.8, 0.05, 0.32],
+      "mesh": {
+        "color": "#ffe9cf",
+        "glow": 11,
+        "castShadow": false
+      }
+    },
+    {
+      "id": "lamp-frame-22",
+      "name": "Lamp Frame",
+      "position": [6, 3.46, -31],
+      "scale": [1.94, 0.09, 0.46],
+      "mesh": {
+        "texture": "assets/surfaces/steel.webp",
+        "tile": 2,
+        "bevel": 0.02
+      }
+    },
+    {
+      "id": "lamp-22",
+      "name": "Lamp",
+      "position": [6, 3.425, -31],
+      "scale": [1.8, 0.05, 0.32],
+      "mesh": {
+        "color": "#ffe9cf",
+        "glow": 11,
+        "castShadow": false
+      }
+    },
+    {
+      "id": "lamp-frame-23",
+      "name": "Lamp Frame",
+      "position": [0, 2.56, -20.5],
+      "scale": [0.46, 0.09, 2.3400000000000003],
+      "mesh": {
+        "texture": "assets/surfaces/steel.webp",
+        "tile": 2,
+        "bevel": 0.02
+      }
+    },
+    {
+      "id": "lamp-23",
+      "name": "Lamp",
+      "position": [0, 2.525, -20.5],
+      "scale": [0.32, 0.05, 2.2],
+      "mesh": {
+        "color": "#ffe9cf",
+        "glow": 11,
+        "castShadow": false
+      }
+    }
+  ]
+}

@@ -1,0 +1,27 @@
+{
+  "objects": [
+    {
+      "id": "bot",
+      "name": "Bot",
+      "tags": ["enemy"],
+      "scale": [0.9, 0.9, 0.9],
+      "mesh": {
+        "shape": "capsule",
+        "color": "#44605a",
+        "opacity": 0,
+        "castShadow": false
+      },
+      "body": {
+        "type": "character"
+      },
+      "scripts": [
+        {
+          "file": "scripts/bot.js"
+        },
+        {
+          "file": "scripts/health.js"
+        }
+      ]
+    }
+  ]
+}

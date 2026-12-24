@@ -1,0 +1,74 @@
+{
+  "objects": [
+    {
+      "id": "bolt",
+      "name": "Goo Bolt",
+      "light": {
+        "color": "#8dff3a",
+        "intensity": 0.45,
+        "range": 6
+      },
+      "scripts": [
+        {
+          "file": "scripts/projectile.js",
+          "props": {
+            "speed": 34,
+            "seconds": 2.5,
+            "bounces": 4,
+            "push": 6,
+            "damage": 50,
+            "endEffect": "Goo Splat",
+            "leaves": "assets/effects/goo.webp"
+          }
+        }
+      ]
+    },
+    {
+      "id": "goo",
+      "name": "Goo",
+      "parent": "bolt",
+      "scale": [0.24, 0.24, 0.24],
+      "mesh": {
+        "shape": "sphere",
+        "color": "#9dff4a",
+        "glow": 4,
+        "roughness": 0.1,
+        "castShadow": false
+      }
+    },
+    {
+      "id": "halo",
+      "name": "Halo",
+      "parent": "bolt",
+      "particles": {
+        "rate": 60,
+        "life": 0.22,
+        "speed": 0.2,
+        "spread": 180,
+        "size": 0.5,
+        "endSize": 0.1,
+        "color": "#8dff3a",
+        "endColor": "#2f9a2a",
+        "opacity": 0.35,
+        "brightness": 1.5
+      }
+    },
+    {
+      "id": "drops",
+      "name": "Drops",
+      "parent": "bolt",
+      "particles": {
+        "rate": 45,
+        "life": 0.5,
+        "speed": 0.9,
+        "spread": 180,
+        "size": 0.08,
+        "endSize": 0.03,
+        "gravity": 9,
+        "color": "#b6ff6a",
+        "endColor": "#3fae2a",
+        "brightness": 2.5
+      }
+    }
+  ]
+}

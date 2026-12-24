@@ -1,0 +1,140 @@
+{
+  "objects": [
+    {
+      "id": "blast",
+      "name": "Rocket Blast",
+      "scripts": [
+        {
+          "file": "scripts/blast.js",
+          "props": {
+            "throws": "Smoke 4, Fire 5, Sparks 60, Embers 26, Ring 1, Flash 1",
+            "light": "#ff7ab8",
+            "brightness": 3.2,
+            "range": 20,
+            "lightTime": 0.45,
+            "mark": "assets/effects/scorch.webp",
+            "markSize": 4.6,
+            "markTime": 25,
+            "markReach": 3
+          }
+        }
+      ]
+    },
+    {
+      "id": "fire",
+      "name": "Fire",
+      "parent": "blast",
+      "particles": {
+        "playing": false,
+        "spread": 180,
+        "life": 1.15,
+        "speed": 1.6,
+        "area": 0.7,
+        "size": 3.4,
+        "endSize": 4.6,
+        "drag": 4,
+        "color": "#75697a",
+        "endColor": "#4c4452",
+        "opacity": 1,
+        "picture": "assets/effects/boom.webp",
+        "frames": 8,
+        "glow": false,
+        "brightness": 6
+      }
+    },
+    {
+      "id": "smoke",
+      "name": "Smoke",
+      "parent": "blast",
+      "particles": {
+        "playing": false,
+        "spread": 100,
+        "life": 2.4,
+        "speed": 3,
+        "area": 0.8,
+        "size": 1.2,
+        "endSize": 4.2,
+        "drag": 2.5,
+        "gravity": -0.4,
+        "color": "#6d6474",
+        "endColor": "#4e4854",
+        "opacity": 0.4,
+        "picture": "assets/effects/smoke.webp",
+        "frames": 8,
+        "glow": false
+      }
+    },
+    {
+      "id": "sparks",
+      "name": "Sparks",
+      "parent": "blast",
+      "particles": {
+        "playing": false,
+        "spread": 180,
+        "life": 0.75,
+        "speed": 17,
+        "size": 0.06,
+        "endSize": 0.015,
+        "gravity": 11,
+        "drag": 2.6,
+        "stretch": 0.035,
+        "color": "#fff0f4",
+        "endColor": "#ff3f9e",
+        "brightness": 12
+      }
+    },
+    {
+      "id": "embers",
+      "name": "Embers",
+      "parent": "blast",
+      "particles": {
+        "playing": false,
+        "spread": 100,
+        "life": 1.6,
+        "speed": 7,
+        "area": 0.5,
+        "size": 0.07,
+        "endSize": 0.02,
+        "gravity": 5,
+        "drag": 1.6,
+        "color": "#ffb3d3",
+        "endColor": "#ff2f86",
+        "brightness": 7
+      }
+    },
+    {
+      "id": "ring",
+      "name": "Ring",
+      "parent": "blast",
+      "particles": {
+        "playing": false,
+        "life": 0.32,
+        "speed": 0,
+        "size": 1,
+        "endSize": 11,
+        "picture": "assets/effects/ring.webp",
+        "drag": 2,
+        "color": "#ffd9ea",
+        "endColor": "#b13f9a",
+        "opacity": 0.5,
+        "brightness": 1.2
+      }
+    },
+    {
+      "id": "flash",
+      "name": "Flash",
+      "parent": "blast",
+      "particles": {
+        "playing": false,
+        "life": 0.1,
+        "speed": 0,
+        "size": 6,
+        "endSize": 3,
+        "picture": "assets/effects/flash.webp",
+        "color": "#ffd6e8",
+        "endColor": "#ff8ac0",
+        "brightness": 4
+      }
+    }
+  ]
+}

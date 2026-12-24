@@ -1,0 +1,88 @@
+{
+  "objects": [
+    {
+      "id": "rocket",
+      "name": "Rocket",
+      "light": {
+        "color": "#ff5fb0",
+        "intensity": 0.9,
+        "range": 10
+      },
+      "scripts": [
+        {
+          "file": "scripts/projectile.js",
+          "props": {
+            "speed": 26,
+            "seconds": 5,
+            "push": 10,
+            "damage": 100,
+            "blastDamage": 120,
+            "blastRadius": 5.5,
+            "blastPower": 14,
+            "endEffect": "Rocket Blast"
+          }
+        }
+      ]
+    },
+    {
+      "id": "tilt",
+      "name": "Tilt",
+      "parent": "rocket"
+    },
+    {
+      "id": "spinner",
+      "name": "Spinner",
+      "parent": "tilt"
+    },
+    {
+      "id": "model",
+      "name": "Model",
+      "parent": "spinner",
+      "scale": [1.5, 1.5, 1.5],
+      "mesh": {
+        "shape": "model",
+        "model": "assets/guns/rocket.glb"
+      }
+    },
+    {
+      "id": "fire",
+      "name": "Fire",
+      "parent": "tilt",
+      "position": [0, 0, 0.3],
+      "rotation": [90, 0, 0],
+      "particles": {
+        "rate": 120,
+        "life": 0.16,
+        "speed": 5,
+        "spread": 14,
+        "size": 0.3,
+        "endSize": 0.04,
+        "color": "#ffe3ee",
+        "endColor": "#ff2f9a",
+        "brightness": 9
+      }
+    },
+    {
+      "id": "smoke",
+      "name": "Smoke",
+      "parent": "tilt",
+      "position": [0, 0, 0.4],
+      "rotation": [90, 0, 0],
+      "particles": {
+        "rate": 30,
+        "life": 0.9,
+        "speed": 0.8,
+        "spread": 25,
+        "size": 0.22,
+        "endSize": 0.85,
+        "drag": 1.5,
+        "color": "#d9c6dc",
+        "endColor": "#7d7386",
+        "opacity": 0.4,
+        "picture": "assets/effects/smoke.webp",
+        "frames": 8,
+        "glow": false
+      }
+    }
+  ]
+}

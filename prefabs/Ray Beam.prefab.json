@@ -1,0 +1,52 @@
+{
+  "objects": [
+    {
+      "id": "beam",
+      "name": "Ray Beam",
+      "scripts": [
+        {
+          "file": "scripts/beam.js"
+        }
+      ]
+    },
+    {
+      "id": "sparks",
+      "name": "Sparks",
+      "parent": "beam",
+      "particles": {
+        "playing": false,
+        "life": 0.35,
+        "speed": 6,
+        "spread": 75,
+        "size": 0.035,
+        "endSize": 0.01,
+        "gravity": 12,
+        "drag": 2,
+        "stretch": 0.03,
+        "color": "#ffffff",
+        "endColor": "#2bffe6",
+        "brightness": 10
+      }
+    },
+    {
+      "id": "smoke",
+      "name": "Smoke",
+      "parent": "beam",
+      "particles": {
+        "playing": false,
+        "life": 0.9,
+        "speed": 0.7,
+        "spread": 30,
+        "size": 0.16,
+        "endSize": 0.7,
+        "drag": 1.5,
+        "color": "#c4d6d8",
+        "endColor": "#8d9a9c",
+        "opacity": 0.4,
+        "picture": "assets/effects/smoke.webp",
+        "frames": 8,
+        "glow": false
+      }
+    }
+  ]
+}

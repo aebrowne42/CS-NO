@@ -1,0 +1,4668 @@
+{
+  "settings": {
+    "skyTop": "#4f78a6",
+    "skyHorizon": "#d3dfe3",
+    "skyGround": "#7d8082",
+    "gravity": 20,
+    "ambient": 1,
+    "realistic": true,
+    "skyPicture": "assets/sky.webp",
+    "skyTurn": 175.5,
+    "exposure": 1,
+    "bloom": 0.35
+  },
+  "objects": [
+    {
+      "id": "game",
+      "name": "Game",
+      "scripts": [
+        {
+          "file": "scripts/game.js"
+        },
+        {
+          "file": "scripts/hoops.js"
+        },
+        {
+          "file": "scripts/pause.js"
+        },
+        {
+          "file": "scripts/look.js"
+        }
+      ]
+    },
+    {
+      "id": "sun",
+      "name": "Sun",
+      "position": [-15, 25, 12],
+      "rotation": [-34, -131.3, 0],
+      "light": {
+        "type": "sun",
+        "color": "#ffd9ac",
+        "shadows": true,
+        "intensity": 1.75
+      }
+    },
+    {
+      "id": "player",
+      "name": "Player",
+      "tags": ["player"],
+      "position": [0, 1.2, 40],
+      "scale": [0.9, 0.9, 0.9],
+      "mesh": {
+        "shape": "capsule",
+        "color": "#44605a",
+        "opacity": 0,
+        "castShadow": false
+      },
+      "body": {
+        "type": "character"
+      },
+      "scripts": [
+        {
+          "file": "scripts/player.js"
+        }
+      ],
+      "rotation": [0, 0, 0]
+    },
+    {
+      "id": "eyes",
+      "name": "Eyes",
+      "parent": "player",
+      "position": [0, 0.75, 0],
+      "rotation": [0, 0, 0],
+      "camera": {
+        "fov": 78
+      },
+      "scripts": [
+        {
+          "file": "scripts/arsenal.js"
+        }
+      ]
+    },
+    {
+      "id": "bayonet-arm",
+      "name": "Bayonet Arm",
+      "parent": "eyes",
+      "position": [-0.15, -0.2, -0.47],
+      "rotation": [4, -10, 0],
+      "scripts": [
+        {
+          "file": "scripts/melee.js"
+        }
+      ]
+    },
+    {
+      "id": "ray-gun",
+      "name": "Ray Gun",
+      "parent": "eyes",
+      "position": [0.24, -0.225, -0.52],
+      "scripts": [
+        {
+          "file": "scripts/weapon.js",
+          "props": {
+            "projectile": "Ray Beam",
+            "shotsPerSecond": 7,
+            "aimHelp": 5,
+            "heatPerShot": 0.07,
+            "light": "#3dfff0"
+          }
+        }
+      ]
+    },
+    {
+      "id": "pistol",
+      "name": "Pistol",
+      "parent": "eyes",
+      "position": [0.21, -0.2, -0.54],
+      "scripts": [
+        {
+          "file": "scripts/weapon.js",
+          "props": {
+            "projectile": "Goo Bolt",
+            "shotsPerSecond": 4,
+            "aimHelp": 6,
+            "recoil": 0.06,
+            "soundFrom": 700,
+            "soundTo": 160,
+            "soundWave": "sine",
+            "light": "#8dff3a"
+          }
+        }
+      ]
+    },
+    {
+      "id": "rocket-launcher",
+      "name": "Rocket Launcher",
+      "parent": "eyes",
+      "position": [0.26, -0.3, -0.58],
+      "scripts": [
+        {
+          "file": "scripts/weapon.js",
+          "props": {
+            "projectile": "Rocket",
+            "shotsPerSecond": 1.3,
+            "aimHelp": 3,
+            "owned": false,
+            "ammo": 0,
+            "recoil": 0.22,
+            "soundFrom": 180,
+            "soundTo": 45,
+            "soundWave": "square",
+            "light": "#ff5fb0"
+          }
+        }
+      ]
+    },
+    {
+      "id": "swarm-gun",
+      "name": "Swarm Gun",
+      "parent": "eyes",
+      "position": [0.25, -0.27, -0.55],
+      "scripts": [
+        {
+          "file": "scripts/weapon.js",
+          "props": {
+            "projectile": "Swarm",
+            "shotsPerSecond": 1.7,
+            "aimHelp": 6,
+            "owned": false,
+            "ammo": 0,
+            "recoil": 0.15,
+            "soundFrom": 420,
+            "soundTo": 1300,
+            "light": "#ffb02e"
+          }
+        }
+      ]
+    },
+    {
+      "id": "chase-camera",
+      "name": "Chase Camera",
+      "parent": "eyes",
+      "position": [0.9, 0.5, 4],
+      "camera": {
+        "active": false,
+        "fov": 68
+      }
+    },
+    {
+      "id": "bayonet-arm-model",
+      "name": "Model",
+      "parent": "bayonet-arm",
+      "mesh": {
+        "shape": "model",
+        "model": "assets/fighter/arm-stab.glb",
+        "held": true
+      }
+    },
+    {
+      "id": "bayonet-arm-blade",
+      "name": "Blade",
+      "parent": "bayonet-arm",
+      "position": [-0.0515, 0.017, -0.044],
+      "mesh": {
+        "shape": "model",
+        "model": "assets/guns/bayonet.glb",
+        "held": true
+      },
+      "rotation": [5, -5, 62]
+    },
+    {
+      "id": "ray-gun-model",
+      "name": "Model",
+      "parent": "ray-gun",
+      "mesh": {
+        "shape": "model",
+        "model": "assets/guns/ray.glb",
+        "held": true
+      }
+    },
+    {
+      "id": "ray-gun-right-arm",
+      "name": "Right Arm",
+      "parent": "ray-gun",
+      "mesh": {
+        "shape": "model",
+        "model": "assets/fighter/arm-r.glb",
+        "held": true
+      }
+    },
+    {
+      "id": "ray-gun-left-arm",
+      "name": "Left Arm",
+      "parent": "ray-gun",
+      "mesh": {
+        "shape": "model",
+        "model": "assets/fighter/arm-l.glb",
+        "held": true
+      }
+    },
+    {
+      "id": "ray-gun-muzzle",
+      "name": "Muzzle",
+      "parent": "ray-gun",
+      "position": [0, 0.013, -0.58],
+      "particles": {
+        "playing": false,
+        "life": 0.07,
+        "speed": 0,
+        "size": 0.34,
+        "endSize": 0.2,
+        "picture": "assets/effects/flash.webp",
+        "color": "#ffffff",
+        "endColor": "#3dfff0",
+        "brightness": 7
+      }
+    },
+    {
+      "id": "pistol-model",
+      "name": "Model",
+      "parent": "pistol",
+      "mesh": {
+        "shape": "model",
+        "model": "assets/guns/pistol.glb",
+        "held": true
+      }
+    },
+    {
+      "id": "pistol-right-arm",
+      "name": "Right Arm",
+      "parent": "pistol",
+      "mesh": {
+        "shape": "model",
+        "model": "assets/fighter/arm-r.glb",
+        "held": true
+      }
+    },
+    {
+      "id": "pistol-muzzle",
+      "name": "Muzzle",
+      "parent": "pistol",
+      "position": [0, 0.006, -0.27],
+      "particles": {
+        "playing": false,
+        "life": 0.07,
+        "speed": 0,
+        "size": 0.34,
+        "endSize": 0.2,
+        "picture": "assets/effects/flash.webp",
+        "color": "#ffffff",
+        "endColor": "#8dff3a",
+        "brightness": 7
+      }
+    },
+    {
+      "id": "rocket-launcher-model",
+      "name": "Model",
+      "parent": "rocket-launcher",
+      "mesh": {
+        "shape": "model",
+        "model": "assets/guns/launcher.glb",
+        "held": true
+      }
+    },
+    {
+      "id": "rocket-launcher-right-arm",
+      "name": "Right Arm",
+      "parent": "rocket-launcher",
+      "position": [0, -0.056, -0.036],
+      "mesh": {
+        "shape": "model",
+        "model": "assets/fighter/arm-r.glb",
+        "held": true
+      }
+    },
+    {
+      "id": "rocket-launcher-left-arm",
+      "name": "Left Arm",
+      "parent": "rocket-launcher",
+      "position": [-0.012, -0.068, -0.01],
+      "mesh": {
+        "shape": "model",
+        "model": "assets/fighter/arm-l.glb",
+        "held": true
+      }
+    },
+    {
+      "id": "rocket-launcher-muzzle",
+      "name": "Muzzle",
+      "parent": "rocket-launcher",
+      "position": [0, 0, -0.58],
+      "particles": {
+        "playing": false,
+        "life": 0.07,
+        "speed": 0,
+        "size": 0.6,
+        "endSize": 0.2,
+        "picture": "assets/effects/flash.webp",
+        "color": "#ffffff",
+        "endColor": "#ff5fb0",
+        "brightness": 7
+      }
+    },
+    {
+      "id": "swarm-gun-model",
+      "name": "Model",
+      "parent": "swarm-gun",
+      "mesh": {
+        "shape": "model",
+        "model": "assets/guns/swarm.glb",
+        "held": true
+      }
+    },
+    {
+      "id": "swarm-gun-right-arm",
+      "name": "Right Arm",
+      "parent": "swarm-gun",
+      "mesh": {
+        "shape": "model",
+        "model": "assets/fighter/arm-r.glb",
+        "held": true
+      }
+    },
+    {
+      "id": "swarm-gun-left-arm",
+      "name": "Left Arm",
+      "parent": "swarm-gun",
+      "position": [-0.006, -0.036, 0],
+      "mesh": {
+        "shape": "model",
+        "model": "assets/fighter/arm-l.glb",
+        "held": true
+      }
+    },
+    {
+      "id": "swarm-gun-muzzle",
+      "name": "Muzzle",
+      "parent": "swarm-gun",
+      "position": [0, 0.012, -0.36],
+      "particles": {
+        "playing": false,
+        "life": 0.07,
+        "speed": 0,
+        "size": 0.42,
+        "endSize": 0.2,
+        "picture": "assets/effects/flash.webp",
+        "color": "#ffffff",
+        "endColor": "#ffb02e",
+        "brightness": 6
+      }
+    },
+    {
+      "id": "floor",
+      "name": "Floor",
+      "tags": ["solid"],
+      "position": [0, -0.5, 0],
+      "scale": [74, 1, 94],
+      "mesh": {
+        "texture": "assets/surfaces/floor.webp",
+        "tile": 4
+      },
+      "body": {}
+    },
+    {
+      "id": "outer-wall-1",
+      "name": "Outer Wall 1",
+      "tags": ["solid"],
+      "position": [-36.5, 4.5, 0],
+      "scale": [1, 9, 94],
+      "mesh": {
+        "texture": "assets/surfaces/wall.webp",
+        "tile": 4,
+        "bevel": 0.035
+      },
+      "body": {}
+    },
+    {
+      "id": "outer-wall-2",
+      "name": "Outer Wall 2",
+      "tags": ["solid"],
+      "position": [36.5, 4.5, 0],
+      "scale": [1, 9, 94],
+      "mesh": {
+        "texture": "assets/surfaces/wall.webp",
+        "tile": 4,
+        "bevel": 0.035
+      },
+      "body": {}
+    },
+    {
+      "id": "outer-wall-3",
+      "name": "Outer Wall 3",
+      "tags": ["solid"],
+      "position": [0, 4.5, -46.5],
+      "scale": [74, 9, 1],
+      "mesh": {
+        "texture": "assets/surfaces/wall.webp",
+        "tile": 4,
+        "bevel": 0.035
+      },
+      "body": {}
+    },
+    {
+      "id": "outer-wall-4",
+      "name": "Outer Wall 4",
+      "tags": ["solid"],
+      "position": [0, 4.5, 46.5],
+      "scale": [74, 9, 1],
+      "mesh": {
+        "texture": "assets/surfaces/wall.webp",
+        "tile": 4,
+        "bevel": 0.035
+      },
+      "body": {}
+    },
+    {
+      "id": "wall-rib-1",
+      "name": "Wall Rib 1",
+      "tags": ["solid"],
+      "position": [-35.9, 4.5, -40],
+      "scale": [1.4, 9, 1.4],
+      "mesh": {
+        "shape": "cylinder",
+        "texture": "assets/surfaces/metal.webp",
+        "tile": 4,
+        "bevel": 0.05
+      },
+      "body": {}
+    },
+    {
+      "id": "wall-rib-2",
+      "name": "Wall Rib 2",
+      "tags": ["solid"],
+      "position": [-35.9, 4.5, -24],
+      "scale": [1.4, 9, 1.4],
+      "mesh": {
+        "shape": "cylinder",
+        "texture": "assets/surfaces/metal.webp",
+        "tile": 4,
+        "bevel": 0.05
+      },
+      "body": {}
+    },
+    {
+      "id": "wall-rib-3",
+      "name": "Wall Rib 3",
+      "tags": ["solid"],
+      "position": [-35.9, 4.5, -8],
+      "scale": [1.4, 9, 1.4],
+      "mesh": {
+        "shape": "cylinder",
+        "texture": "assets/surfaces/metal.webp",
+        "tile": 4,
+        "bevel": 0.05
+      },
+      "body": {}
+    },
+    {
+      "id": "wall-rib-4",
+      "name": "Wall Rib 4",
+      "tags": ["solid"],
+      "position": [-35.9, 4.5, 8],
+      "scale": [1.4, 9, 1.4],
+      "mesh": {
+        "shape": "cylinder",
+        "texture": "assets/surfaces/metal.webp",
+        "tile": 4,
+        "bevel": 0.05
+      },
+      "body": {}
+    },
+    {
+      "id": "wall-rib-5",
+      "name": "Wall Rib 5",
+      "tags": ["solid"],
+      "position": [-35.9, 4.5, 24],
+      "scale": [1.4, 9, 1.4],
+      "mesh": {
+        "shape": "cylinder",
+        "texture": "assets/surfaces/metal.webp",
+        "tile": 4,
+        "bevel": 0.05
+      },
+      "body": {}
+    },
+    {
+      "id": "wall-rib-6",
+      "name": "Wall Rib 6",
+      "tags": ["solid"],
+      "position": [-35.9, 4.5, 40],
+      "scale": [1.4, 9, 1.4],
+      "mesh": {
+        "shape": "cylinder",
+        "texture": "assets/surfaces/metal.webp",
+        "tile": 4,
+        "bevel": 0.05
+      },
+      "body": {}
+    },
+    {
+      "id": "wall-rib-7",
+      "name": "Wall Rib 7",
+      "tags": ["solid"],
+      "position": [35.9, 4.5, -40],
+      "scale": [1.4, 9, 1.4],
+      "mesh": {
+        "shape": "cylinder",
+        "texture": "assets/surfaces/metal.webp",
+        "tile": 4,
+        "bevel": 0.05
+      },
+      "body": {}
+    },
+    {
+      "id": "wall-rib-8",
+      "name": "Wall Rib 8",
+      "tags": ["solid"],
+      "position": [35.9, 4.5, -24],
+      "scale": [1.4, 9, 1.4],
+      "mesh": {
+        "shape": "cylinder",
+        "texture": "assets/surfaces/metal.webp",
+        "tile": 4,
+        "bevel": 0.05
+      },
+      "body": {}
+    },
+    {
+      "id": "wall-rib-9",
+      "name": "Wall Rib 9",
+      "tags": ["solid"],
+      "position": [35.9, 4.5, -8],
+      "scale": [1.4, 9, 1.4],
+      "mesh": {
+        "shape": "cylinder",
+        "texture": "assets/surfaces/metal.webp",
+        "tile": 4,
+        "bevel": 0.05
+      },
+      "body": {}
+    },
+    {
+      "id": "wall-rib-10",
+      "name": "Wall Rib 10",
+      "tags": ["solid"],
+      "position": [35.9, 4.5, 8],
+      "scale": [1.4, 9, 1.4],
+      "mesh": {
+        "shape": "cylinder",
+        "texture": "assets/surfaces/metal.webp",
+        "tile": 4,
+        "bevel": 0.05
+      },
+      "body": {}
+    },
+    {
+      "id": "wall-rib-11",
+      "name": "Wall Rib 11",
+      "tags": ["solid"],
+      "position": [35.9, 4.5, 24],
+      "scale": [1.4, 9, 1.4],
+      "mesh": {
+        "shape": "cylinder",
+        "texture": "assets/surfaces/metal.webp",
+        "tile": 4,
+        "bevel": 0.05
+      },
+      "body": {}
+    },
+    {
+      "id": "wall-rib-12",
+      "name": "Wall Rib 12",
+      "tags": ["solid"],
+      "position": [35.9, 4.5, 40],
+      "scale": [1.4, 9, 1.4],
+      "mesh": {
+        "shape": "cylinder",
+        "texture": "assets/surfaces/metal.webp",
+        "tile": 4,
+        "bevel": 0.05
+      },
+      "body": {}
+    },
+    {
+      "id": "wall-rib-13",
+      "name": "Wall Rib 13",
+      "tags": ["solid"],
+      "position": [-27, 4.5, -45.9],
+      "scale": [1.4, 9, 1.4],
+      "mesh": {
+        "shape": "cylinder",
+        "texture": "assets/surfaces/metal.webp",
+        "tile": 4,
+        "bevel": 0.05
+      },
+      "body": {}
+    },
+    {
+      "id": "wall-rib-14",
+      "name": "Wall Rib 14",
+      "tags": ["solid"],
+      "position": [-9, 4.5, -45.9],
+      "scale": [1.4, 9, 1.4],
+      "mesh": {
+        "shape": "cylinder",
+        "texture": "assets/surfaces/metal.webp",
+        "tile": 4,
+        "bevel": 0.05
+      },
+      "body": {}
+    },
+    {
+      "id": "wall-rib-15",
+      "name": "Wall Rib 15",
+      "tags": ["solid"],
+      "position": [9, 4.5, -45.9],
+      "scale": [1.4, 9, 1.4],
+      "mesh": {
+        "shape": "cylinder",
+        "texture": "assets/surfaces/metal.webp",
+        "tile": 4,
+        "bevel": 0.05
+      },
+      "body": {}
+    },
+    {
+      "id": "wall-rib-16",
+      "name": "Wall Rib 16",
+      "tags": ["solid"],
+      "position": [27, 4.5, -45.9],
+      "scale": [1.4, 9, 1.4],
+      "mesh": {
+        "shape": "cylinder",
+        "texture": "assets/surfaces/metal.webp",
+        "tile": 4,
+        "bevel": 0.05
+      },
+      "body": {}
+    },
+    {
+      "id": "wall-rib-17",
+      "name": "Wall Rib 17",
+      "tags": ["solid"],
+      "position": [-27, 4.5, 45.9],
+      "scale": [1.4, 9, 1.4],
+      "mesh": {
+        "shape": "cylinder",
+        "texture": "assets/surfaces/metal.webp",
+        "tile": 4,
+        "bevel": 0.05
+      },
+      "body": {}
+    },
+    {
+      "id": "wall-rib-18",
+      "name": "Wall Rib 18",
+      "tags": ["solid"],
+      "position": [-9, 4.5, 45.9],
+      "scale": [1.4, 9, 1.4],
+      "mesh": {
+        "shape": "cylinder",
+        "texture": "assets/surfaces/metal.webp",
+        "tile": 4,
+        "bevel": 0.05
+      },
+      "body": {}
+    },
+    {
+      "id": "wall-rib-19",
+      "name": "Wall Rib 19",
+      "tags": ["solid"],
+      "position": [9, 4.5, 45.9],
+      "scale": [1.4, 9, 1.4],
+      "mesh": {
+        "shape": "cylinder",
+        "texture": "assets/surfaces/metal.webp",
+        "tile": 4,
+        "bevel": 0.05
+      },
+      "body": {}
+    },
+    {
+      "id": "wall-rib-20",
+      "name": "Wall Rib 20",
+      "tags": ["solid"],
+      "position": [27, 4.5, 45.9],
+      "scale": [1.4, 9, 1.4],
+      "mesh": {
+        "shape": "cylinder",
+        "texture": "assets/surfaces/metal.webp",
+        "tile": 4,
+        "bevel": 0.05
+      },
+      "body": {}
+    },
+    {
+      "id": "wall-light-1",
+      "name": "Wall Light 1",
+      "position": [-35.97, 3.6, 0],
+      "scale": [0.08, 0.14, 90],
+      "mesh": {
+        "color": "#8fe6ff",
+        "glow": 9,
+        "castShadow": false,
+        "receiveShadow": false
+      }
+    },
+    {
+      "id": "wall-light-2",
+      "name": "Wall Light 2",
+      "position": [35.97, 3.6, 0],
+      "scale": [0.08, 0.14, 90],
+      "mesh": {
+        "color": "#8fe6ff",
+        "glow": 9,
+        "castShadow": false,
+        "receiveShadow": false
+      }
+    },
+    {
+      "id": "wall-light-3",
+      "name": "Wall Light 3",
+      "position": [0, 3.6, -45.97],
+      "scale": [70, 0.14, 0.08],
+      "mesh": {
+        "color": "#8fe6ff",
+        "glow": 9,
+        "castShadow": false,
+        "receiveShadow": false
+      }
+    },
+    {
+      "id": "wall-light-4",
+      "name": "Wall Light 4",
+      "position": [0, 3.6, 45.97],
+      "scale": [70, 0.14, 0.08],
+      "mesh": {
+        "color": "#8fe6ff",
+        "glow": 9,
+        "castShadow": false,
+        "receiveShadow": false
+      }
+    },
+    {
+      "id": "wall-light-5",
+      "name": "Wall Light 5",
+      "position": [-35.97, 7.6, 0],
+      "scale": [0.08, 0.14, 90],
+      "mesh": {
+        "color": "#8fe6ff",
+        "glow": 9,
+        "castShadow": false,
+        "receiveShadow": false
+      }
+    },
+    {
+      "id": "wall-light-6",
+      "name": "Wall Light 6",
+      "position": [35.97, 7.6, 0],
+      "scale": [0.08, 0.14, 90],
+      "mesh": {
+        "color": "#8fe6ff",
+        "glow": 9,
+        "castShadow": false,
+        "receiveShadow": false
+      }
+    },
+    {
+      "id": "wall-light-7",
+      "name": "Wall Light 7",
+      "position": [0, 7.6, -45.97],
+      "scale": [70, 0.14, 0.08],
+      "mesh": {
+        "color": "#8fe6ff",
+        "glow": 9,
+        "castShadow": false,
+        "receiveShadow": false
+      }
+    },
+    {
+      "id": "wall-light-8",
+      "name": "Wall Light 8",
+      "position": [0, 7.6, 45.97],
+      "scale": [70, 0.14, 0.08],
+      "mesh": {
+        "color": "#8fe6ff",
+        "glow": 9,
+        "castShadow": false,
+        "receiveShadow": false
+      }
+    },
+    {
+      "id": "roof-1",
+      "name": "Roof 1",
+      "tags": ["solid"],
+      "position": [0, 5.225, 40],
+      "scale": [30, 0.45, 12],
+      "mesh": {
+        "texture": "assets/surfaces/metal.webp",
+        "tile": 4,
+        "bevel": 0.05
+      },
+      "body": {}
+    },
+    {
+      "id": "pillar-1",
+      "name": "Pillar 1",
+      "tags": ["solid"],
+      "position": [-14, 2.5, 34.8],
+      "scale": [0.9, 5, 0.9],
+      "mesh": {
+        "shape": "cylinder",
+        "texture": "assets/surfaces/wall.webp",
+        "tile": 4,
+        "bevel": 0.04
+      },
+      "body": {}
+    },
+    {
+      "id": "pillar-2",
+      "name": "Pillar 2",
+      "tags": ["solid"],
+      "position": [-7.4, 2.5, 34.8],
+      "scale": [0.9, 5, 0.9],
+      "mesh": {
+        "shape": "cylinder",
+        "texture": "assets/surfaces/wall.webp",
+        "tile": 4,
+        "bevel": 0.04
+      },
+      "body": {}
+    },
+    {
+      "id": "pillar-3",
+      "name": "Pillar 3",
+      "tags": ["solid"],
+      "position": [7.4, 2.5, 34.8],
+      "scale": [0.9, 5, 0.9],
+      "mesh": {
+        "shape": "cylinder",
+        "texture": "assets/surfaces/wall.webp",
+        "tile": 4,
+        "bevel": 0.04
+      },
+      "body": {}
+    },
+    {
+      "id": "pillar-4",
+      "name": "Pillar 4",
+      "tags": ["solid"],
+      "position": [14, 2.5, 34.8],
+      "scale": [0.9, 5, 0.9],
+      "mesh": {
+        "shape": "cylinder",
+        "texture": "assets/surfaces/wall.webp",
+        "tile": 4,
+        "bevel": 0.04
+      },
+      "body": {}
+    },
+    {
+      "id": "lamp-frame-1",
+      "name": "Lamp Frame 1",
+      "tags": [],
+      "position": [-10, 4.91, 40],
+      "scale": [0.5, 0.1, 5.2],
+      "mesh": {
+        "texture": "assets/surfaces/steel.webp",
+        "tile": 2,
+        "bevel": 0.03
+      }
+    },
+    {
+      "id": "lamp-1",
+      "name": "Lamp 1",
+      "position": [-10, 4.83, 40],
+      "scale": [0.3, 0.05, 5],
+      "mesh": {
+        "color": "#ffe9cf",
+        "glow": 9,
+        "castShadow": false,
+        "receiveShadow": false
+      }
+    },
+    {
+      "id": "lamp-frame-2",
+      "name": "Lamp Frame 2",
+      "tags": [],
+      "position": [0, 4.91, 40],
+      "scale": [0.5, 0.1, 5.2],
+      "mesh": {
+        "texture": "assets/surfaces/steel.webp",
+        "tile": 2,
+        "bevel": 0.03
+      }
+    },
+    {
+      "id": "lamp-2",
+      "name": "Lamp 2",
+      "position": [0, 4.83, 40],
+      "scale": [0.3, 0.05, 5],
+      "mesh": {
+        "color": "#ffe9cf",
+        "glow": 9,
+        "castShadow": false,
+        "receiveShadow": false
+      }
+    },
+    {
+      "id": "lamp-frame-3",
+      "name": "Lamp Frame 3",
+      "tags": [],
+      "position": [10, 4.91, 40],
+      "scale": [0.5, 0.1, 5.2],
+      "mesh": {
+        "texture": "assets/surfaces/steel.webp",
+        "tile": 2,
+        "bevel": 0.03
+      }
+    },
+    {
+      "id": "lamp-3",
+      "name": "Lamp 3",
+      "position": [10, 4.83, 40],
+      "scale": [0.3, 0.05, 5],
+      "mesh": {
+        "color": "#ffe9cf",
+        "glow": 9,
+        "castShadow": false,
+        "receiveShadow": false
+      }
+    },
+    {
+      "id": "roof-light-1",
+      "name": "Roof Light 1",
+      "position": [0, 5.2, 33.97],
+      "scale": [29, 0.09, 0.06],
+      "mesh": {
+        "color": "#ffb45a",
+        "glow": 8,
+        "castShadow": false,
+        "receiveShadow": false
+      }
+    },
+    {
+      "id": "gun-stand-1",
+      "name": "Gun Stand 1",
+      "tags": ["solid"],
+      "position": [-3.4, 0.275, 36.4],
+      "scale": [1.5, 0.55, 1.5],
+      "mesh": {
+        "shape": "cylinder",
+        "texture": "assets/surfaces/steel.webp",
+        "tile": 2,
+        "bevel": 0.05
+      },
+      "body": {}
+    },
+    {
+      "id": "stand-light-1",
+      "name": "Stand Light 1",
+      "position": [-3.4, 0.1, 36.4],
+      "scale": [1.56, 0.05, 1.56],
+      "mesh": {
+        "color": "#ff5fb0",
+        "glow": 6,
+        "castShadow": false,
+        "receiveShadow": false,
+        "shape": "cylinder"
+      }
+    },
+    {
+      "id": "rocket-pickup",
+      "name": "Rocket Pickup",
+      "position": [-3.4, 1.45, 36.4],
+      "scale": [1.6, 1.6, 1.6],
+      "scripts": [
+        {
+          "file": "scripts/pickup.js",
+          "props": {
+            "spotTag": "",
+            "comesBackAfter": 1.5,
+            "ammo": 10
+          }
+        }
+      ],
+      "tags": ["pickup"]
+    },
+    {
+      "id": "rocket-pickup-model",
+      "name": "Model",
+      "parent": "rocket-pickup",
+      "mesh": {
+        "shape": "model",
+        "model": "assets/guns/launcher.glb"
+      }
+    },
+    {
+      "id": "rocket-pickup-beacon",
+      "name": "Beacon",
+      "parent": "rocket-pickup",
+      "position": [0, 2.6, 0],
+      "scale": [0.75, 6, 0.75],
+      "scripts": [
+        {
+          "file": "scripts/shine.js",
+          "props": {
+            "color": "#ff4fa8",
+            "strength": 1.6,
+            "rings": 5
+          }
+        }
+      ]
+    },
+    {
+      "id": "rocket-pickup-sparkles",
+      "name": "Sparkles",
+      "parent": "rocket-pickup",
+      "position": [0, -0.3, 0],
+      "particles": {
+        "rate": 16,
+        "life": 1.3,
+        "speed": 0.7,
+        "spread": 60,
+        "area": 0.35,
+        "size": 0.045,
+        "endSize": 0.01,
+        "color": "#ffd0e6",
+        "endColor": "#ff3f9e",
+        "brightness": 5
+      }
+    },
+    {
+      "id": "gun-stand-2",
+      "name": "Gun Stand 2",
+      "tags": ["solid"],
+      "position": [3.4, 0.275, 36.4],
+      "scale": [1.5, 0.55, 1.5],
+      "mesh": {
+        "shape": "cylinder",
+        "texture": "assets/surfaces/steel.webp",
+        "tile": 2,
+        "bevel": 0.05
+      },
+      "body": {}
+    },
+    {
+      "id": "stand-light-2",
+      "name": "Stand Light 2",
+      "position": [3.4, 0.1, 36.4],
+      "scale": [1.56, 0.05, 1.56],
+      "mesh": {
+        "color": "#ffb02e",
+        "glow": 6,
+        "castShadow": false,
+        "receiveShadow": false,
+        "shape": "cylinder"
+      }
+    },
+    {
+      "id": "swarm-pickup",
+      "name": "Swarm Pickup",
+      "tags": ["pickup"],
+      "position": [3.4, 1.45, 36.4],
+      "scale": [1.6, 1.6, 1.6],
+      "scripts": [
+        {
+          "file": "scripts/pickup.js",
+          "props": {
+            "gives": "Swarm Gun",
+            "ammo": 12,
+            "color": "#ffb02e",
+            "spotTag": "",
+            "comesBackAfter": 1.5
+          }
+        }
+      ]
+    },
+    {
+      "id": "swarm-pickup-model",
+      "name": "Model",
+      "parent": "swarm-pickup",
+      "mesh": {
+        "shape": "model",
+        "model": "assets/guns/swarm.glb"
+      }
+    },
+    {
+      "id": "swarm-pickup-beacon",
+      "name": "Beacon",
+      "parent": "swarm-pickup",
+      "position": [0, 2.6, 0],
+      "scale": [0.75, 6, 0.75],
+      "scripts": [
+        {
+          "file": "scripts/shine.js",
+          "props": {
+            "color": "#ffa31e",
+            "strength": 1.6,
+            "rings": 5
+          }
+        }
+      ]
+    },
+    {
+      "id": "swarm-pickup-sparkles",
+      "name": "Sparkles",
+      "parent": "swarm-pickup",
+      "position": [0, -0.3, 0],
+      "particles": {
+        "rate": 16,
+        "life": 1.3,
+        "speed": 0.7,
+        "spread": 60,
+        "area": 0.35,
+        "size": 0.045,
+        "endSize": 0.01,
+        "color": "#ffe9c0",
+        "endColor": "#ff9a1e",
+        "brightness": 5
+      }
+    },
+    {
+      "id": "counter-1",
+      "name": "Counter 1",
+      "tags": ["solid"],
+      "position": [-6.6, 0.475, 27],
+      "scale": [8.6, 0.95, 0.7],
+      "mesh": {
+        "texture": "assets/surfaces/block.webp",
+        "tile": 1.5,
+        "bevel": 0.05
+      },
+      "body": {}
+    },
+    {
+      "id": "counter-2",
+      "name": "Counter 2",
+      "tags": ["solid"],
+      "position": [6.6, 0.475, 27],
+      "scale": [8.6, 0.95, 0.7],
+      "mesh": {
+        "texture": "assets/surfaces/block.webp",
+        "tile": 1.5,
+        "bevel": 0.05
+      },
+      "body": {}
+    },
+    {
+      "id": "counter-top-1",
+      "name": "Counter Top 1",
+      "tags": ["solid"],
+      "position": [-6.6, 0.995, 27],
+      "scale": [8.8, 0.09, 0.95],
+      "mesh": {
+        "texture": "assets/surfaces/steel.webp",
+        "tile": 2,
+        "bevel": 0.03
+      },
+      "body": {}
+    },
+    {
+      "id": "counter-light-1",
+      "name": "Counter Light 1",
+      "position": [-6.6, 0.8, 26.62],
+      "scale": [8.4, 0.05, 0.04],
+      "mesh": {
+        "color": "#ffb45a",
+        "glow": 8,
+        "castShadow": false,
+        "receiveShadow": false
+      }
+    },
+    {
+      "id": "counter-top-2",
+      "name": "Counter Top 2",
+      "tags": ["solid"],
+      "position": [6.6, 0.995, 27],
+      "scale": [8.8, 0.09, 0.95],
+      "mesh": {
+        "texture": "assets/surfaces/steel.webp",
+        "tile": 2,
+        "bevel": 0.03
+      },
+      "body": {}
+    },
+    {
+      "id": "counter-light-2",
+      "name": "Counter Light 2",
+      "position": [6.6, 0.8, 26.62],
+      "scale": [8.4, 0.05, 0.04],
+      "mesh": {
+        "color": "#ffb45a",
+        "glow": 8,
+        "castShadow": false,
+        "receiveShadow": false
+      }
+    },
+    {
+      "id": "pad-base-1",
+      "name": "Pad Base 1",
+      "tags": [],
+      "position": [0, 0.05, 29.6],
+      "scale": [2.9, 0.1, 2.9],
+      "mesh": {
+        "shape": "cylinder",
+        "texture": "assets/surfaces/steel.webp",
+        "tile": 2,
+        "bevel": 0.03
+      }
+    },
+    {
+      "id": "challenge-pad",
+      "name": "Challenge Pad",
+      "position": [0, 0.9, 29.6]
+    },
+    {
+      "id": "pad-ring-1",
+      "name": "Pad Ring 1",
+      "position": [0, 0.1, 29.6],
+      "scale": [2.3, 0.06, 2.3],
+      "mesh": {
+        "color": "#8dff3a",
+        "glow": 5,
+        "castShadow": false,
+        "receiveShadow": false,
+        "shape": "cylinder"
+      }
+    },
+    {
+      "id": "pad-column",
+      "name": "Pad Column",
+      "position": [0, 1.4, 29.6],
+      "scale": [2.2, 2.6, 2.2],
+      "scripts": [
+        {
+          "file": "scripts/shine.js",
+          "props": {
+            "color": "#8dff3a",
+            "strength": 0.9
+          }
+        }
+      ]
+    },
+    {
+      "id": "sign-1",
+      "name": "Sign 1",
+      "tags": [],
+      "position": [0, 4.25, 33.6],
+      "scale": [8.6, 1.1, 0.18],
+      "mesh": {
+        "texture": "assets/surfaces/steel.webp",
+        "tile": 2,
+        "bevel": 0.04,
+        "color": "#6f7780"
+      }
+    },
+    {
+      "id": "sign-text-1",
+      "name": "Sign Text 1",
+      "position": [0, 4.25, 33.7],
+      "scale": [0.62, 0.62, 0.62],
+      "mesh": {
+        "shape": "text",
+        "text": "60 SECOND CHALLENGE",
+        "color": "#a6ff4d",
+        "castShadow": false
+      }
+    },
+    {
+      "id": "sign-light-1",
+      "name": "Sign Light 1",
+      "position": [0, 3.78, 33.7],
+      "scale": [8.3, 0.04, 0.04],
+      "mesh": {
+        "color": "#a6ff4d",
+        "glow": 7,
+        "castShadow": false,
+        "receiveShadow": false
+      }
+    },
+    {
+      "id": "sign-light-2",
+      "name": "Sign Light 2",
+      "position": [0, 4.72, 33.7],
+      "scale": [8.3, 0.04, 0.04],
+      "mesh": {
+        "color": "#a6ff4d",
+        "glow": 7,
+        "castShadow": false,
+        "receiveShadow": false
+      }
+    },
+    {
+      "id": "target-1",
+      "name": "Target 1",
+      "position": [-6, 1.47, 15],
+      "mesh": {
+        "shape": "model",
+        "model": "assets/range/range.glb",
+        "part": "plate"
+      },
+      "tags": ["enemy"],
+      "body": {
+        "type": "kinematic"
+      },
+      "scripts": [
+        {
+          "file": "scripts/health.js",
+          "props": {
+            "safeSeconds": 0
+          }
+        },
+        {
+          "file": "scripts/target.js"
+        }
+      ]
+    },
+    {
+      "id": "target-2",
+      "name": "Target 2",
+      "position": [0, 1.47, 15],
+      "mesh": {
+        "shape": "model",
+        "model": "assets/range/range.glb",
+        "part": "plate"
+      },
+      "tags": ["enemy"],
+      "body": {
+        "type": "kinematic"
+      },
+      "scripts": [
+        {
+          "file": "scripts/health.js",
+          "props": {
+            "safeSeconds": 0
+          }
+        },
+        {
+          "file": "scripts/target.js"
+        }
+      ]
+    },
+    {
+      "id": "target-3",
+      "name": "Target 3",
+      "position": [6, 1.47, 15],
+      "mesh": {
+        "shape": "model",
+        "model": "assets/range/range.glb",
+        "part": "plate"
+      },
+      "tags": ["enemy"],
+      "body": {
+        "type": "kinematic"
+      },
+      "scripts": [
+        {
+          "file": "scripts/health.js",
+          "props": {
+            "safeSeconds": 0
+          }
+        },
+        {
+          "file": "scripts/target.js"
+        }
+      ]
+    },
+    {
+      "id": "target-4",
+      "name": "Target 4",
+      "position": [-5, 1.544, 3],
+      "scale": [1.05, 1.05, 1.05],
+      "mesh": {
+        "shape": "model",
+        "model": "assets/range/range.glb",
+        "part": "plate"
+      },
+      "tags": ["enemy"],
+      "body": {
+        "type": "kinematic"
+      },
+      "scripts": [
+        {
+          "file": "scripts/health.js",
+          "props": {
+            "safeSeconds": 0
+          }
+        },
+        {
+          "file": "scripts/target.js",
+          "props": {
+            "slides": 3.2,
+            "speed": 4,
+            "color": "#ff7a5a"
+          }
+        }
+      ]
+    },
+    {
+      "id": "rail-1",
+      "name": "Rail 1",
+      "tags": [],
+      "position": [-5, 0.025, 3],
+      "scale": [7.87, 0.05, 0.34],
+      "mesh": {
+        "texture": "assets/surfaces/steel.webp",
+        "tile": 2,
+        "bevel": 0.03
+      }
+    },
+    {
+      "id": "target-5",
+      "name": "Target 5",
+      "position": [5, 1.544, 3],
+      "scale": [1.05, 1.05, 1.05],
+      "mesh": {
+        "shape": "model",
+        "model": "assets/range/range.glb",
+        "part": "plate"
+      },
+      "tags": ["enemy"],
+      "body": {
+        "type": "kinematic"
+      },
+      "scripts": [
+        {
+          "file": "scripts/health.js",
+          "props": {
+            "safeSeconds": 0
+          }
+        },
+        {
+          "file": "scripts/target.js",
+          "props": {
+            "slides": 3.2,
+            "speed": 5,
+            "color": "#ff7a5a"
+          }
+        }
+      ]
+    },
+    {
+      "id": "rail-2",
+      "name": "Rail 2",
+      "tags": [],
+      "position": [5, 0.025, 3],
+      "scale": [7.87, 0.05, 0.34],
+      "mesh": {
+        "texture": "assets/surfaces/steel.webp",
+        "tile": 2,
+        "bevel": 0.03
+      }
+    },
+    {
+      "id": "target-6",
+      "name": "Target 6",
+      "position": [-7.5, 1.764, -11],
+      "scale": [1.2, 1.2, 1.2],
+      "mesh": {
+        "shape": "model",
+        "model": "assets/range/range.glb",
+        "part": "plate"
+      },
+      "tags": ["enemy"],
+      "body": {
+        "type": "kinematic"
+      },
+      "scripts": [
+        {
+          "file": "scripts/health.js",
+          "props": {
+            "safeSeconds": 0
+          }
+        },
+        {
+          "file": "scripts/target.js"
+        }
+      ]
+    },
+    {
+      "id": "target-7",
+      "name": "Target 7",
+      "position": [-2.5, 1.764, -11],
+      "scale": [1.2, 1.2, 1.2],
+      "mesh": {
+        "shape": "model",
+        "model": "assets/range/range.glb",
+        "part": "plate"
+      },
+      "tags": ["enemy"],
+      "body": {
+        "type": "kinematic"
+      },
+      "scripts": [
+        {
+          "file": "scripts/health.js",
+          "props": {
+            "safeSeconds": 0
+          }
+        },
+        {
+          "file": "scripts/target.js"
+        }
+      ]
+    },
+    {
+      "id": "target-8",
+      "name": "Target 8",
+      "position": [2.5, 1.764, -11],
+      "scale": [1.2, 1.2, 1.2],
+      "mesh": {
+        "shape": "model",
+        "model": "assets/range/range.glb",
+        "part": "plate"
+      },
+      "tags": ["enemy"],
+      "body": {
+        "type": "kinematic"
+      },
+      "scripts": [
+        {
+          "file": "scripts/health.js",
+          "props": {
+            "safeSeconds": 0
+          }
+        },
+        {
+          "file": "scripts/target.js"
+        }
+      ]
+    },
+    {
+      "id": "target-9",
+      "name": "Target 9",
+      "position": [7.5, 1.764, -11],
+      "scale": [1.2, 1.2, 1.2],
+      "mesh": {
+        "shape": "model",
+        "model": "assets/range/range.glb",
+        "part": "plate"
+      },
+      "tags": ["enemy"],
+      "body": {
+        "type": "kinematic"
+      },
+      "scripts": [
+        {
+          "file": "scripts/health.js",
+          "props": {
+            "safeSeconds": 0
+          }
+        },
+        {
+          "file": "scripts/target.js"
+        }
+      ]
+    },
+    {
+      "id": "terrace-1",
+      "name": "Terrace 1",
+      "tags": ["solid"],
+      "position": [0, 0.45, -21.5],
+      "scale": [21.6, 0.9, 5],
+      "mesh": {
+        "texture": "assets/surfaces/block.webp",
+        "tile": 1.5,
+        "bevel": 0.05
+      },
+      "body": {}
+    },
+    {
+      "id": "terrace-2",
+      "name": "Terrace 2",
+      "tags": ["solid"],
+      "position": [0, 1.2, -30.7],
+      "scale": [21.6, 2.4, 7.4],
+      "mesh": {
+        "texture": "assets/surfaces/block.webp",
+        "tile": 1.5,
+        "bevel": 0.05
+      },
+      "body": {}
+    },
+    {
+      "id": "terrace-light-1",
+      "name": "Terrace Light 1",
+      "position": [0, 0.7, -18.97],
+      "scale": [21.2, 0.05, 0.04],
+      "mesh": {
+        "color": "#ffb45a",
+        "glow": 8,
+        "castShadow": false,
+        "receiveShadow": false
+      }
+    },
+    {
+      "id": "terrace-light-2",
+      "name": "Terrace Light 2",
+      "position": [0, 2.2, -26.97],
+      "scale": [21.2, 0.05, 0.04],
+      "mesh": {
+        "color": "#ffb45a",
+        "glow": 8,
+        "castShadow": false,
+        "receiveShadow": false
+      }
+    },
+    {
+      "id": "target-10",
+      "name": "Target 10",
+      "position": [0, 2.885, -21],
+      "scale": [1.35, 1.35, 1.35],
+      "mesh": {
+        "shape": "model",
+        "model": "assets/range/range.glb",
+        "part": "plate"
+      },
+      "tags": ["enemy"],
+      "body": {
+        "type": "kinematic"
+      },
+      "scripts": [
+        {
+          "file": "scripts/health.js",
+          "props": {
+            "safeSeconds": 0
+          }
+        },
+        {
+          "file": "scripts/target.js",
+          "props": {
+            "slides": 7.5,
+            "speed": 7,
+            "color": "#ff7a5a"
+          }
+        }
+      ]
+    },
+    {
+      "id": "rail-3",
+      "name": "Rail 3",
+      "tags": [],
+      "position": [0, 0.925, -21],
+      "scale": [16.89, 0.05, 0.34],
+      "mesh": {
+        "texture": "assets/surfaces/steel.webp",
+        "tile": 2,
+        "bevel": 0.03
+      }
+    },
+    {
+      "id": "target-11",
+      "name": "Target 11",
+      "position": [-8.4, 4.752, -30],
+      "scale": [1.6, 1.6, 1.6],
+      "mesh": {
+        "shape": "model",
+        "model": "assets/range/range.glb",
+        "part": "plate"
+      },
+      "tags": ["enemy"],
+      "body": {
+        "type": "kinematic"
+      },
+      "scripts": [
+        {
+          "file": "scripts/health.js",
+          "props": {
+            "safeSeconds": 0
+          }
+        },
+        {
+          "file": "scripts/target.js"
+        }
+      ]
+    },
+    {
+      "id": "target-12",
+      "name": "Target 12",
+      "position": [-4.4, 4.752, -30],
+      "scale": [1.6, 1.6, 1.6],
+      "mesh": {
+        "shape": "model",
+        "model": "assets/range/range.glb",
+        "part": "plate"
+      },
+      "tags": ["enemy"],
+      "body": {
+        "type": "kinematic"
+      },
+      "scripts": [
+        {
+          "file": "scripts/health.js",
+          "props": {
+            "safeSeconds": 0
+          }
+        },
+        {
+          "file": "scripts/target.js"
+        }
+      ]
+    },
+    {
+      "id": "target-13",
+      "name": "Target 13",
+      "position": [4.4, 4.752, -30],
+      "scale": [1.6, 1.6, 1.6],
+      "mesh": {
+        "shape": "model",
+        "model": "assets/range/range.glb",
+        "part": "plate"
+      },
+      "tags": ["enemy"],
+      "body": {
+        "type": "kinematic"
+      },
+      "scripts": [
+        {
+          "file": "scripts/health.js",
+          "props": {
+            "safeSeconds": 0
+          }
+        },
+        {
+          "file": "scripts/target.js"
+        }
+      ]
+    },
+    {
+      "id": "target-14",
+      "name": "Target 14",
+      "position": [8.4, 4.752, -30],
+      "scale": [1.6, 1.6, 1.6],
+      "mesh": {
+        "shape": "model",
+        "model": "assets/range/range.glb",
+        "part": "plate"
+      },
+      "tags": ["enemy"],
+      "body": {
+        "type": "kinematic"
+      },
+      "scripts": [
+        {
+          "file": "scripts/health.js",
+          "props": {
+            "safeSeconds": 0
+          }
+        },
+        {
+          "file": "scripts/target.js"
+        }
+      ]
+    },
+    {
+      "id": "lane-wall-1",
+      "name": "Lane Wall 1",
+      "tags": ["solid"],
+      "position": [-11.4, 1.2, 16],
+      "scale": [0.6, 2.4, 16],
+      "mesh": {
+        "texture": "assets/surfaces/wall.webp",
+        "tile": 4,
+        "bevel": 0.03
+      },
+      "body": {}
+    },
+    {
+      "id": "lane-light-1",
+      "name": "Lane Light 1",
+      "position": [-11.08, 1.5, 16],
+      "scale": [0.05, 0.07, 15.2],
+      "mesh": {
+        "color": "#ffb45a",
+        "glow": 7,
+        "castShadow": false,
+        "receiveShadow": false
+      }
+    },
+    {
+      "id": "lane-wall-2",
+      "name": "Lane Wall 2",
+      "tags": ["solid"],
+      "position": [-11.4, 1.2, -6],
+      "scale": [0.6, 2.4, 16],
+      "mesh": {
+        "texture": "assets/surfaces/wall.webp",
+        "tile": 4,
+        "bevel": 0.03
+      },
+      "body": {}
+    },
+    {
+      "id": "lane-light-2",
+      "name": "Lane Light 2",
+      "position": [-11.08, 1.5, -6],
+      "scale": [0.05, 0.07, 15.2],
+      "mesh": {
+        "color": "#ffb45a",
+        "glow": 7,
+        "castShadow": false,
+        "receiveShadow": false
+      }
+    },
+    {
+      "id": "lane-wall-3",
+      "name": "Lane Wall 3",
+      "tags": ["solid"],
+      "position": [-11.4, 1.2, -28],
+      "scale": [0.6, 2.4, 16],
+      "mesh": {
+        "texture": "assets/surfaces/wall.webp",
+        "tile": 4,
+        "bevel": 0.03
+      },
+      "body": {}
+    },
+    {
+      "id": "lane-light-3",
+      "name": "Lane Light 3",
+      "position": [-11.08, 1.5, -28],
+      "scale": [0.05, 0.07, 15.2],
+      "mesh": {
+        "color": "#ffb45a",
+        "glow": 7,
+        "castShadow": false,
+        "receiveShadow": false
+      }
+    },
+    {
+      "id": "lane-wall-4",
+      "name": "Lane Wall 4",
+      "tags": ["solid"],
+      "position": [11.4, 1.2, 16],
+      "scale": [0.6, 2.4, 16],
+      "mesh": {
+        "texture": "assets/surfaces/wall.webp",
+        "tile": 4,
+        "bevel": 0.03
+      },
+      "body": {}
+    },
+    {
+      "id": "lane-light-4",
+      "name": "Lane Light 4",
+      "position": [11.08, 1.5, 16],
+      "scale": [0.05, 0.07, 15.2],
+      "mesh": {
+        "color": "#ffb45a",
+        "glow": 7,
+        "castShadow": false,
+        "receiveShadow": false
+      }
+    },
+    {
+      "id": "lane-wall-5",
+      "name": "Lane Wall 5",
+      "tags": ["solid"],
+      "position": [11.4, 1.2, -6],
+      "scale": [0.6, 2.4, 16],
+      "mesh": {
+        "texture": "assets/surfaces/wall.webp",
+        "tile": 4,
+        "bevel": 0.03
+      },
+      "body": {}
+    },
+    {
+      "id": "lane-light-5",
+      "name": "Lane Light 5",
+      "position": [11.08, 1.5, -6],
+      "scale": [0.05, 0.07, 15.2],
+      "mesh": {
+        "color": "#ffb45a",
+        "glow": 7,
+        "castShadow": false,
+        "receiveShadow": false
+      }
+    },
+    {
+      "id": "lane-wall-6",
+      "name": "Lane Wall 6",
+      "tags": ["solid"],
+      "position": [11.4, 1.2, -28],
+      "scale": [0.6, 2.4, 16],
+      "mesh": {
+        "texture": "assets/surfaces/wall.webp",
+        "tile": 4,
+        "bevel": 0.03
+      },
+      "body": {}
+    },
+    {
+      "id": "lane-light-6",
+      "name": "Lane Light 6",
+      "position": [11.08, 1.5, -28],
+      "scale": [0.05, 0.07, 15.2],
+      "mesh": {
+        "color": "#ffb45a",
+        "glow": 7,
+        "castShadow": false,
+        "receiveShadow": false
+      }
+    },
+    {
+      "id": "distance-1",
+      "name": "Distance 1",
+      "position": [-11.05, 2, 15],
+      "rotation": [0, 90, 0],
+      "scale": [0.55, 0.55, 0.55],
+      "mesh": {
+        "shape": "text",
+        "text": "12 M",
+        "color": "#ffe0a8",
+        "castShadow": false
+      }
+    },
+    {
+      "id": "distance-2",
+      "name": "Distance 2",
+      "position": [-11.05, 2, 3],
+      "rotation": [0, 90, 0],
+      "scale": [0.55, 0.55, 0.55],
+      "mesh": {
+        "shape": "text",
+        "text": "24 M",
+        "color": "#ffe0a8",
+        "castShadow": false
+      }
+    },
+    {
+      "id": "distance-3",
+      "name": "Distance 3",
+      "position": [-11.05, 2, -11],
+      "rotation": [0, 90, 0],
+      "scale": [0.55, 0.55, 0.55],
+      "mesh": {
+        "shape": "text",
+        "text": "38 M",
+        "color": "#ffe0a8",
+        "castShadow": false
+      }
+    },
+    {
+      "id": "distance-4",
+      "name": "Distance 4",
+      "position": [-11.05, 2, -30],
+      "rotation": [0, 90, 0],
+      "scale": [0.55, 0.55, 0.55],
+      "mesh": {
+        "shape": "text",
+        "text": "57 M",
+        "color": "#ffe0a8",
+        "castShadow": false
+      }
+    },
+    {
+      "id": "back-wall-1",
+      "name": "Back Wall 1",
+      "tags": ["solid"],
+      "position": [0, 2.8, -38],
+      "scale": [24, 5.6, 1],
+      "mesh": {
+        "texture": "assets/surfaces/block.webp",
+        "tile": 1.5,
+        "bevel": 0.05
+      },
+      "body": {}
+    },
+    {
+      "id": "back-stripe-1",
+      "name": "Back Stripe 1",
+      "tags": [],
+      "position": [0, 5.15, -37.47],
+      "scale": [23.8, 0.3, 0.05],
+      "mesh": {
+        "texture": "assets/surfaces/hazard.webp",
+        "tile": 1,
+        "bevel": 0.03
+      }
+    },
+    {
+      "id": "sign-2",
+      "name": "Sign 2",
+      "tags": [],
+      "position": [0, 6.4, -37.9],
+      "scale": [7, 1.1, 0.18],
+      "mesh": {
+        "texture": "assets/surfaces/steel.webp",
+        "tile": 2,
+        "bevel": 0.04,
+        "color": "#6f7780"
+      }
+    },
+    {
+      "id": "sign-text-2",
+      "name": "Sign Text 2",
+      "position": [0, 6.4, -37.8],
+      "scale": [1.1, 1.1, 1.1],
+      "mesh": {
+        "shape": "text",
+        "text": "TARGETS",
+        "color": "#ffb45a",
+        "castShadow": false
+      }
+    },
+    {
+      "id": "sign-light-3",
+      "name": "Sign Light 3",
+      "position": [0, 5.93, -37.8],
+      "scale": [6.7, 0.04, 0.04],
+      "mesh": {
+        "color": "#ffb45a",
+        "glow": 7,
+        "castShadow": false,
+        "receiveShadow": false
+      }
+    },
+    {
+      "id": "sign-light-4",
+      "name": "Sign Light 4",
+      "position": [0, 6.87, -37.8],
+      "scale": [6.7, 0.04, 0.04],
+      "mesh": {
+        "color": "#ffb45a",
+        "glow": 7,
+        "castShadow": false,
+        "receiveShadow": false
+      }
+    },
+    {
+      "id": "arch-pillar-1",
+      "name": "Arch Pillar 1",
+      "tags": ["solid"],
+      "position": [-12.3, 3.2, 20],
+      "scale": [1, 6.4, 1],
+      "mesh": {
+        "shape": "cylinder",
+        "texture": "assets/surfaces/wall.webp",
+        "tile": 4,
+        "bevel": 0.04
+      },
+      "body": {}
+    },
+    {
+      "id": "arch-pillar-2",
+      "name": "Arch Pillar 2",
+      "tags": ["solid"],
+      "position": [12.3, 3.2, 20],
+      "scale": [1, 6.4, 1],
+      "mesh": {
+        "shape": "cylinder",
+        "texture": "assets/surfaces/wall.webp",
+        "tile": 4,
+        "bevel": 0.04
+      },
+      "body": {}
+    },
+    {
+      "id": "arch-beam-1",
+      "name": "Arch Beam 1",
+      "tags": ["solid"],
+      "position": [0, 6.7, 20],
+      "scale": [26, 0.6, 1.1],
+      "mesh": {
+        "texture": "assets/surfaces/metal.webp",
+        "tile": 4,
+        "bevel": 0.05
+      },
+      "body": {}
+    },
+    {
+      "id": "arch-light-1",
+      "name": "Arch Light 1",
+      "position": [0, 6.37, 20],
+      "scale": [22, 0.05, 0.2],
+      "mesh": {
+        "color": "#ffe9cf",
+        "glow": 7,
+        "castShadow": false,
+        "receiveShadow": false
+      }
+    },
+    {
+      "id": "arch-pillar-3",
+      "name": "Arch Pillar 3",
+      "tags": ["solid"],
+      "position": [-12.3, 3.2, -8],
+      "scale": [1, 6.4, 1],
+      "mesh": {
+        "shape": "cylinder",
+        "texture": "assets/surfaces/wall.webp",
+        "tile": 4,
+        "bevel": 0.04
+      },
+      "body": {}
+    },
+    {
+      "id": "arch-pillar-4",
+      "name": "Arch Pillar 4",
+      "tags": ["solid"],
+      "position": [12.3, 3.2, -8],
+      "scale": [1, 6.4, 1],
+      "mesh": {
+        "shape": "cylinder",
+        "texture": "assets/surfaces/wall.webp",
+        "tile": 4,
+        "bevel": 0.04
+      },
+      "body": {}
+    },
+    {
+      "id": "arch-beam-2",
+      "name": "Arch Beam 2",
+      "tags": ["solid"],
+      "position": [0, 6.7, -8],
+      "scale": [26, 0.6, 1.1],
+      "mesh": {
+        "texture": "assets/surfaces/metal.webp",
+        "tile": 4,
+        "bevel": 0.05
+      },
+      "body": {}
+    },
+    {
+      "id": "arch-light-2",
+      "name": "Arch Light 2",
+      "position": [0, 6.37, -8],
+      "scale": [22, 0.05, 0.2],
+      "mesh": {
+        "color": "#ffe9cf",
+        "glow": 7,
+        "castShadow": false,
+        "receiveShadow": false
+      }
+    },
+    {
+      "id": "arch-pillar-5",
+      "name": "Arch Pillar 5",
+      "tags": ["solid"],
+      "position": [-12.3, 3.2, -34],
+      "scale": [1, 6.4, 1],
+      "mesh": {
+        "shape": "cylinder",
+        "texture": "assets/surfaces/wall.webp",
+        "tile": 4,
+        "bevel": 0.04
+      },
+      "body": {}
+    },
+    {
+      "id": "arch-pillar-6",
+      "name": "Arch Pillar 6",
+      "tags": ["solid"],
+      "position": [12.3, 3.2, -34],
+      "scale": [1, 6.4, 1],
+      "mesh": {
+        "shape": "cylinder",
+        "texture": "assets/surfaces/wall.webp",
+        "tile": 4,
+        "bevel": 0.04
+      },
+      "body": {}
+    },
+    {
+      "id": "arch-beam-3",
+      "name": "Arch Beam 3",
+      "tags": ["solid"],
+      "position": [0, 6.7, -34],
+      "scale": [26, 0.6, 1.1],
+      "mesh": {
+        "texture": "assets/surfaces/metal.webp",
+        "tile": 4,
+        "bevel": 0.05
+      },
+      "body": {}
+    },
+    {
+      "id": "arch-light-3",
+      "name": "Arch Light 3",
+      "position": [0, 6.37, -34],
+      "scale": [22, 0.05, 0.2],
+      "mesh": {
+        "color": "#ffe9cf",
+        "glow": 7,
+        "castShadow": false,
+        "receiveShadow": false
+      }
+    },
+    {
+      "id": "sign-3",
+      "name": "Sign 3",
+      "tags": [],
+      "position": [-24, 4.6, 5.4],
+      "scale": [6, 1.1, 0.18],
+      "mesh": {
+        "texture": "assets/surfaces/steel.webp",
+        "tile": 2,
+        "bevel": 0.04,
+        "color": "#6f7780"
+      }
+    },
+    {
+      "id": "sign-text-3",
+      "name": "Sign Text 3",
+      "position": [-24, 4.6, 5.5],
+      "scale": [0.8, 0.8, 0.8],
+      "mesh": {
+        "shape": "text",
+        "text": "CRATES",
+        "color": "#8fe6ff",
+        "castShadow": false
+      }
+    },
+    {
+      "id": "sign-light-5",
+      "name": "Sign Light 5",
+      "position": [-24, 4.13, 5.5],
+      "scale": [5.7, 0.04, 0.04],
+      "mesh": {
+        "color": "#8fe6ff",
+        "glow": 7,
+        "castShadow": false,
+        "receiveShadow": false
+      }
+    },
+    {
+      "id": "sign-light-6",
+      "name": "Sign Light 6",
+      "position": [-24, 5.07, 5.5],
+      "scale": [5.7, 0.04, 0.04],
+      "mesh": {
+        "color": "#8fe6ff",
+        "glow": 7,
+        "castShadow": false,
+        "receiveShadow": false
+      }
+    },
+    {
+      "id": "sign-post-1",
+      "name": "Sign Post 1",
+      "tags": ["solid"],
+      "position": [-26.7, 2.55, 5.24],
+      "scale": [0.2, 5.1, 0.2],
+      "mesh": {
+        "texture": "assets/surfaces/steel.webp",
+        "tile": 2,
+        "bevel": 0.03
+      },
+      "body": {}
+    },
+    {
+      "id": "sign-post-2",
+      "name": "Sign Post 2",
+      "tags": ["solid"],
+      "position": [-21.3, 2.55, 5.24],
+      "scale": [0.2, 5.1, 0.2],
+      "mesh": {
+        "texture": "assets/surfaces/steel.webp",
+        "tile": 2,
+        "bevel": 0.03
+      },
+      "body": {}
+    },
+    {
+      "id": "ledge-1",
+      "name": "Ledge 1",
+      "tags": ["solid"],
+      "position": [-24, 1.5, 10],
+      "scale": [6, 3, 2],
+      "mesh": {
+        "texture": "assets/surfaces/metal.webp",
+        "tile": 4,
+        "bevel": 0.05
+      },
+      "body": {}
+    },
+    {
+      "id": "ledge-stripe-1",
+      "name": "Ledge Stripe 1",
+      "tags": [],
+      "position": [-24, 2.86, 11.015],
+      "scale": [5.9, 0.22, 0.04],
+      "mesh": {
+        "texture": "assets/surfaces/hazard.webp",
+        "tile": 1,
+        "bevel": 0.03
+      }
+    },
+    {
+      "id": "ledge-light-1",
+      "name": "Ledge Light 1",
+      "position": [-24, 0.12, 11.03],
+      "scale": [5.8, 0.05, 0.05],
+      "mesh": {
+        "color": "#ffb45a",
+        "glow": 9,
+        "castShadow": false,
+        "receiveShadow": false
+      }
+    },
+    {
+      "id": "crate-1",
+      "name": "Crate 1",
+      "tags": ["crate"],
+      "position": [-25.725, 3.5, 10],
+      "mesh": {
+        "texture": "assets/surfaces/crate.webp",
+        "tile": 1,
+        "bevel": 0.035
+      },
+      "body": {
+        "mass": 0.5,
+        "friction": 0.4,
+        "type": "dynamic"
+      }
+    },
+    {
+      "id": "crate-2",
+      "name": "Crate 2",
+      "tags": ["crate"],
+      "position": [-24.575, 3.5, 10],
+      "mesh": {
+        "texture": "assets/surfaces/crate.webp",
+        "tile": 1,
+        "bevel": 0.035
+      },
+      "body": {
+        "mass": 0.5,
+        "friction": 0.4,
+        "type": "dynamic"
+      }
+    },
+    {
+      "id": "crate-3",
+      "name": "Crate 3",
+      "tags": ["crate"],
+      "position": [-23.425, 3.5, 10],
+      "mesh": {
+        "texture": "assets/surfaces/crate.webp",
+        "tile": 1,
+        "bevel": 0.035
+      },
+      "body": {
+        "mass": 0.5,
+        "friction": 0.4,
+        "type": "dynamic"
+      }
+    },
+    {
+      "id": "crate-4",
+      "name": "Crate 4",
+      "tags": ["crate"],
+      "position": [-22.275, 3.5, 10],
+      "mesh": {
+        "texture": "assets/surfaces/crate.webp",
+        "tile": 1,
+        "bevel": 0.035
+      },
+      "body": {
+        "mass": 0.5,
+        "friction": 0.4,
+        "type": "dynamic"
+      }
+    },
+    {
+      "id": "crate-5",
+      "name": "Crate 5",
+      "tags": ["crate"],
+      "position": [-25.15, 4.5, 10],
+      "mesh": {
+        "texture": "assets/surfaces/crate.webp",
+        "tile": 1,
+        "bevel": 0.035
+      },
+      "body": {
+        "mass": 0.5,
+        "friction": 0.4,
+        "type": "dynamic"
+      }
+    },
+    {
+      "id": "crate-6",
+      "name": "Crate 6",
+      "tags": ["crate"],
+      "position": [-24, 4.5, 10],
+      "mesh": {
+        "texture": "assets/surfaces/crate.webp",
+        "tile": 1,
+        "bevel": 0.035
+      },
+      "body": {
+        "mass": 0.5,
+        "friction": 0.4,
+        "type": "dynamic"
+      }
+    },
+    {
+      "id": "crate-7",
+      "name": "Crate 7",
+      "tags": ["crate"],
+      "position": [-22.85, 4.5, 10],
+      "mesh": {
+        "texture": "assets/surfaces/crate.webp",
+        "tile": 1,
+        "bevel": 0.035
+      },
+      "body": {
+        "mass": 0.5,
+        "friction": 0.4,
+        "type": "dynamic"
+      }
+    },
+    {
+      "id": "crate-8",
+      "name": "Crate 8",
+      "tags": ["crate"],
+      "position": [-24.575, 5.5, 10],
+      "mesh": {
+        "texture": "assets/surfaces/crate.webp",
+        "tile": 1,
+        "bevel": 0.035
+      },
+      "body": {
+        "mass": 0.5,
+        "friction": 0.4,
+        "type": "dynamic"
+      }
+    },
+    {
+      "id": "crate-9",
+      "name": "Crate 9",
+      "tags": ["crate"],
+      "position": [-23.425, 5.5, 10],
+      "mesh": {
+        "texture": "assets/surfaces/crate.webp",
+        "tile": 1,
+        "bevel": 0.035
+      },
+      "body": {
+        "mass": 0.5,
+        "friction": 0.4,
+        "type": "dynamic"
+      }
+    },
+    {
+      "id": "crate-pile-1",
+      "name": "Crate Pile 1",
+      "position": [-24, 4.2, 10],
+      "scripts": [
+        {
+          "file": "scripts/crates.js",
+          "props": {
+            "reach": 3.4
+          }
+        }
+      ]
+    },
+    {
+      "id": "crate-10",
+      "name": "Crate 10",
+      "tags": ["crate"],
+      "position": [-33.62, 0.5, 13.46],
+      "mesh": {
+        "texture": "assets/surfaces/crate.webp",
+        "tile": 1,
+        "bevel": 0.035
+      },
+      "body": {
+        "mass": 0.5,
+        "friction": 0.4,
+        "type": "dynamic"
+      }
+    },
+    {
+      "id": "crate-11",
+      "name": "Crate 11",
+      "tags": ["crate"],
+      "position": [-33.62, 0.5, 14.54],
+      "mesh": {
+        "texture": "assets/surfaces/crate.webp",
+        "tile": 1,
+        "bevel": 0.035
+      },
+      "body": {
+        "mass": 0.5,
+        "friction": 0.4,
+        "type": "dynamic"
+      }
+    },
+    {
+      "id": "crate-12",
+      "name": "Crate 12",
+      "tags": ["crate"],
+      "position": [-32.54, 0.5, 13.46],
+      "mesh": {
+        "texture": "assets/surfaces/crate.webp",
+        "tile": 1,
+        "bevel": 0.035
+      },
+      "body": {
+        "mass": 0.5,
+        "friction": 0.4,
+        "type": "dynamic"
+      }
+    },
+    {
+      "id": "crate-13",
+      "name": "Crate 13",
+      "tags": ["crate"],
+      "position": [-32.54, 0.5, 14.54],
+      "mesh": {
+        "texture": "assets/surfaces/crate.webp",
+        "tile": 1,
+        "bevel": 0.035
+      },
+      "body": {
+        "mass": 0.5,
+        "friction": 0.4,
+        "type": "dynamic"
+      }
+    },
+    {
+      "id": "crate-14",
+      "name": "Crate 14",
+      "tags": ["crate"],
+      "position": [-31.46, 0.5, 13.46],
+      "mesh": {
+        "texture": "assets/surfaces/crate.webp",
+        "tile": 1,
+        "bevel": 0.035
+      },
+      "body": {
+        "mass": 0.5,
+        "friction": 0.4,
+        "type": "dynamic"
+      }
+    },
+    {
+      "id": "crate-15",
+      "name": "Crate 15",
+      "tags": ["crate"],
+      "position": [-31.46, 0.5, 14.54],
+      "mesh": {
+        "texture": "assets/surfaces/crate.webp",
+        "tile": 1,
+        "bevel": 0.035
+      },
+      "body": {
+        "mass": 0.5,
+        "friction": 0.4,
+        "type": "dynamic"
+      }
+    },
+    {
+      "id": "crate-16",
+      "name": "Crate 16",
+      "tags": ["crate"],
+      "position": [-30.38, 0.5, 13.46],
+      "mesh": {
+        "texture": "assets/surfaces/crate.webp",
+        "tile": 1,
+        "bevel": 0.035
+      },
+      "body": {
+        "mass": 0.5,
+        "friction": 0.4,
+        "type": "dynamic"
+      }
+    },
+    {
+      "id": "crate-17",
+      "name": "Crate 17",
+      "tags": ["crate"],
+      "position": [-30.38, 0.5, 14.54],
+      "mesh": {
+        "texture": "assets/surfaces/crate.webp",
+        "tile": 1,
+        "bevel": 0.035
+      },
+      "body": {
+        "mass": 0.5,
+        "friction": 0.4,
+        "type": "dynamic"
+      }
+    },
+    {
+      "id": "crate-18",
+      "name": "Crate 18",
+      "tags": ["crate"],
+      "position": [-33.08, 1.5, 13.46],
+      "mesh": {
+        "texture": "assets/surfaces/crate.webp",
+        "tile": 1,
+        "bevel": 0.035
+      },
+      "body": {
+        "mass": 0.5,
+        "friction": 0.4,
+        "type": "dynamic"
+      }
+    },
+    {
+      "id": "crate-19",
+      "name": "Crate 19",
+      "tags": ["crate"],
+      "position": [-33.08, 1.5, 14.54],
+      "mesh": {
+        "texture": "assets/surfaces/crate.webp",
+        "tile": 1,
+        "bevel": 0.035
+      },
+      "body": {
+        "mass": 0.5,
+        "friction": 0.4,
+        "type": "dynamic"
+      }
+    },
+    {
+      "id": "crate-20",
+      "name": "Crate 20",
+      "tags": ["crate"],
+      "position": [-32, 1.5, 13.46],
+      "mesh": {
+        "texture": "assets/surfaces/crate.webp",
+        "tile": 1,
+        "bevel": 0.035
+      },
+      "body": {
+        "mass": 0.5,
+        "friction": 0.4,
+        "type": "dynamic"
+      }
+    },
+    {
+      "id": "crate-21",
+      "name": "Crate 21",
+      "tags": ["crate"],
+      "position": [-32, 1.5, 14.54],
+      "mesh": {
+        "texture": "assets/surfaces/crate.webp",
+        "tile": 1,
+        "bevel": 0.035
+      },
+      "body": {
+        "mass": 0.5,
+        "friction": 0.4,
+        "type": "dynamic"
+      }
+    },
+    {
+      "id": "crate-22",
+      "name": "Crate 22",
+      "tags": ["crate"],
+      "position": [-30.92, 1.5, 13.46],
+      "mesh": {
+        "texture": "assets/surfaces/crate.webp",
+        "tile": 1,
+        "bevel": 0.035
+      },
+      "body": {
+        "mass": 0.5,
+        "friction": 0.4,
+        "type": "dynamic"
+      }
+    },
+    {
+      "id": "crate-23",
+      "name": "Crate 23",
+      "tags": ["crate"],
+      "position": [-30.92, 1.5, 14.54],
+      "mesh": {
+        "texture": "assets/surfaces/crate.webp",
+        "tile": 1,
+        "bevel": 0.035
+      },
+      "body": {
+        "mass": 0.5,
+        "friction": 0.4,
+        "type": "dynamic"
+      }
+    },
+    {
+      "id": "crate-24",
+      "name": "Crate 24",
+      "tags": ["crate"],
+      "position": [-32.54, 2.5, 14],
+      "mesh": {
+        "texture": "assets/surfaces/crate.webp",
+        "tile": 1,
+        "bevel": 0.035
+      },
+      "body": {
+        "mass": 0.5,
+        "friction": 0.4,
+        "type": "dynamic"
+      }
+    },
+    {
+      "id": "crate-25",
+      "name": "Crate 25",
+      "tags": ["crate"],
+      "position": [-31.46, 2.5, 14],
+      "mesh": {
+        "texture": "assets/surfaces/crate.webp",
+        "tile": 1,
+        "bevel": 0.035
+      },
+      "body": {
+        "mass": 0.5,
+        "friction": 0.4,
+        "type": "dynamic"
+      }
+    },
+    {
+      "id": "crate-26",
+      "name": "Crate 26",
+      "tags": ["crate"],
+      "position": [-32, 3.5, 14],
+      "mesh": {
+        "texture": "assets/surfaces/crate.webp",
+        "tile": 1,
+        "bevel": 0.035
+      },
+      "body": {
+        "mass": 0.5,
+        "friction": 0.4,
+        "type": "dynamic"
+      }
+    },
+    {
+      "id": "crate-pile-2",
+      "name": "Crate Pile 2",
+      "position": [-32, 1.6, 14],
+      "scripts": [
+        {
+          "file": "scripts/crates.js",
+          "props": {
+            "reach": 3.6
+          }
+        }
+      ]
+    },
+    {
+      "id": "post-1",
+      "name": "Post 1",
+      "tags": ["solid"],
+      "position": [-18.6, 0.6, 14],
+      "scale": [0.9, 1.2, 0.9],
+      "mesh": {
+        "shape": "cylinder",
+        "texture": "assets/surfaces/wall.webp",
+        "tile": 4,
+        "bevel": 0.04
+      },
+      "body": {}
+    },
+    {
+      "id": "crate-27",
+      "name": "Crate 27",
+      "tags": ["crate"],
+      "position": [-18.6, 1.7, 14],
+      "rotation": [0, 12, 0],
+      "mesh": {
+        "texture": "assets/surfaces/crate.webp",
+        "tile": 1,
+        "bevel": 0.035
+      },
+      "body": {
+        "mass": 0.5,
+        "friction": 0.4,
+        "type": "dynamic"
+      }
+    },
+    {
+      "id": "post-2",
+      "name": "Post 2",
+      "tags": ["solid"],
+      "position": [-16.9, 1.2, 12.4],
+      "scale": [0.9, 2.4, 0.9],
+      "mesh": {
+        "shape": "cylinder",
+        "texture": "assets/surfaces/wall.webp",
+        "tile": 4,
+        "bevel": 0.04
+      },
+      "body": {}
+    },
+    {
+      "id": "crate-28",
+      "name": "Crate 28",
+      "tags": ["crate"],
+      "position": [-16.9, 2.9, 12.4],
+      "rotation": [0, 12, 0],
+      "mesh": {
+        "texture": "assets/surfaces/crate.webp",
+        "tile": 1,
+        "bevel": 0.035
+      },
+      "body": {
+        "mass": 0.5,
+        "friction": 0.4,
+        "type": "dynamic"
+      }
+    },
+    {
+      "id": "post-3",
+      "name": "Post 3",
+      "tags": ["solid"],
+      "position": [-15.2, 1.8, 10.8],
+      "scale": [0.9, 3.6, 0.9],
+      "mesh": {
+        "shape": "cylinder",
+        "texture": "assets/surfaces/wall.webp",
+        "tile": 4,
+        "bevel": 0.04
+      },
+      "body": {}
+    },
+    {
+      "id": "crate-29",
+      "name": "Crate 29",
+      "tags": ["crate"],
+      "position": [-15.2, 4.1, 10.8],
+      "rotation": [0, 12, 0],
+      "mesh": {
+        "texture": "assets/surfaces/crate.webp",
+        "tile": 1,
+        "bevel": 0.035
+      },
+      "body": {
+        "mass": 0.5,
+        "friction": 0.4,
+        "type": "dynamic"
+      }
+    },
+    {
+      "id": "post-4",
+      "name": "Post 4",
+      "tags": ["solid"],
+      "position": [-15, 0.85, 15.6],
+      "scale": [0.9, 1.7, 0.9],
+      "mesh": {
+        "shape": "cylinder",
+        "texture": "assets/surfaces/wall.webp",
+        "tile": 4,
+        "bevel": 0.04
+      },
+      "body": {}
+    },
+    {
+      "id": "crate-30",
+      "name": "Crate 30",
+      "tags": ["crate"],
+      "position": [-15, 2.2, 15.6],
+      "rotation": [0, 12, 0],
+      "mesh": {
+        "texture": "assets/surfaces/crate.webp",
+        "tile": 1,
+        "bevel": 0.035
+      },
+      "body": {
+        "mass": 0.5,
+        "friction": 0.4,
+        "type": "dynamic"
+      }
+    },
+    {
+      "id": "crate-pile-3",
+      "name": "Crate Pile 3",
+      "position": [-16.4, 2.6, 13.2],
+      "scripts": [
+        {
+          "file": "scripts/crates.js",
+          "props": {
+            "reach": 4.4
+          }
+        }
+      ]
+    },
+    {
+      "id": "sign-4",
+      "name": "Sign 4",
+      "tags": [],
+      "position": [-24, 5.2, -4.6],
+      "scale": [6.4, 1.1, 0.18],
+      "mesh": {
+        "texture": "assets/surfaces/steel.webp",
+        "tile": 2,
+        "bevel": 0.04,
+        "color": "#6f7780"
+      }
+    },
+    {
+      "id": "sign-text-4",
+      "name": "Sign Text 4",
+      "position": [-24, 5.2, -4.5],
+      "scale": [0.8, 0.8, 0.8],
+      "mesh": {
+        "shape": "text",
+        "text": "RUNNERS",
+        "color": "#ff5a48",
+        "castShadow": false
+      }
+    },
+    {
+      "id": "sign-light-7",
+      "name": "Sign Light 7",
+      "position": [-24, 4.73, -4.5],
+      "scale": [6.1, 0.04, 0.04],
+      "mesh": {
+        "color": "#ff5a48",
+        "glow": 7,
+        "castShadow": false,
+        "receiveShadow": false
+      }
+    },
+    {
+      "id": "sign-light-8",
+      "name": "Sign Light 8",
+      "position": [-24, 5.67, -4.5],
+      "scale": [6.1, 0.04, 0.04],
+      "mesh": {
+        "color": "#ff5a48",
+        "glow": 7,
+        "castShadow": false,
+        "receiveShadow": false
+      }
+    },
+    {
+      "id": "sign-post-3",
+      "name": "Sign Post 3",
+      "tags": ["solid"],
+      "position": [-26.9, 2.85, -4.76],
+      "scale": [0.2, 5.7, 0.2],
+      "mesh": {
+        "texture": "assets/surfaces/steel.webp",
+        "tile": 2,
+        "bevel": 0.03
+      },
+      "body": {}
+    },
+    {
+      "id": "sign-post-4",
+      "name": "Sign Post 4",
+      "tags": ["solid"],
+      "position": [-21.1, 2.85, -4.76],
+      "scale": [0.2, 5.7, 0.2],
+      "mesh": {
+        "texture": "assets/surfaces/steel.webp",
+        "tile": 2,
+        "bevel": 0.03
+      },
+      "body": {}
+    },
+    {
+      "id": "pit-wall-1",
+      "name": "Pit Wall 1",
+      "tags": ["solid"],
+      "position": [-30.6, 0.55, -6],
+      "scale": [9, 1.1, 0.6],
+      "mesh": {
+        "texture": "assets/surfaces/block.webp",
+        "tile": 1.5,
+        "bevel": 0.05
+      },
+      "body": {}
+    },
+    {
+      "id": "pit-light-1",
+      "name": "Pit Light 1",
+      "position": [-30.6, 0.9, -5.67],
+      "scale": [8.7, 0.05, 0.04],
+      "mesh": {
+        "color": "#ff5a48",
+        "glow": 8,
+        "castShadow": false,
+        "receiveShadow": false
+      }
+    },
+    {
+      "id": "pit-wall-2",
+      "name": "Pit Wall 2",
+      "tags": ["solid"],
+      "position": [-17.4, 0.55, -6],
+      "scale": [9, 1.1, 0.6],
+      "mesh": {
+        "texture": "assets/surfaces/block.webp",
+        "tile": 1.5,
+        "bevel": 0.05
+      },
+      "body": {}
+    },
+    {
+      "id": "pit-light-2",
+      "name": "Pit Light 2",
+      "position": [-17.4, 0.9, -5.67],
+      "scale": [8.7, 0.05, 0.04],
+      "mesh": {
+        "color": "#ff5a48",
+        "glow": 8,
+        "castShadow": false,
+        "receiveShadow": false
+      }
+    },
+    {
+      "id": "cover-1",
+      "name": "Cover 1",
+      "tags": ["solid"],
+      "position": [-30, 0.75, -14],
+      "scale": [3, 1.5, 3],
+      "mesh": {
+        "texture": "assets/surfaces/block.webp",
+        "tile": 1.5,
+        "bevel": 0.05
+      },
+      "body": {}
+    },
+    {
+      "id": "cover-2",
+      "name": "Cover 2",
+      "tags": ["solid"],
+      "position": [-19, 1.3, -13],
+      "rotation": [0, 20, 0],
+      "scale": [2.4, 2.6, 2.4],
+      "mesh": {
+        "texture": "assets/surfaces/metal.webp",
+        "tile": 2,
+        "bevel": 0.05
+      },
+      "body": {}
+    },
+    {
+      "id": "cover-3",
+      "name": "Cover 3",
+      "tags": ["solid"],
+      "position": [-25, 0.6, -22],
+      "rotation": [0, 25, 0],
+      "scale": [5, 1.2, 1.2],
+      "mesh": {
+        "texture": "assets/surfaces/block.webp",
+        "tile": 1.5,
+        "bevel": 0.05
+      },
+      "body": {}
+    },
+    {
+      "id": "cover-4",
+      "name": "Cover 4",
+      "tags": ["solid"],
+      "position": [-31.5, 1.3, -27],
+      "rotation": [0, -12, 0],
+      "scale": [2.6, 2.6, 2.6],
+      "mesh": {
+        "texture": "assets/surfaces/metal.webp",
+        "tile": 2,
+        "bevel": 0.05
+      },
+      "body": {}
+    },
+    {
+      "id": "cover-5",
+      "name": "Cover 5",
+      "tags": ["solid"],
+      "position": [-17.5, 0.75, -27],
+      "rotation": [0, 15, 0],
+      "scale": [3, 1.5, 3],
+      "mesh": {
+        "texture": "assets/surfaces/block.webp",
+        "tile": 1.5,
+        "bevel": 0.05
+      },
+      "body": {}
+    },
+    {
+      "id": "cover-6",
+      "name": "Cover 6",
+      "tags": ["solid"],
+      "position": [-24, 1.1, -34],
+      "scale": [7, 2.2, 1],
+      "mesh": {
+        "texture": "assets/surfaces/wall.webp",
+        "tile": 4,
+        "bevel": 0.05
+      },
+      "body": {}
+    },
+    {
+      "id": "cover-7",
+      "name": "Cover 7",
+      "tags": ["solid"],
+      "position": [-31, 0.75, -38],
+      "rotation": [0, 8, 0],
+      "scale": [3, 1.5, 3],
+      "mesh": {
+        "texture": "assets/surfaces/block.webp",
+        "tile": 1.5,
+        "bevel": 0.05
+      },
+      "body": {}
+    },
+    {
+      "id": "cover-8",
+      "name": "Cover 8",
+      "tags": ["solid"],
+      "position": [-17.5, 1.3, -38],
+      "scale": [2.4, 2.6, 2.4],
+      "mesh": {
+        "texture": "assets/surfaces/metal.webp",
+        "tile": 2,
+        "bevel": 0.05
+      },
+      "body": {}
+    },
+    {
+      "id": "pad-base-2",
+      "name": "Pad Base 2",
+      "position": [-24, 0.05, -28],
+      "scale": [2.5, 0.1, 2.5],
+      "mesh": {
+        "shape": "cylinder",
+        "texture": "assets/surfaces/steel.webp",
+        "tile": 2,
+        "bevel": 0.03
+      }
+    },
+    {
+      "id": "jump-pad-1",
+      "name": "Jump Pad 1",
+      "position": [-24, 0.08, -28],
+      "scale": [1.7, 0.16, 1.7],
+      "mesh": {
+        "shape": "cylinder",
+        "color": "#ff9d2a",
+        "glow": 5,
+        "bevel": 0.03
+      },
+      "body": {
+        "trigger": true
+      },
+      "scripts": [
+        {
+          "file": "scripts/jumppad.js",
+          "props": {
+            "power": 14
+          }
+        }
+      ]
+    },
+    {
+      "id": "pad-lift-1",
+      "name": "Pad Lift 1",
+      "position": [-24, 1.9, -28],
+      "scale": [1.62, 3.6, 1.62],
+      "particles": {
+        "rate": 16,
+        "life": 0.9,
+        "speed": 5.5,
+        "spread": 3,
+        "area": 0,
+        "size": 0.05,
+        "endSize": 0.02,
+        "stretch": 0.05,
+        "color": "#ffe9c4",
+        "endColor": "#ff9a2e",
+        "brightness": 5
+      },
+      "scripts": [
+        {
+          "file": "scripts/shine.js",
+          "props": {
+            "color": "#ffa53a",
+            "strength": 1.1
+          }
+        }
+      ]
+    },
+    {
+      "id": "zigzag",
+      "name": "Zigzag",
+      "tags": ["enemy"],
+      "position": [-28, 1.2, -18],
+      "scale": [0.9, 0.9, 0.9],
+      "mesh": {
+        "shape": "capsule",
+        "color": "#44605a",
+        "opacity": 0,
+        "castShadow": false
+      },
+      "body": {
+        "type": "character"
+      },
+      "scripts": [
+        {
+          "file": "scripts/health.js",
+          "props": {
+            "safeSeconds": 0.3
+          }
+        },
+        {
+          "file": "scripts/dummy.js",
+          "props": {
+            "roams": 9,
+            "speed": 7,
+            "color": "#ff5a48",
+            "gun": "Ray Gun"
+          }
+        }
+      ]
+    },
+    {
+      "id": "wobbles",
+      "name": "Wobbles",
+      "tags": ["enemy"],
+      "position": [-20, 1.2, -20],
+      "scale": [0.9, 0.9, 0.9],
+      "mesh": {
+        "shape": "capsule",
+        "color": "#44605a",
+        "opacity": 0,
+        "castShadow": false
+      },
+      "body": {
+        "type": "character"
+      },
+      "scripts": [
+        {
+          "file": "scripts/health.js",
+          "props": {
+            "safeSeconds": 0.3
+          }
+        },
+        {
+          "file": "scripts/dummy.js",
+          "props": {
+            "roams": 9,
+            "speed": 8,
+            "color": "#ffb02e",
+            "gun": "Pistol"
+          }
+        }
+      ]
+    },
+    {
+      "id": "scoot",
+      "name": "Scoot",
+      "tags": ["enemy"],
+      "position": [-28, 1.2, -32],
+      "scale": [0.9, 0.9, 0.9],
+      "mesh": {
+        "shape": "capsule",
+        "color": "#44605a",
+        "opacity": 0,
+        "castShadow": false
+      },
+      "body": {
+        "type": "character"
+      },
+      "scripts": [
+        {
+          "file": "scripts/health.js",
+          "props": {
+            "safeSeconds": 0.3
+          }
+        },
+        {
+          "file": "scripts/dummy.js",
+          "props": {
+            "roams": 9,
+            "speed": 10,
+            "hops": 0.4,
+            "color": "#3f8cff",
+            "gun": "Swarm Gun"
+          }
+        }
+      ]
+    },
+    {
+      "id": "boing",
+      "name": "Boing",
+      "tags": ["enemy"],
+      "position": [-20, 1.2, -33],
+      "scale": [0.9, 0.9, 0.9],
+      "mesh": {
+        "shape": "capsule",
+        "color": "#44605a",
+        "opacity": 0,
+        "castShadow": false
+      },
+      "body": {
+        "type": "character"
+      },
+      "scripts": [
+        {
+          "file": "scripts/health.js",
+          "props": {
+            "safeSeconds": 0.3
+          }
+        },
+        {
+          "file": "scripts/dummy.js",
+          "props": {
+            "roams": 9,
+            "speed": 8,
+            "hops": 2,
+            "color": "#3fbf5a",
+            "gun": "Rocket Launcher"
+          }
+        }
+      ]
+    },
+    {
+      "id": "sign-5",
+      "name": "Sign 5",
+      "tags": [],
+      "position": [16.4, 4.2, 38.4],
+      "rotation": [0, -90, 0],
+      "scale": [7.6, 1.1, 0.18],
+      "mesh": {
+        "texture": "assets/surfaces/steel.webp",
+        "tile": 2,
+        "bevel": 0.04,
+        "color": "#6f7780"
+      }
+    },
+    {
+      "id": "sign-text-5",
+      "name": "Sign Text 5",
+      "position": [16.3, 4.2, 38.4],
+      "rotation": [0, -90, 0],
+      "scale": [0.62, 0.62, 0.62],
+      "mesh": {
+        "shape": "text",
+        "text": "PRESS F TO STAB",
+        "color": "#b07cff",
+        "castShadow": false
+      }
+    },
+    {
+      "id": "sign-light-9",
+      "name": "Sign Light 9",
+      "position": [16.3, 3.73, 38.4],
+      "rotation": [0, -90, 0],
+      "scale": [7.3, 0.04, 0.04],
+      "mesh": {
+        "color": "#b07cff",
+        "glow": 7,
+        "castShadow": false,
+        "receiveShadow": false
+      }
+    },
+    {
+      "id": "sign-light-10",
+      "name": "Sign Light 10",
+      "position": [16.3, 4.67, 38.4],
+      "rotation": [0, -90, 0],
+      "scale": [7.3, 0.04, 0.04],
+      "mesh": {
+        "color": "#b07cff",
+        "glow": 7,
+        "castShadow": false,
+        "receiveShadow": false
+      }
+    },
+    {
+      "id": "sign-post-5",
+      "name": "Sign Post 5",
+      "tags": ["solid"],
+      "position": [16.56, 2.35, 34.9],
+      "rotation": [0, -90, 0],
+      "scale": [0.2, 4.7, 0.2],
+      "mesh": {
+        "texture": "assets/surfaces/steel.webp",
+        "tile": 2,
+        "bevel": 0.03
+      },
+      "body": {}
+    },
+    {
+      "id": "sign-post-6",
+      "name": "Sign Post 6",
+      "tags": ["solid"],
+      "position": [16.56, 2.35, 41.9],
+      "rotation": [0, -90, 0],
+      "scale": [0.2, 4.7, 0.2],
+      "mesh": {
+        "texture": "assets/surfaces/steel.webp",
+        "tile": 2,
+        "bevel": 0.03
+      },
+      "body": {}
+    },
+    {
+      "id": "mat-1",
+      "name": "Mat 1",
+      "tags": [],
+      "position": [25, 0.03, 38.4],
+      "scale": [17, 0.06, 6.2],
+      "mesh": {
+        "texture": "assets/surfaces/tread.webp",
+        "tile": 1,
+        "bevel": 0.02
+      }
+    },
+    {
+      "id": "mat-light-1",
+      "name": "Mat Light 1",
+      "position": [25, 0.05, 35.2],
+      "scale": [17, 0.05, 0.07],
+      "mesh": {
+        "color": "#b07cff",
+        "glow": 7,
+        "castShadow": false,
+        "receiveShadow": false
+      }
+    },
+    {
+      "id": "mat-light-2",
+      "name": "Mat Light 2",
+      "position": [25, 0.05, 41.6],
+      "scale": [17, 0.05, 0.07],
+      "mesh": {
+        "color": "#b07cff",
+        "glow": 7,
+        "castShadow": false,
+        "receiveShadow": false
+      }
+    },
+    {
+      "id": "gary",
+      "name": "Gary",
+      "tags": ["enemy"],
+      "position": [18.6, 1.2, 39.8],
+      "scale": [0.9, 0.9, 0.9],
+      "mesh": {
+        "shape": "capsule",
+        "color": "#44605a",
+        "opacity": 0,
+        "castShadow": false
+      },
+      "body": {
+        "type": "character"
+      },
+      "scripts": [
+        {
+          "file": "scripts/health.js",
+          "props": {
+            "safeSeconds": 0.3
+          }
+        },
+        {
+          "file": "scripts/dummy.js",
+          "props": {
+            "color": "#8a4fff",
+            "gun": "Ray Gun",
+            "backAfter": 2
+          }
+        }
+      ]
+    },
+    {
+      "id": "barry",
+      "name": "Barry",
+      "tags": ["enemy"],
+      "position": [21.8, 1.2, 37],
+      "scale": [0.9, 0.9, 0.9],
+      "mesh": {
+        "shape": "capsule",
+        "color": "#44605a",
+        "opacity": 0,
+        "castShadow": false
+      },
+      "body": {
+        "type": "character"
+      },
+      "scripts": [
+        {
+          "file": "scripts/health.js",
+          "props": {
+            "safeSeconds": 0.3
+          }
+        },
+        {
+          "file": "scripts/dummy.js",
+          "props": {
+            "color": "#8a4fff",
+            "gun": "Pistol",
+            "backAfter": 2
+          }
+        }
+      ]
+    },
+    {
+      "id": "larry",
+      "name": "Larry",
+      "tags": ["enemy"],
+      "position": [25, 1.2, 39.8],
+      "scale": [0.9, 0.9, 0.9],
+      "mesh": {
+        "shape": "capsule",
+        "color": "#44605a",
+        "opacity": 0,
+        "castShadow": false
+      },
+      "body": {
+        "type": "character"
+      },
+      "scripts": [
+        {
+          "file": "scripts/health.js",
+          "props": {
+            "safeSeconds": 0.3
+          }
+        },
+        {
+          "file": "scripts/dummy.js",
+          "props": {
+            "roams": 1.4,
+            "speed": 3,
+            "hops": 0,
+            "color": "#8a4fff",
+            "gun": "Ray Gun",
+            "backAfter": 2
+          }
+        }
+      ]
+    },
+    {
+      "id": "harry",
+      "name": "Harry",
+      "tags": ["enemy"],
+      "position": [28.2, 1.2, 37],
+      "scale": [0.9, 0.9, 0.9],
+      "mesh": {
+        "shape": "capsule",
+        "color": "#44605a",
+        "opacity": 0,
+        "castShadow": false
+      },
+      "body": {
+        "type": "character"
+      },
+      "scripts": [
+        {
+          "file": "scripts/health.js",
+          "props": {
+            "safeSeconds": 0.3
+          }
+        },
+        {
+          "file": "scripts/dummy.js",
+          "props": {
+            "color": "#8a4fff",
+            "gun": "Pistol",
+            "backAfter": 2
+          }
+        }
+      ]
+    },
+    {
+      "id": "jerry",
+      "name": "Jerry",
+      "tags": ["enemy"],
+      "position": [31.4, 1.2, 39.8],
+      "scale": [0.9, 0.9, 0.9],
+      "mesh": {
+        "shape": "capsule",
+        "color": "#44605a",
+        "opacity": 0,
+        "castShadow": false
+      },
+      "body": {
+        "type": "character"
+      },
+      "scripts": [
+        {
+          "file": "scripts/health.js",
+          "props": {
+            "safeSeconds": 0.3
+          }
+        },
+        {
+          "file": "scripts/dummy.js",
+          "props": {
+            "color": "#8a4fff",
+            "gun": "Ray Gun",
+            "backAfter": 2
+          }
+        }
+      ]
+    },
+    {
+      "id": "sign-6",
+      "name": "Sign 6",
+      "tags": [],
+      "position": [18, 4.9, 27.4],
+      "scale": [6.6, 1.1, 0.18],
+      "mesh": {
+        "texture": "assets/surfaces/steel.webp",
+        "tile": 2,
+        "bevel": 0.04,
+        "color": "#6f7780"
+      }
+    },
+    {
+      "id": "sign-text-6",
+      "name": "Sign Text 6",
+      "position": [18, 4.9, 27.5],
+      "scale": [0.8, 0.8, 0.8],
+      "mesh": {
+        "shape": "text",
+        "text": "HOOP RUN",
+        "color": "#5fe0ff",
+        "castShadow": false
+      }
+    },
+    {
+      "id": "sign-light-11",
+      "name": "Sign Light 11",
+      "position": [18, 4.43, 27.5],
+      "scale": [6.3, 0.04, 0.04],
+      "mesh": {
+        "color": "#5fe0ff",
+        "glow": 7,
+        "castShadow": false,
+        "receiveShadow": false
+      }
+    },
+    {
+      "id": "sign-light-12",
+      "name": "Sign Light 12",
+      "position": [18, 5.37, 27.5],
+      "scale": [6.3, 0.04, 0.04],
+      "mesh": {
+        "color": "#5fe0ff",
+        "glow": 7,
+        "castShadow": false,
+        "receiveShadow": false
+      }
+    },
+    {
+      "id": "sign-post-7",
+      "name": "Sign Post 7",
+      "tags": ["solid"],
+      "position": [15, 2.7, 27.24],
+      "scale": [0.2, 5.4, 0.2],
+      "mesh": {
+        "texture": "assets/surfaces/steel.webp",
+        "tile": 2,
+        "bevel": 0.03
+      },
+      "body": {}
+    },
+    {
+      "id": "sign-post-8",
+      "name": "Sign Post 8",
+      "tags": ["solid"],
+      "position": [21, 2.7, 27.24],
+      "scale": [0.2, 5.4, 0.2],
+      "mesh": {
+        "texture": "assets/surfaces/steel.webp",
+        "tile": 2,
+        "bevel": 0.03
+      },
+      "body": {}
+    },
+    {
+      "id": "hoop-1",
+      "name": "Hoop 1",
+      "tags": ["hoop"],
+      "position": [18, 1.7, 24],
+      "mesh": {
+        "shape": "model",
+        "model": "assets/range/range.glb",
+        "part": "hoop"
+      }
+    },
+    {
+      "id": "hoop-1-light",
+      "name": "Hoop Light",
+      "parent": "hoop-1",
+      "rotation": [90, 0, 0],
+      "position": [0, 0, -0.3],
+      "scale": [3.42, 0.9, 3.42],
+      "scripts": [
+        {
+          "file": "scripts/shine.js",
+          "props": {
+            "color": "#2c86a8",
+            "strength": 0.8,
+            "rings": 2
+          }
+        }
+      ]
+    },
+    {
+      "id": "hurdle-1",
+      "name": "Hurdle 1",
+      "tags": ["solid"],
+      "position": [18, 0.6, 14],
+      "scale": [5, 1.2, 0.6],
+      "mesh": {
+        "texture": "assets/surfaces/block.webp",
+        "tile": 1.5,
+        "bevel": 0.05
+      },
+      "body": {}
+    },
+    {
+      "id": "hurdle-light-1",
+      "name": "Hurdle Light 1",
+      "position": [18, 0.95, 14.33],
+      "scale": [4.7, 0.05, 0.04],
+      "mesh": {
+        "color": "#5fe0ff",
+        "glow": 8,
+        "castShadow": false,
+        "receiveShadow": false
+      }
+    },
+    {
+      "id": "hoop-2",
+      "name": "Hoop 2",
+      "tags": ["hoop"],
+      "position": [18, 3, 14],
+      "mesh": {
+        "shape": "model",
+        "model": "assets/range/range.glb",
+        "part": "hoop"
+      }
+    },
+    {
+      "id": "hoop-2-light",
+      "name": "Hoop Light",
+      "parent": "hoop-2",
+      "rotation": [90, 0, 0],
+      "position": [0, 0, -0.3],
+      "scale": [3.42, 0.9, 3.42],
+      "scripts": [
+        {
+          "file": "scripts/shine.js",
+          "props": {
+            "color": "#2c86a8",
+            "strength": 0.8,
+            "rings": 2
+          }
+        }
+      ]
+    },
+    {
+      "id": "hurdle-2",
+      "name": "Hurdle 2",
+      "tags": ["solid"],
+      "position": [18, 0.8, 3],
+      "scale": [5, 1.6, 0.6],
+      "mesh": {
+        "texture": "assets/surfaces/block.webp",
+        "tile": 1.5,
+        "bevel": 0.05
+      },
+      "body": {}
+    },
+    {
+      "id": "hurdle-light-2",
+      "name": "Hurdle Light 2",
+      "position": [18, 1.35, 3.33],
+      "scale": [4.7, 0.05, 0.04],
+      "mesh": {
+        "color": "#5fe0ff",
+        "glow": 8,
+        "castShadow": false,
+        "receiveShadow": false
+      }
+    },
+    {
+      "id": "hoop-3",
+      "name": "Hoop 3",
+      "tags": ["hoop"],
+      "position": [18, 3.4, 3],
+      "mesh": {
+        "shape": "model",
+        "model": "assets/range/range.glb",
+        "part": "hoop"
+      }
+    },
+    {
+      "id": "hoop-3-light",
+      "name": "Hoop Light",
+      "parent": "hoop-3",
+      "rotation": [90, 0, 0],
+      "position": [0, 0, -0.3],
+      "scale": [3.42, 0.9, 3.42],
+      "scripts": [
+        {
+          "file": "scripts/shine.js",
+          "props": {
+            "color": "#2c86a8",
+            "strength": 0.8,
+            "rings": 2
+          }
+        }
+      ]
+    },
+    {
+      "id": "step-1",
+      "name": "Step 1",
+      "tags": ["solid"],
+      "position": [18, 0.7, -7],
+      "scale": [4.4, 1.4, 3.6],
+      "mesh": {
+        "texture": "assets/surfaces/metal.webp",
+        "tile": 2,
+        "bevel": 0.05
+      },
+      "body": {}
+    },
+    {
+      "id": "step-light-1",
+      "name": "Step Light 1",
+      "position": [18, 1.2, -5.17],
+      "scale": [4.2, 0.05, 0.04],
+      "mesh": {
+        "color": "#5fe0ff",
+        "glow": 8,
+        "castShadow": false,
+        "receiveShadow": false
+      }
+    },
+    {
+      "id": "step-2",
+      "name": "Step 2",
+      "tags": ["solid"],
+      "position": [18, 1.4, -14],
+      "scale": [4.4, 2.8, 3.6],
+      "mesh": {
+        "texture": "assets/surfaces/metal.webp",
+        "tile": 2,
+        "bevel": 0.05
+      },
+      "body": {}
+    },
+    {
+      "id": "step-light-2",
+      "name": "Step Light 2",
+      "position": [18, 2.6, -12.17],
+      "scale": [4.2, 0.05, 0.04],
+      "mesh": {
+        "color": "#5fe0ff",
+        "glow": 8,
+        "castShadow": false,
+        "receiveShadow": false
+      }
+    },
+    {
+      "id": "step-3",
+      "name": "Step 3",
+      "tags": ["solid"],
+      "position": [18, 2.1, -21],
+      "scale": [4.4, 4.2, 3.6],
+      "mesh": {
+        "texture": "assets/surfaces/metal.webp",
+        "tile": 2,
+        "bevel": 0.05
+      },
+      "body": {}
+    },
+    {
+      "id": "step-light-3",
+      "name": "Step Light 3",
+      "position": [18, 4, -19.17],
+      "scale": [4.2, 0.05, 0.04],
+      "mesh": {
+        "color": "#5fe0ff",
+        "glow": 8,
+        "castShadow": false,
+        "receiveShadow": false
+      }
+    },
+    {
+      "id": "hoop-4",
+      "name": "Hoop 4",
+      "tags": ["hoop"],
+      "position": [18, 6.1, -21],
+      "mesh": {
+        "shape": "model",
+        "model": "assets/range/range.glb",
+        "part": "hoop"
+      }
+    },
+    {
+      "id": "hoop-4-light",
+      "name": "Hoop Light",
+      "parent": "hoop-4",
+      "rotation": [90, 0, 0],
+      "position": [0, 0, -0.3],
+      "scale": [3.42, 0.9, 3.42],
+      "scripts": [
+        {
+          "file": "scripts/shine.js",
+          "props": {
+            "color": "#2c86a8",
+            "strength": 0.8,
+            "rings": 2
+          }
+        }
+      ]
+    },
+    {
+      "id": "platform-1",
+      "name": "Platform 1",
+      "tags": ["solid"],
+      "position": [22, 2.1, -36],
+      "scale": [8, 4.2, 6],
+      "mesh": {
+        "texture": "assets/surfaces/metal.webp",
+        "tile": 4,
+        "bevel": 0.05
+      },
+      "body": {}
+    },
+    {
+      "id": "hoop-5",
+      "name": "Hoop 5",
+      "tags": ["hoop"],
+      "position": [19.6, 6.2, -29],
+      "rotation": [0, 14, 0],
+      "mesh": {
+        "shape": "model",
+        "model": "assets/range/range.glb",
+        "part": "hoop"
+      }
+    },
+    {
+      "id": "hoop-5-light",
+      "name": "Hoop Light",
+      "parent": "hoop-5",
+      "rotation": [90, 0, 0],
+      "position": [0, 0, -0.3],
+      "scale": [3.42, 0.9, 3.42],
+      "scripts": [
+        {
+          "file": "scripts/shine.js",
+          "props": {
+            "color": "#2c86a8",
+            "strength": 0.8,
+            "rings": 2
+          }
+        }
+      ]
+    },
+    {
+      "id": "pad-base-3",
+      "name": "Pad Base 3",
+      "position": [24.2, 4.25, -36.5],
+      "scale": [2.5, 0.1, 2.5],
+      "mesh": {
+        "shape": "cylinder",
+        "texture": "assets/surfaces/steel.webp",
+        "tile": 2,
+        "bevel": 0.03
+      }
+    },
+    {
+      "id": "jump-pad-2",
+      "name": "Jump Pad 2",
+      "position": [24.2, 4.28, -36.5],
+      "scale": [1.7, 0.16, 1.7],
+      "mesh": {
+        "shape": "cylinder",
+        "color": "#ff9d2a",
+        "glow": 5,
+        "bevel": 0.03
+      },
+      "body": {
+        "trigger": true
+      },
+      "scripts": [
+        {
+          "file": "scripts/jumppad.js",
+          "props": {
+            "power": 13
+          }
+        }
+      ]
+    },
+    {
+      "id": "pad-lift-2",
+      "name": "Pad Lift 2",
+      "position": [24.2, 6.1, -36.5],
+      "scale": [1.62, 3.6, 1.62],
+      "particles": {
+        "rate": 16,
+        "life": 0.9,
+        "speed": 5.5,
+        "spread": 3,
+        "area": 0,
+        "size": 0.05,
+        "endSize": 0.02,
+        "stretch": 0.05,
+        "color": "#ffe9c4",
+        "endColor": "#ff9a2e",
+        "brightness": 5
+      },
+      "scripts": [
+        {
+          "file": "scripts/shine.js",
+          "props": {
+            "color": "#ffa53a",
+            "strength": 1.1
+          }
+        }
+      ]
+    },
+    {
+      "id": "high-way-1",
+      "name": "High Way 1",
+      "tags": ["solid"],
+      "position": [32.2, 6.8, -36],
+      "scale": [5, 0.4, 6],
+      "mesh": {
+        "texture": "assets/surfaces/metal.webp",
+        "tile": 2,
+        "bevel": 0.05
+      },
+      "body": {}
+    },
+    {
+      "id": "high-way-pillar-1",
+      "name": "High Way Pillar 1",
+      "tags": ["solid"],
+      "position": [32.2, 3.3, -36],
+      "scale": [1.2, 6.6, 1.2],
+      "mesh": {
+        "shape": "cylinder",
+        "texture": "assets/surfaces/wall.webp",
+        "tile": 4,
+        "bevel": 0.04
+      },
+      "body": {}
+    },
+    {
+      "id": "hoop-6",
+      "name": "Hoop 6",
+      "tags": ["hoop"],
+      "position": [28.6, 8.9, -36.2],
+      "rotation": [0, -90, 0],
+      "mesh": {
+        "shape": "model",
+        "model": "assets/range/range.glb",
+        "part": "hoop"
+      }
+    },
+    {
+      "id": "hoop-6-light",
+      "name": "Hoop Light",
+      "parent": "hoop-6",
+      "rotation": [90, 0, 0],
+      "position": [0, 0, -0.3],
+      "scale": [3.42, 0.9, 3.42],
+      "scripts": [
+        {
+          "file": "scripts/shine.js",
+          "props": {
+            "color": "#2c86a8",
+            "strength": 0.8,
+            "rings": 2
+          }
+        }
+      ]
+    },
+    {
+      "id": "high-way-2",
+      "name": "High Way 2",
+      "tags": ["solid"],
+      "position": [32.2, 6.8, -24],
+      "scale": [4.4, 0.4, 8],
+      "mesh": {
+        "texture": "assets/surfaces/metal.webp",
+        "tile": 2,
+        "bevel": 0.05
+      },
+      "body": {}
+    },
+    {
+      "id": "high-way-pillar-2",
+      "name": "High Way Pillar 2",
+      "tags": ["solid"],
+      "position": [32.2, 3.3, -24],
+      "scale": [1.2, 6.6, 1.2],
+      "mesh": {
+        "shape": "cylinder",
+        "texture": "assets/surfaces/wall.webp",
+        "tile": 4,
+        "bevel": 0.04
+      },
+      "body": {}
+    },
+    {
+      "id": "high-way-light-1",
+      "name": "High Way Light 1",
+      "position": [32.2, 6.75, -19.98],
+      "scale": [4.2, 0.05, 0.04],
+      "mesh": {
+        "color": "#5fe0ff",
+        "glow": 8,
+        "castShadow": false,
+        "receiveShadow": false
+      }
+    },
+    {
+      "id": "high-way-3",
+      "name": "High Way 3",
+      "tags": ["solid"],
+      "position": [32.2, 6.8, -9],
+      "scale": [4.4, 0.4, 8],
+      "mesh": {
+        "texture": "assets/surfaces/metal.webp",
+        "tile": 2,
+        "bevel": 0.05
+      },
+      "body": {}
+    },
+    {
+      "id": "high-way-pillar-3",
+      "name": "High Way Pillar 3",
+      "tags": ["solid"],
+      "position": [32.2, 3.3, -9],
+      "scale": [1.2, 6.6, 1.2],
+      "mesh": {
+        "shape": "cylinder",
+        "texture": "assets/surfaces/wall.webp",
+        "tile": 4,
+        "bevel": 0.04
+      },
+      "body": {}
+    },
+    {
+      "id": "high-way-light-2",
+      "name": "High Way Light 2",
+      "position": [32.2, 6.75, -4.98],
+      "scale": [4.2, 0.05, 0.04],
+      "mesh": {
+        "color": "#5fe0ff",
+        "glow": 8,
+        "castShadow": false,
+        "receiveShadow": false
+      }
+    },
+    {
+      "id": "high-way-4",
+      "name": "High Way 4",
+      "tags": ["solid"],
+      "position": [32.2, 6.8, 6],
+      "scale": [4.4, 0.4, 8],
+      "mesh": {
+        "texture": "assets/surfaces/metal.webp",
+        "tile": 2,
+        "bevel": 0.05
+      },
+      "body": {}
+    },
+    {
+      "id": "high-way-pillar-4",
+      "name": "High Way Pillar 4",
+      "tags": ["solid"],
+      "position": [32.2, 3.3, 6],
+      "scale": [1.2, 6.6, 1.2],
+      "mesh": {
+        "shape": "cylinder",
+        "texture": "assets/surfaces/wall.webp",
+        "tile": 4,
+        "bevel": 0.04
+      },
+      "body": {}
+    },
+    {
+      "id": "high-way-light-3",
+      "name": "High Way Light 3",
+      "position": [32.2, 6.75, 10.02],
+      "scale": [4.2, 0.05, 0.04],
+      "mesh": {
+        "color": "#5fe0ff",
+        "glow": 8,
+        "castShadow": false,
+        "receiveShadow": false
+      }
+    },
+    {
+      "id": "container-side-1",
+      "name": "Container Side 1",
+      "tags": ["solid"],
+      "position": [25.033, 1.375, -21.808],
+      "rotation": [0, 8, 0],
+      "scale": [0.14, 2.51, 6.4],
+      "mesh": {
+        "texture": "assets/surfaces/metal.webp",
+        "tile": 4,
+        "bevel": 0.03,
+        "color": "#c9d2d6"
+      },
+      "body": {}
+    },
+    {
+      "id": "container-post-1",
+      "name": "Container Post 1",
+      "tags": [],
+      "position": [24.587, 1.395, -24.916],
+      "rotation": [0, 8, 0],
+      "scale": [0.24, 2.79, 0.24],
+      "mesh": {
+        "texture": "assets/surfaces/steel.webp",
+        "tile": 2,
+        "bevel": 0.03
+      }
+    },
+    {
+      "id": "container-post-2",
+      "name": "Container Post 2",
+      "tags": [],
+      "position": [25.461, 1.395, -18.697],
+      "rotation": [0, 8, 0],
+      "scale": [0.24, 2.79, 0.24],
+      "mesh": {
+        "texture": "assets/surfaces/steel.webp",
+        "tile": 2,
+        "bevel": 0.03
+      }
+    },
+    {
+      "id": "container-side-2",
+      "name": "Container Side 2",
+      "tags": ["solid"],
+      "position": [27.767, 1.375, -22.192],
+      "rotation": [0, 8, 0],
+      "scale": [0.14, 2.51, 6.4],
+      "mesh": {
+        "texture": "assets/surfaces/metal.webp",
+        "tile": 4,
+        "bevel": 0.03,
+        "color": "#c9d2d6"
+      },
+      "body": {}
+    },
+    {
+      "id": "container-post-3",
+      "name": "Container Post 3",
+      "tags": [],
+      "position": [27.339, 1.395, -25.303],
+      "rotation": [0, 8, 0],
+      "scale": [0.24, 2.79, 0.24],
+      "mesh": {
+        "texture": "assets/surfaces/steel.webp",
+        "tile": 2,
+        "bevel": 0.03
+      }
+    },
+    {
+      "id": "container-post-4",
+      "name": "Container Post 4",
+      "tags": [],
+      "position": [28.213, 1.395, -19.084],
+      "rotation": [0, 8, 0],
+      "scale": [0.24, 2.79, 0.24],
+      "mesh": {
+        "texture": "assets/surfaces/steel.webp",
+        "tile": 2,
+        "bevel": 0.03
+      }
+    },
+    {
+      "id": "container-floor-1",
+      "name": "Container Floor 1",
+      "tags": ["solid"],
+      "position": [26.4, 0.07, -22],
+      "rotation": [0, 8, 0],
+      "scale": [2.9, 0.14, 6.4],
+      "mesh": {
+        "texture": "assets/surfaces/tread.webp",
+        "tile": 1,
+        "bevel": 0.03,
+        "color": "#c9d2d6"
+      },
+      "body": {}
+    },
+    {
+      "id": "container-roof-1",
+      "name": "Container Roof 1",
+      "tags": ["solid"],
+      "position": [26.4, 2.7, -22],
+      "rotation": [0, 8, 0],
+      "scale": [2.9, 0.14, 6.4],
+      "mesh": {
+        "texture": "assets/surfaces/metal.webp",
+        "tile": 4,
+        "bevel": 0.03,
+        "color": "#c9d2d6"
+      },
+      "body": {}
+    },
+    {
+      "id": "container-light-1",
+      "name": "Container Light 1",
+      "position": [26.4, 2.6, -22],
+      "rotation": [0, 8, 0],
+      "scale": [0.09, 0.05, 4.48],
+      "mesh": {
+        "color": "#ffe9cf",
+        "glow": 9,
+        "castShadow": false,
+        "receiveShadow": false
+      }
+    },
+    {
+      "id": "container-side-3",
+      "name": "Container Side 3",
+      "tags": ["solid"],
+      "position": [24.261, 1.375, 1.666],
+      "rotation": [0, -14, 0],
+      "scale": [0.14, 2.51, 6.4],
+      "mesh": {
+        "texture": "assets/surfaces/metal.webp",
+        "tile": 4,
+        "bevel": 0.03,
+        "color": "#d9c9a4"
+      },
+      "body": {}
+    },
+    {
+      "id": "container-post-5",
+      "name": "Container Post 5",
+      "tags": [],
+      "position": [25.011, 1.395, -1.383],
+      "rotation": [0, -14, 0],
+      "scale": [0.24, 2.79, 0.24],
+      "mesh": {
+        "texture": "assets/surfaces/steel.webp",
+        "tile": 2,
+        "bevel": 0.03
+      }
+    },
+    {
+      "id": "container-post-6",
+      "name": "Container Post 6",
+      "tags": [],
+      "position": [23.492, 1.395, 4.71],
+      "rotation": [0, -14, 0],
+      "scale": [0.24, 2.79, 0.24],
+      "mesh": {
+        "texture": "assets/surfaces/steel.webp",
+        "tile": 2,
+        "bevel": 0.03
+      }
+    },
+    {
+      "id": "container-side-4",
+      "name": "Container Side 4",
+      "tags": ["solid"],
+      "position": [26.939, 1.375, 2.334],
+      "rotation": [0, -14, 0],
+      "scale": [0.14, 2.51, 6.4],
+      "mesh": {
+        "texture": "assets/surfaces/metal.webp",
+        "tile": 4,
+        "bevel": 0.03,
+        "color": "#d9c9a4"
+      },
+      "body": {}
+    },
+    {
+      "id": "container-post-7",
+      "name": "Container Post 7",
+      "tags": [],
+      "position": [27.708, 1.395, -0.71],
+      "rotation": [0, -14, 0],
+      "scale": [0.24, 2.79, 0.24],
+      "mesh": {
+        "texture": "assets/surfaces/steel.webp",
+        "tile": 2,
+        "bevel": 0.03
+      }
+    },
+    {
+      "id": "container-post-8",
+      "name": "Container Post 8",
+      "tags": [],
+      "position": [26.189, 1.395, 5.383],
+      "rotation": [0, -14, 0],
+      "scale": [0.24, 2.79, 0.24],
+      "mesh": {
+        "texture": "assets/surfaces/steel.webp",
+        "tile": 2,
+        "bevel": 0.03
+      }
+    },
+    {
+      "id": "container-floor-2",
+      "name": "Container Floor 2",
+      "tags": ["solid"],
+      "position": [25.6, 0.07, 2],
+      "rotation": [0, -14, 0],
+      "scale": [2.9, 0.14, 6.4],
+      "mesh": {
+        "texture": "assets/surfaces/tread.webp",
+        "tile": 1,
+        "bevel": 0.03,
+        "color": "#d9c9a4"
+      },
+      "body": {}
+    },
+    {
+      "id": "container-roof-2",
+      "name": "Container Roof 2",
+      "tags": ["solid"],
+      "position": [25.6, 2.7, 2],
+      "rotation": [0, -14, 0],
+      "scale": [2.9, 0.14, 6.4],
+      "mesh": {
+        "texture": "assets/surfaces/metal.webp",
+        "tile": 4,
+        "bevel": 0.03,
+        "color": "#d9c9a4"
+      },
+      "body": {}
+    },
+    {
+      "id": "container-light-2",
+      "name": "Container Light 2",
+      "position": [25.6, 2.6, 2],
+      "rotation": [0, -14, 0],
+      "scale": [0.09, 0.05, 4.48],
+      "mesh": {
+        "color": "#ffe9cf",
+        "glow": 9,
+        "castShadow": false,
+        "receiveShadow": false
+      }
+    },
+    {
+      "id": "block-1",
+      "name": "Block 1",
+      "tags": ["solid"],
+      "position": [24.6, 0.75, -10.5],
+      "rotation": [0, 12, 0],
+      "scale": [2.4, 1.5, 2.4],
+      "mesh": {
+        "texture": "assets/surfaces/block.webp",
+        "tile": 1.5,
+        "bevel": 0.05
+      },
+      "body": {}
+    },
+    {
+      "id": "block-2",
+      "name": "Block 2",
+      "tags": ["solid"],
+      "position": [28.4, 1.1, -9],
+      "rotation": [0, -8, 0],
+      "scale": [2.4, 2.2, 2.4],
+      "mesh": {
+        "texture": "assets/surfaces/block.webp",
+        "tile": 1.5,
+        "bevel": 0.05
+      },
+      "body": {}
+    },
+    {
+      "id": "block-3",
+      "name": "Block 3",
+      "tags": ["solid"],
+      "position": [24.4, 0.75, 12.6],
+      "rotation": [0, 5, 0],
+      "scale": [2.4, 1.5, 2.4],
+      "mesh": {
+        "texture": "assets/surfaces/block.webp",
+        "tile": 1.5,
+        "bevel": 0.05
+      },
+      "body": {}
+    },
+    {
+      "id": "hoop-7",
+      "name": "Hoop 7",
+      "tags": ["hoop"],
+      "position": [32.2, 8.9, -30.6],
+      "mesh": {
+        "shape": "model",
+        "model": "assets/range/range.glb",
+        "part": "hoop"
+      }
+    },
+    {
+      "id": "hoop-7-light",
+      "name": "Hoop Light",
+      "parent": "hoop-7",
+      "rotation": [90, 0, 0],
+      "position": [0, 0, -0.3],
+      "scale": [3.42, 0.9, 3.42],
+      "scripts": [
+        {
+          "file": "scripts/shine.js",
+          "props": {
+            "color": "#2c86a8",
+            "strength": 0.8,
+            "rings": 2
+          }
+        }
+      ]
+    },
+    {
+      "id": "hoop-8",
+      "name": "Hoop 8",
+      "tags": ["hoop"],
+      "position": [32.2, 9, -16.5],
+      "mesh": {
+        "shape": "model",
+        "model": "assets/range/range.glb",
+        "part": "hoop"
+      }
+    },
+    {
+      "id": "hoop-8-light",
+      "name": "Hoop Light",
+      "parent": "hoop-8",
+      "rotation": [90, 0, 0],
+      "position": [0, 0, -0.3],
+      "scale": [3.42, 0.9, 3.42],
+      "scripts": [
+        {
+          "file": "scripts/shine.js",
+          "props": {
+            "color": "#2c86a8",
+            "strength": 0.8,
+            "rings": 2
+          }
+        }
+      ]
+    },
+    {
+      "id": "hoop-9",
+      "name": "Hoop 9",
+      "tags": ["hoop"],
+      "position": [32.2, 9, -1.5],
+      "mesh": {
+        "shape": "model",
+        "model": "assets/range/range.glb",
+        "part": "hoop"
+      }
+    },
+    {
+      "id": "hoop-9-light",
+      "name": "Hoop Light",
+      "parent": "hoop-9",
+      "rotation": [90, 0, 0],
+      "position": [0, 0, -0.3],
+      "scale": [3.42, 0.9, 3.42],
+      "scripts": [
+        {
+          "file": "scripts/shine.js",
+          "props": {
+            "color": "#2c86a8",
+            "strength": 0.8,
+            "rings": 2
+          }
+        }
+      ]
+    },
+    {
+      "id": "hoop-10",
+      "name": "Hoop 10",
+      "tags": ["hoop"],
+      "position": [31.4, 5.2, 15.5],
+      "rotation": [0, 12, 0],
+      "mesh": {
+        "shape": "model",
+        "model": "assets/range/range.glb",
+        "part": "hoop"
+      }
+    },
+    {
+      "id": "hoop-10-light",
+      "name": "Hoop Light",
+      "parent": "hoop-10",
+      "rotation": [90, 0, 0],
+      "position": [0, 0, -0.3],
+      "scale": [3.42, 0.9, 3.42],
+      "scripts": [
+        {
+          "file": "scripts/shine.js",
+          "props": {
+            "color": "#2c86a8",
+            "strength": 0.8,
+            "rings": 2
+          }
+        }
+      ]
+    },
+    {
+      "id": "hoop-11",
+      "name": "Hoop 11",
+      "tags": ["hoop"],
+      "position": [28.5, 1.7, 24.5],
+      "rotation": [0, 24, 0],
+      "mesh": {
+        "shape": "model",
+        "model": "assets/range/range.glb",
+        "part": "hoop"
+      }
+    },
+    {
+      "id": "hoop-11-light",
+      "name": "Hoop Light",
+      "parent": "hoop-11",
+      "rotation": [90, 0, 0],
+      "position": [0, 0, -0.3],
+      "scale": [3.42, 0.9, 3.42],
+      "scripts": [
+        {
+          "file": "scripts/shine.js",
+          "props": {
+            "color": "#2c86a8",
+            "strength": 0.8,
+            "rings": 2
+          }
+        }
+      ]
+    }
+  ]
+}

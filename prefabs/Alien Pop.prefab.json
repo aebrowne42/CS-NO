@@ -1,0 +1,83 @@
+{
+  "objects": [
+    {
+      "id": "pop",
+      "name": "Alien Pop",
+      "scripts": [
+        {
+          "file": "scripts/blast.js",
+          "props": {
+            "throws": "Drops 45, Blobs 14, Mist 4",
+            "light": "#8dff3a",
+            "brightness": 1.6,
+            "range": 8,
+            "lightTime": 0.3,
+            "mark": "assets/effects/goo.webp",
+            "markSize": 1.6,
+            "markTime": 20,
+            "markReach": 3,
+            "splats": 5
+          }
+        }
+      ]
+    },
+    {
+      "id": "drops",
+      "name": "Drops",
+      "parent": "pop",
+      "particles": {
+        "playing": false,
+        "spread": 180,
+        "life": 0.9,
+        "speed": 6,
+        "area": 0.3,
+        "size": 0.08,
+        "endSize": 0.03,
+        "gravity": 14,
+        "stretch": 0.02,
+        "color": "#b6ff6a",
+        "endColor": "#3fae2a",
+        "brightness": 2
+      }
+    },
+    {
+      "id": "blobs",
+      "name": "Blobs",
+      "parent": "pop",
+      "particles": {
+        "playing": false,
+        "spread": 120,
+        "life": 1,
+        "speed": 4.5,
+        "area": 0.3,
+        "size": 0.17,
+        "endSize": 0.06,
+        "gravity": 14,
+        "color": "#8dff3a",
+        "endColor": "#2f8a24",
+        "glow": false
+      }
+    },
+    {
+      "id": "mist",
+      "name": "Mist",
+      "parent": "pop",
+      "particles": {
+        "playing": false,
+        "spread": 180,
+        "life": 0.7,
+        "speed": 1.4,
+        "area": 0.4,
+        "size": 0.8,
+        "endSize": 1.8,
+        "drag": 3,
+        "color": "#a4ff5c",
+        "endColor": "#5c9a45",
+        "opacity": 0.3,
+        "picture": "assets/effects/smoke.webp",
+        "frames": 8,
+        "glow": false
+      }
+    }
+  ]
+}

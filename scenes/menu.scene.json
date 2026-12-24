@@ -1,0 +1,543 @@
+{
+  "settings": {
+    "skyTop": "#141a2c",
+    "skyHorizon": "#6f86a8",
+    "skyGround": "#1b2030",
+    "realistic": true,
+    "skyPicture": "assets/sky.webp",
+    "skyTurn": 274,
+    "bloom": 0.35
+  },
+  "objects": [
+    {
+      "id": "menu",
+      "name": "Menu",
+      "scripts": [
+        {
+          "file": "scripts/menu.js"
+        }
+      ]
+    },
+    {
+      "id": "sun",
+      "name": "Sun",
+      "rotation": [-27, -32.8, 0],
+      "light": {
+        "type": "sun",
+        "color": "#ffd9ac",
+        "shadows": true,
+        "intensity": 1.9
+      }
+    },
+    {
+      "id": "camera",
+      "name": "Camera",
+      "position": [0, 0.78, 5.7],
+      "rotation": [8.5, 0, 0],
+      "camera": {
+        "fov": 43
+      }
+    },
+    {
+      "id": "floor",
+      "name": "Floor",
+      "tags": ["solid"],
+      "position": [0, -0.5, -3],
+      "scale": [46, 1, 30],
+      "mesh": {
+        "texture": "assets/surfaces/floor.webp",
+        "tile": 4
+      }
+    },
+    {
+      "id": "building",
+      "name": "Building",
+      "tags": ["solid"],
+      "position": [-10.6, 4, -5.5],
+      "scale": [15, 9, 2],
+      "mesh": {
+        "texture": "assets/surfaces/wall.webp",
+        "tile": 4,
+        "bevel": 0.04
+      }
+    },
+    {
+      "id": "building-corner",
+      "name": "Building Corner",
+      "tags": ["solid"],
+      "position": [-3.1, 4, -5.5],
+      "scale": [1.7, 9.2, 1.7],
+      "mesh": {
+        "texture": "assets/surfaces/metal.webp",
+        "tile": 4,
+        "bevel": 0.05,
+        "shape": "cylinder"
+      }
+    },
+    {
+      "id": "building-trim",
+      "name": "Building Trim",
+      "position": [-10.8, 0.42, -4.46],
+      "scale": [14.6, 0.34, 0.14],
+      "mesh": {
+        "texture": "assets/surfaces/steel.webp",
+        "tile": 2,
+        "bevel": 0.03
+      }
+    },
+    {
+      "id": "building-trim-2",
+      "name": "Building Trim",
+      "position": [-10.8, 7.4, -4.46],
+      "scale": [14.6, 0.24, 0.14],
+      "mesh": {
+        "texture": "assets/surfaces/steel.webp",
+        "tile": 2,
+        "bevel": 0.03
+      }
+    },
+    {
+      "id": "building-rib",
+      "name": "Building Rib",
+      "position": [-15.6, 4, -4.38],
+      "scale": [0.55, 9, 0.34],
+      "mesh": {
+        "texture": "assets/surfaces/steel.webp",
+        "tile": 2,
+        "bevel": 0.04
+      }
+    },
+    {
+      "id": "building-rib-2",
+      "name": "Building Rib",
+      "position": [-11.4, 4, -4.38],
+      "scale": [0.55, 9, 0.34],
+      "mesh": {
+        "texture": "assets/surfaces/steel.webp",
+        "tile": 2,
+        "bevel": 0.04
+      }
+    },
+    {
+      "id": "building-rib-3",
+      "name": "Building Rib",
+      "position": [-7.2, 4, -4.38],
+      "scale": [0.55, 9, 0.34],
+      "mesh": {
+        "texture": "assets/surfaces/steel.webp",
+        "tile": 2,
+        "bevel": 0.04
+      }
+    },
+    {
+      "id": "wall-light",
+      "name": "Wall Light",
+      "position": [-13.5, 1.35, -4.45],
+      "scale": [3.5, 0.07, 0.06],
+      "mesh": {
+        "color": "#8fe6ff",
+        "glow": 9,
+        "castShadow": false
+      }
+    },
+    {
+      "id": "wall-light-2",
+      "name": "Wall Light",
+      "position": [-9.3, 1.35, -4.45],
+      "scale": [3.5, 0.07, 0.06],
+      "mesh": {
+        "color": "#8fe6ff",
+        "glow": 9,
+        "castShadow": false
+      }
+    },
+    {
+      "id": "wall-light-3",
+      "name": "Wall Light",
+      "position": [-5.3, 1.35, -4.45],
+      "scale": [3.3, 0.07, 0.06],
+      "mesh": {
+        "color": "#8fe6ff",
+        "glow": 9,
+        "castShadow": false
+      }
+    },
+    {
+      "id": "wall-light-4",
+      "name": "Wall Light",
+      "position": [-13.5, 5.9, -4.45],
+      "scale": [3.5, 0.07, 0.06],
+      "mesh": {
+        "color": "#8fe6ff",
+        "glow": 9,
+        "castShadow": false
+      }
+    },
+    {
+      "id": "wall-light-5",
+      "name": "Wall Light",
+      "position": [-9.3, 5.9, -4.45],
+      "scale": [3.5, 0.07, 0.06],
+      "mesh": {
+        "color": "#8fe6ff",
+        "glow": 9,
+        "castShadow": false
+      }
+    },
+    {
+      "id": "wall-light-6",
+      "name": "Wall Light",
+      "position": [-5.3, 5.9, -4.45],
+      "scale": [3.3, 0.07, 0.06],
+      "mesh": {
+        "color": "#8fe6ff",
+        "glow": 9,
+        "castShadow": false
+      }
+    },
+    {
+      "id": "low-wall",
+      "name": "Low Wall",
+      "tags": ["solid"],
+      "position": [8.6, 0.5, -7.4],
+      "scale": [22, 1, 0.7],
+      "mesh": {
+        "texture": "assets/surfaces/wall.webp",
+        "tile": 4,
+        "bevel": 0.04
+      }
+    },
+    {
+      "id": "low-wall-cap",
+      "name": "Low Wall Cap",
+      "position": [8.6, 1.05, -7.4],
+      "scale": [22.1, 0.12, 0.9],
+      "mesh": {
+        "texture": "assets/surfaces/steel.webp",
+        "tile": 2,
+        "bevel": 0.03
+      }
+    },
+    {
+      "id": "edge-light",
+      "name": "Edge Light",
+      "position": [8.6, 0.93, -7.03],
+      "scale": [21.6, 0.05, 0.05],
+      "mesh": {
+        "color": "#ffb45a",
+        "glow": 9,
+        "castShadow": false
+      }
+    },
+    {
+      "id": "tower",
+      "name": "Tower",
+      "position": [31, 4.5, -50],
+      "scale": [6, 15, 6],
+      "mesh": {
+        "texture": "assets/surfaces/metal.webp",
+        "tile": 4,
+        "bevel": 0.06,
+        "shape": "cylinder"
+      }
+    },
+    {
+      "id": "tower-top",
+      "name": "Tower Top",
+      "position": [31, 12, -50],
+      "scale": [8.1, 0.9, 8.1],
+      "mesh": {
+        "texture": "assets/surfaces/steel.webp",
+        "tile": 2,
+        "bevel": 0.1,
+        "shape": "cylinder"
+      }
+    },
+    {
+      "id": "tower-light",
+      "name": "Tower Light",
+      "position": [31, 5, -50],
+      "scale": [6.24, 0.16, 6.24],
+      "mesh": {
+        "color": "#8fe6ff",
+        "glow": 7,
+        "castShadow": false,
+        "shape": "cylinder"
+      }
+    },
+    {
+      "id": "tower-light-2",
+      "name": "Tower Light",
+      "position": [31, 8.5, -50],
+      "scale": [6.24, 0.16, 6.24],
+      "mesh": {
+        "color": "#8fe6ff",
+        "glow": 7,
+        "castShadow": false,
+        "shape": "cylinder"
+      }
+    },
+    {
+      "id": "tower-2",
+      "name": "Tower",
+      "position": [41, 8, -66],
+      "scale": [8, 22, 8],
+      "mesh": {
+        "texture": "assets/surfaces/metal.webp",
+        "tile": 4,
+        "bevel": 0.06,
+        "shape": "cylinder"
+      }
+    },
+    {
+      "id": "tower-top-2",
+      "name": "Tower Top",
+      "position": [41, 19, -66],
+      "scale": [10.8, 0.9, 10.8],
+      "mesh": {
+        "texture": "assets/surfaces/steel.webp",
+        "tile": 2,
+        "bevel": 0.1,
+        "shape": "cylinder"
+      }
+    },
+    {
+      "id": "tower-light-3",
+      "name": "Tower Light",
+      "position": [41, 9, -66],
+      "scale": [8.32, 0.16, 8.32],
+      "mesh": {
+        "color": "#8fe6ff",
+        "glow": 7,
+        "castShadow": false,
+        "shape": "cylinder"
+      }
+    },
+    {
+      "id": "tower-light-4",
+      "name": "Tower Light",
+      "position": [41, 14, -66],
+      "scale": [8.32, 0.16, 8.32],
+      "mesh": {
+        "color": "#8fe6ff",
+        "glow": 7,
+        "castShadow": false,
+        "shape": "cylinder"
+      }
+    },
+    {
+      "id": "tower-3",
+      "name": "Tower",
+      "position": [6, 2.5, -84],
+      "scale": [6, 11, 6],
+      "mesh": {
+        "texture": "assets/surfaces/metal.webp",
+        "tile": 4,
+        "bevel": 0.06,
+        "shape": "cylinder"
+      }
+    },
+    {
+      "id": "tower-top-3",
+      "name": "Tower Top",
+      "position": [6, 8, -84],
+      "scale": [8.1, 0.9, 8.1],
+      "mesh": {
+        "texture": "assets/surfaces/steel.webp",
+        "tile": 2,
+        "bevel": 0.1,
+        "shape": "cylinder"
+      }
+    },
+    {
+      "id": "tower-light-5",
+      "name": "Tower Light",
+      "position": [6, 5, -84],
+      "scale": [6.24, 0.16, 6.24],
+      "mesh": {
+        "color": "#8fe6ff",
+        "glow": 7,
+        "castShadow": false,
+        "shape": "cylinder"
+      }
+    },
+    {
+      "id": "tower-bridge",
+      "name": "Tower Bridge",
+      "position": [35.5, 7.4, -57],
+      "rotation": [0, -32, 0],
+      "scale": [1.6, 0.7, 22],
+      "mesh": {
+        "texture": "assets/surfaces/steel.webp",
+        "tile": 2,
+        "bevel": 0.05
+      }
+    },
+    {
+      "id": "crate",
+      "name": "Crate",
+      "position": [6.9, 0.55, -3.3],
+      "rotation": [0, 17, 0],
+      "scale": [1.1, 1.1, 1.1],
+      "mesh": {
+        "texture": "assets/surfaces/crate.webp",
+        "tile": 1.1,
+        "bevel": 0.035
+      }
+    },
+    {
+      "id": "crate-2",
+      "name": "Crate",
+      "position": [6.55, 1.45, -3.45],
+      "rotation": [0, -12, 0],
+      "scale": [0.7, 0.7, 0.7],
+      "mesh": {
+        "texture": "assets/surfaces/crate.webp",
+        "tile": 0.7,
+        "bevel": 0.03
+      }
+    },
+    {
+      "id": "block",
+      "name": "Block",
+      "position": [8.5, 0.75, -4.6],
+      "rotation": [0, 8, 0],
+      "scale": [1.5, 1.5, 1.5],
+      "mesh": {
+        "texture": "assets/surfaces/block.webp",
+        "tile": 1.5,
+        "bevel": 0.045
+      }
+    },
+    {
+      "id": "block-2",
+      "name": "Block",
+      "position": [-1.7, 0.6, -4.4],
+      "rotation": [0, -9, 0],
+      "scale": [1.2, 1.2, 1.2],
+      "mesh": {
+        "texture": "assets/surfaces/block.webp",
+        "tile": 1.2,
+        "bevel": 0.04
+      }
+    },
+    {
+      "id": "stand",
+      "name": "Stand",
+      "tags": ["stand"],
+      "position": [1.62, 0.045, 1.5],
+      "scale": [1.5, 0.09, 1.5],
+      "mesh": {
+        "texture": "assets/surfaces/steel.webp",
+        "tile": 2,
+        "bevel": 0.02,
+        "shape": "cylinder"
+      }
+    },
+    {
+      "id": "stand-light",
+      "name": "Stand Light",
+      "position": [1.62, 0.02, 1.5],
+      "scale": [1.56, 0.045, 1.56],
+      "mesh": {
+        "color": "#a6ff4d",
+        "glow": 7,
+        "castShadow": false,
+        "shape": "cylinder"
+      }
+    },
+    {
+      "id": "stand-2",
+      "name": "Stand",
+      "tags": ["stand"],
+      "position": [0.55, 0.045, -0.55],
+      "scale": [1.5, 0.09, 1.5],
+      "mesh": {
+        "texture": "assets/surfaces/steel.webp",
+        "tile": 2,
+        "bevel": 0.02,
+        "shape": "cylinder"
+      }
+    },
+    {
+      "id": "stand-light-2",
+      "name": "Stand Light",
+      "position": [0.55, 0.02, -0.55],
+      "scale": [1.56, 0.045, 1.56],
+      "mesh": {
+        "color": "#ff8a3a",
+        "glow": 7,
+        "castShadow": false,
+        "shape": "cylinder"
+      }
+    },
+    {
+      "id": "stand-3",
+      "name": "Stand",
+      "tags": ["stand"],
+      "position": [2.95, 0.045, -0.1],
+      "scale": [1.5, 0.09, 1.5],
+      "mesh": {
+        "texture": "assets/surfaces/steel.webp",
+        "tile": 2,
+        "bevel": 0.02,
+        "shape": "cylinder"
+      }
+    },
+    {
+      "id": "stand-light-3",
+      "name": "Stand Light",
+      "position": [2.95, 0.02, -0.1],
+      "scale": [1.56, 0.045, 1.56],
+      "mesh": {
+        "color": "#5ff2ff",
+        "glow": 7,
+        "castShadow": false,
+        "shape": "cylinder"
+      }
+    },
+    {
+      "id": "stand-4",
+      "name": "Stand",
+      "tags": ["stand"],
+      "position": [4.5, 0.045, -1.7],
+      "scale": [1.5, 0.09, 1.5],
+      "mesh": {
+        "texture": "assets/surfaces/steel.webp",
+        "tile": 2,
+        "bevel": 0.02,
+        "shape": "cylinder"
+      }
+    },
+    {
+      "id": "stand-light-4",
+      "name": "Stand Light",
+      "position": [4.5, 0.02, -1.7],
+      "scale": [1.56, 0.045, 1.56],
+      "mesh": {
+        "color": "#c27bff",
+        "glow": 7,
+        "castShadow": false,
+        "shape": "cylinder"
+      }
+    },
+    {
+      "id": "dust",
+      "name": "Dust",
+      "position": [2.5, 1.2, 1.5],
+      "particles": {
+        "rate": 9,
+        "life": 7,
+        "speed": 0.12,
+        "spread": 180,
+        "area": 5,
+        "size": 0.022,
+        "endSize": 0.012,
+        "color": "#ffe2b8",
+        "endColor": "#ffc98a",
+        "opacity": 0.6,
+        "brightness": 1.6
+      }
+    }
+  ]
+}

@@ -1,0 +1,197 @@
+{
+  "objects": [
+    {
+      "id": "swarm",
+      "name": "Swarm",
+      "scripts": [
+        {
+          "file": "scripts/swarm.js"
+        }
+      ]
+    },
+    {
+      "id": "stinger-1",
+      "name": "Stinger",
+      "parent": "swarm",
+      "scale": [0.05, 0.05, 0.24],
+      "mesh": {
+        "shape": "sphere",
+        "color": "#ffc870",
+        "glow": 14,
+        "castShadow": false
+      }
+    },
+    {
+      "id": "trail-1",
+      "name": "Trail",
+      "parent": "stinger-1",
+      "particles": {
+        "rate": 22,
+        "life": 0.45,
+        "speed": 0.5,
+        "spread": 180,
+        "size": 0.035,
+        "endSize": 0.01,
+        "gravity": 2,
+        "color": "#ffe0a0",
+        "endColor": "#ff7a10",
+        "brightness": 5
+      }
+    },
+    {
+      "id": "stinger-2",
+      "name": "Stinger",
+      "parent": "swarm",
+      "scale": [0.05, 0.05, 0.24],
+      "mesh": {
+        "shape": "sphere",
+        "color": "#ffc870",
+        "glow": 14,
+        "castShadow": false
+      }
+    },
+    {
+      "id": "trail-2",
+      "name": "Trail",
+      "parent": "stinger-2",
+      "particles": {
+        "rate": 22,
+        "life": 0.45,
+        "speed": 0.5,
+        "spread": 180,
+        "size": 0.035,
+        "endSize": 0.01,
+        "gravity": 2,
+        "color": "#ffe0a0",
+        "endColor": "#ff7a10",
+        "brightness": 5
+      }
+    },
+    {
+      "id": "stinger-3",
+      "name": "Stinger",
+      "parent": "swarm",
+      "scale": [0.05, 0.05, 0.24],
+      "mesh": {
+        "shape": "sphere",
+        "color": "#ffc870",
+        "glow": 14,
+        "castShadow": false
+      }
+    },
+    {
+      "id": "trail-3",
+      "name": "Trail",
+      "parent": "stinger-3",
+      "particles": {
+        "rate": 22,
+        "life": 0.45,
+        "speed": 0.5,
+        "spread": 180,
+        "size": 0.035,
+        "endSize": 0.01,
+        "gravity": 2,
+        "color": "#ffe0a0",
+        "endColor": "#ff7a10",
+        "brightness": 5
+      }
+    },
+    {
+      "id": "stinger-4",
+      "name": "Stinger",
+      "parent": "swarm",
+      "scale": [0.05, 0.05, 0.24],
+      "mesh": {
+        "shape": "sphere",
+        "color": "#ffc870",
+        "glow": 14,
+        "castShadow": false
+      }
+    },
+    {
+      "id": "trail-4",
+      "name": "Trail",
+      "parent": "stinger-4",
+      "particles": {
+        "rate": 22,
+        "life": 0.45,
+        "speed": 0.5,
+        "spread": 180,
+        "size": 0.035,
+        "endSize": 0.01,
+        "gravity": 2,
+        "color": "#ffe0a0",
+        "endColor": "#ff7a10",
+        "brightness": 5
+      }
+    },
+    {
+      "id": "stinger-5",
+      "name": "Stinger",
+      "parent": "swarm",
+      "scale": [0.05, 0.05, 0.24],
+      "mesh": {
+        "shape": "sphere",
+        "color": "#ffc870",
+        "glow": 14,
+        "castShadow": false
+      }
+    },
+    {
+      "id": "trail-5",
+      "name": "Trail",
+      "parent": "stinger-5",
+      "particles": {
+        "rate": 22,
+        "life": 0.45,
+        "speed": 0.5,
+        "spread": 180,
+        "size": 0.035,
+        "endSize": 0.01,
+        "gravity": 2,
+        "color": "#ffe0a0",
+        "endColor": "#ff7a10",
+        "brightness": 5
+      }
+    },
+    {
+      "id": "stinger-6",
+      "name": "Stinger",
+      "parent": "swarm",
+      "scale": [0.05, 0.05, 0.24],
+      "mesh": {
+        "shape": "sphere",
+        "color": "#ffc870",
+        "glow": 14,
+        "castShadow": false
+      }
+    },
+    {
+      "id": "trail-6",
+      "name": "Trail",
+      "parent": "stinger-6",
+      "particles": {
+        "rate": 22,
+        "life": 0.45,
+        "speed": 0.5,
+        "spread": 180,
+        "size": 0.035,
+        "endSize": 0.01,
+        "gravity": 2,
+        "color": "#ffe0a0",
+        "endColor": "#ff7a10",
+        "brightness": 5
+      }
+    },
+    {
+      "id": "lamp",
+      "name": "Lamp",
+      "parent": "swarm",
+      "light": {
+        "color": "#ffb02e",
+        "intensity": 0.6,
+        "range": 7
+      }
+    }
+  ]
+}
