@@ -57,6 +57,7 @@ export default class Menu extends Script {
     this.page('CS NO', [
       ['Play', () => this.setupPage()],
       ['Practice range', () => this.go('main')],
+      ['Obstacle course', () => this.go('course')],
       ['How to play', () => this.help()],
     ]);
   }
@@ -120,7 +121,7 @@ export default class Menu extends Script {
 
   help() {
     const keys = [['W A S D', 'run'], ['Mouse', 'look, no need to aim well'], ['Hold left button', 'shoot'], ['F', 'stab with the bayonet'], ['Hold Space', 'keep hopping, faster and faster'],
-      ['Space in the air', 'double jump'], ['1 2 3 4 or wheel', 'change gun'], ['V', 'see yourself'], ['Escape', 'pause']];
+      ['Space in the air', 'double jump'], ['1 2 3 4 or wheel', 'change gun'], ['V', 'see yourself'], ['R', 'start over, on the obstacle course'], ['Escape', 'pause']];
     this.page('How to play', [['Back', () => this.title()]], `<div class="panel">${keys.map(([key, does]) => `<p><kbd>${key}</kbd>${does}</p>`).join('')}<p>Two guns wait at random places. Pink light: the rocket launcher. Amber light: the swarm gun, whose stingers find enemies by themselves.</p><p>Every kill heals you. Bots cannot see you in thick bushes, unless you shoot.</p></div>`);
   }
 

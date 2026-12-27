@@ -76,6 +76,7 @@ export const STYLE = `<style>
 /* ---- over the whole screen */
 .edge { position: absolute; inset: 0; opacity: 0; background: radial-gradient(ellipse at center, #f000 48%, #d3120a99 88%, #8d0500d9); }
 .edge.hurt { animation: hurt .7s ease-out; }
+.edge.goo { background: radial-gradient(ellipse at center, #8dff3a55 20%, #4fc41fcc 75%, #2b7d10f2); animation: hurt .8s ease-out; }
 @keyframes hurt { from { opacity: 1; } to { opacity: 0; } }
 .shade { position: absolute; inset: 0; background: radial-gradient(ellipse at center, #060a1099, #060a10d9); }
 

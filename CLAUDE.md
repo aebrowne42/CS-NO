@@ -26,6 +26,11 @@ they may want to tune.
   The shaded cliffs are lit by lamp posts (`Pylon ...`). Each is a glowing box plus a real light, which costs nothing while playing.
 - `scenes/main.scene.json` is the practice range, reached with Practice in the menu. `game.js` counts and runs the 60 second challenge (step on `Challenge Pad`), `target.js` targets that fall over and get up again, some sliding,
   `dummy.js` fighters that run around or stand still for the bayonet and never fight back, `crates.js` piles that build themselves up again, `hoops.js` the hoop run (things tagged `hoop`, in the order of the list).
+- `scenes/course.scene.json` is the obstacle course, reached with Obstacle course in the menu; you run it alone, against the clock. `course.js` on `Game` keeps the time, the falls and
+  the best run, and has the medal times as settings. It goes along the things tagged `checkpoint`, in the order of the list (first the start, last the finish). They are named after the part
+  that follows and are turned the way you run: that is how you look after a fall. In the editor every part has its own folder (`1 Hurdles` to `11 The tower`). Pieces for more obstacles:
+  `moving.js` (to and fro, spin, swing), `knock.js` (throws you when you touch it), `smasher.js` (shoots out of a wall), `crumble.js` (tile that drops), `gate.js` (door that opens when the
+  targets near it are down), and `jumppad.js` with `forward` above 0 is a cannon. `bubbles.js` is only for looks. Nothing on the course takes health: obstacles push, only the goo sends you back.
 - `prefabs/Fighter.prefab.json` is the character model (`assets/fighter/marine.glb`). It has no physics: it follows whatever its script's
   `owner` is, so the player and the bots share it. `fighter.js` picks the pose, `body.js` bends the skeleton on top of the animations (aiming, hands on
   the gun, the stab). The material named `Armor` gets the player's colour. In first person you see `arm-r`, `arm-l` and `arm-stab` instead, with `held` on.

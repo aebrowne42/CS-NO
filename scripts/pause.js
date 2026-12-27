@@ -42,5 +42,5 @@ export default class Pause extends Script {
   }
 
   // The result screen has its own buttons.
-  finished() { return Boolean(this.object.getScript('match')?.over); }
+  finished() { return ['match', 'course'].some((name) => this.object.getScript(name)?.over); }
 }

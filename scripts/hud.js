@@ -42,7 +42,7 @@ export const hud = {
     // One of everything, which is only there behind the loading screen. The browser needs a moment the first time it
     // draws something new, and now that does not happen in the middle of a fight.
     const zorp = { name: 'Zorp', color: '#ff5a4a', kills: 1 };
-    ui.html('samples', `<div class="samples"><div class="shade"></div><div class="edge hurt"></div>${CROSS(' hit')}<div class="news">${NEWS('You zapped Zorp', '#a6ff4d')}</div>
+    ui.html('samples', `<div class="samples"><div class="shade"></div><div class="edge hurt"></div><div class="edge goo"></div>${CROSS(' hit')}<div class="news">${NEWS('You zapped Zorp', '#a6ff4d')}</div>
       <div class="feed">${WINS([zorp, zorp])}</div>${SCORE('First to 15', [{ ...zorp, me: true }, zorp])}<div class="health low"><b>20</b></div><button>Play again</button></div>`, { at: 'screen' });
   },
 
@@ -64,6 +64,12 @@ export const hud = {
     this.box.classList.toggle('low', now <= 35);
     this.box.firstElementChild.textContent = now;
     this.set(this.box.querySelector('.full'), '--at', now / max);
+  },
+  // The edge of the screen turns red (something hit you) or green (you fell into the goo).
+  bump(kind = 'hurt') {
+    if (!this.edge) return;
+    this.edge.classList.remove('hurt', 'goo');
+    flash(this.edge, kind);
   },
   speed(part) { this.set(this.box.querySelector('.thin'), '--at', part.toFixed(2)); },
 
